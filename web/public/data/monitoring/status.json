@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-11-21T10:59:55.488473+00:00",
-  "generatedAt": "2026-11-17T11:51:08.661463+00:00",
+  "checkedAt": "2026-11-22T11:23:15.755283+00:00",
+  "generatedAt": "2026-11-22T11:23:34.600658+00:00",
   "mode": "regional",
   "freshnessMaxAgeDays": 21,
   "featuresUrl": "/data/monitoring/changes.geojson",
@@ -36,7 +36,7 @@
         36.86
       ],
       "candidateCount": 0,
-      "latestSceneAt": "2026-11-14T09:00:11.405000Z",
+      "latestSceneAt": "2026-11-21T09:00:17.513000Z",
       "status": "insufficient-data",
       "latestObservationAt": "2026-10-30T09:00:09.532000Z",
       "referenceObservationAt": "2026-10-22T09:00:20.773000Z",
@@ -72,7 +72,7 @@
         36.96
       ],
       "candidateCount": 26,
-      "latestSceneAt": "2026-11-18T08:50:13.052000Z",
+      "latestSceneAt": "2026-11-21T08:50:09.488000Z",
       "status": "available",
       "latestObservationAt": "2026-11-16T08:50:05.822000Z",
       "referenceObservationAt": "2026-10-19T08:50:17.317000Z",
@@ -107,7 +107,7 @@
         36.91
       ],
       "candidateCount": 20,
-      "latestSceneAt": "2026-11-17T09:10:12.372000Z",
+      "latestSceneAt": "2026-11-21T09:00:20.823000Z",
       "status": "available",
       "latestObservationAt": "2026-11-12T09:10:08.520000Z",
       "referenceObservationAt": "2026-10-22T09:00:24.081000Z",
@@ -141,24 +141,24 @@
         27.22,
         38.6
       ],
-      "candidateCount": 1,
+      "candidateCount": 3,
       "latestSceneAt": "2026-11-17T09:09:43.927000Z",
       "status": "available",
       "latestObservationAt": "2026-11-14T09:09:48.136000Z",
-      "referenceObservationAt": "2026-10-23T09:09:42.227000Z",
+      "referenceObservationAt": "2026-11-07T09:09:43.378000Z",
       "summaryUrl": "/data/monitor-yamanlar/summary.json",
-      "generatedAt": "2026-11-15T08:32:50.368017+00:00",
-      "fingerprint": "8b420490d94789fcf9a7ba7f61b687f2b9ba3b802c2f8be151ab117192495b0d",
+      "generatedAt": "2026-11-22T11:23:34.600658+00:00",
+      "fingerprint": "5c2498e78313eaa2f26888ccb7510fc28a380010466525edfa7570ca7e2efc06",
       "detector": {
-        "medianDelta": 0.01642531156539917,
-        "mad": 0.08456563949584961,
+        "medianDelta": -0.048052042722702026,
+        "mad": 0.03709501028060913,
         "modifiedZThreshold": 3.5,
         "madTolerance": 1e-06,
         "minimumAreaHa": 1.0,
         "formula": "0.6745 * (deltaNDVI - median(deltaNDVI)) / MAD",
         "status": "available",
-        "totalCandidates": 1,
-        "publishedCandidates": 1,
+        "totalCandidates": 3,
+        "publishedCandidates": 3,
         "maximumPublishedCandidates": 50
       }
     }
