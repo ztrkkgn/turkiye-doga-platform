@@ -8,6 +8,7 @@ export interface MonitoringRegion {
   coordinates: [number, number];
   bbox: [number, number, number, number];
   status: MonitoringRegionState;
+  latestSceneAt?: string;
   latestObservationAt?: string;
   referenceObservationAt?: string;
   summaryUrl?: string;
@@ -32,10 +33,12 @@ export interface ChangeProperties {
   metric: 'NDVI';
   delta: number;
   areaHa: number;
+  pixelCount?: number;
   beforeDate: string;
   afterDate: string;
   reviewStatus: 'unreviewed';
   threshold?: number;
+  modifiedZ?: number;
 }
 export type ChangeFeatures = FeatureCollection<Point, ChangeProperties>;
 const object = (value: unknown): value is Record<string, unknown> => !!value && typeof value==='object' && !Array.isArray(value);
@@ -52,6 +55,7 @@ function region(value: unknown): value is MonitoringRegion {
   if(!['available','insufficient-data','stale','error'].includes(String(value.status))||!finite(value.candidateCount,0,1e7)||!Number.isInteger(value.candidateCount))return false;
   if(value.reason!==undefined&&!text(value.reason))return false;
   if(value.summaryUrl!==undefined&&(!summaryPath(value.summaryUrl)||value.summaryUrl!==`/data/${value.id}/summary.json`))return false;
+  if(value.latestSceneAt!==undefined&&!isoDate(value.latestSceneAt))return false;
   if(value.latestObservationAt!==undefined&&!isoDate(value.latestObservationAt))return false;
   if(value.referenceObservationAt!==undefined&&!isoDate(value.referenceObservationAt))return false;
   if(isoDate(value.latestObservationAt)&&isoDate(value.referenceObservationAt)&&Date.parse(value.referenceObservationAt)>=Date.parse(value.latestObservationAt))return false;
@@ -75,6 +79,8 @@ export function validChangeFeatures(value: unknown): value is ChangeFeatures {
     return text(p.id)&&slug(p.regionId)&&slug(p.eventId)&&p.metric==='NDVI'&&p.reviewStatus==='unreviewed'
       && finite(p.delta,-2,2)&&((p.direction==='decrease'&&p.delta<0)||(p.direction==='increase'&&p.delta>0))
       && finite(p.areaHa,Number.MIN_VALUE,1e8)&&isoDate(p.beforeDate)&&isoDate(p.afterDate)&&Date.parse(p.beforeDate)<Date.parse(p.afterDate)
+      && (p.pixelCount===undefined||(finite(p.pixelCount,1,1e9)&&Number.isInteger(p.pixelCount)))
+      && (p.modifiedZ===undefined||finite(p.modifiedZ,-1e6,1e6))
       && (p.threshold===undefined||finite(p.threshold,0,2));
   });
 }

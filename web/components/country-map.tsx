@@ -9,6 +9,7 @@ import type { ChangeFeatures } from '@/lib/monitoring';
 type ChangeFeature = ChangeFeatures['features'][number];
 
 maplibregl.setWorkerUrl(new URL('maplibre-gl/dist/maplibre-gl-worker.mjs',import.meta.url).toString());
+
 interface Props {
   events: NatureEvent[];
   selectedId: string | null;
@@ -17,56 +18,129 @@ interface Props {
   changes: ChangeFeatures;
   selectedChange: ChangeFeature | null;
   onChangeSelect: (feature: ChangeFeature) => void;
+  onToggleChanges?: (visible: boolean) => void;
 }
 
-export function CountryMap({events, selectedId, onSelect, summaries, changes, selectedChange, onChangeSelect}: Props) {
+function boundsPadding(container: HTMLElement | null) {
+  const narrow = (container?.clientWidth ?? 900) < 540;
+  return narrow
+    ? { top: 58, bottom: 108, left: 38, right: 38 }
+    : { top: 64, bottom: 96, left: 54, right: 60 };
+}
+
+export function CountryMap({
+  events,
+  selectedId,
+  onSelect,
+  summaries,
+  changes,
+  selectedChange,
+  onChangeSelect,
+  onToggleChanges,
+}: Props) {
   const element = useRef<HTMLDivElement>(null);
   const map = useRef<maplibregl.Map | null>(null);
   const markers = useRef<maplibregl.Marker[]>([]);
   const changeMarkers = useRef<maplibregl.Marker[]>([]);
-  const latest = useRef({events,selectedId,onSelect,changes,onChangeSelect});
-  latest.current = {events,selectedId,onSelect,changes,onChangeSelect};
+  const countryZoomRef = useRef<number>(5);
+  const isCountryViewRef = useRef<boolean>(true);
+  const latest = useRef({events,selectedId,selectedChange,onSelect,changes,onChangeSelect});
+  latest.current = {events,selectedId,selectedChange,onSelect,changes,onChangeSelect};
+
   const [ready,setReady] = useState(false);
+  const [isZoomed,setIsZoomed] = useState(false);
   const [showLayers,setShowLayers] = useState(false);
   const [showChanges,setShowChanges] = useState(true);
   const [error,setError] = useState('');
   const overlays = useRef<string[]>([]);
 
+  function fitCountry(duration = 400) {
+    const current = map.current;
+    if (!current) return;
+    isCountryViewRef.current = true;
+    setIsZoomed(false);
+    current.fitBounds(TURKEY_BOUNDS, { padding: boundsPadding(element.current), duration });
+    if (duration === 0) {
+      countryZoomRef.current = current.getZoom();
+    } else {
+      current.once('moveend', () => {
+        countryZoomRef.current = current.getZoom();
+      });
+    }
+  }
+
   function paintChanges() {
-    const current=map.current;
-    if(!current)return;
-    changeMarkers.current.forEach(marker=>marker.remove());
-    changeMarkers.current=[];
-    if(!showChanges)return;
-    const groups=new Map<string,ChangeFeature[]>();
-    latest.current.changes.features.forEach(feature=>{
-      const province=latest.current.events.find(event=>event.id===feature.properties.eventId)?.province;
-      const key=current.getZoom()<7.5
-        ? `province:${province??feature.properties.regionId}`
-        : current.getZoom()<8?feature.properties.regionId:feature.properties.id;
-      groups.set(key,[...(groups.get(key)??[]),feature]);
-    });
-    groups.forEach(group=>{
-      const button=document.createElement('button');button.type='button';
-      let center:[number,number];
-      if(group.length>1){
-        center=[group.reduce((sum,feature)=>sum+feature.geometry.coordinates[0],0)/group.length,
-          group.reduce((sum,feature)=>sum+feature.geometry.coordinates[1],0)/group.length];
-        button.className='change-cluster';button.textContent=`${group.length} değişim adayı`;
-        button.setAttribute('aria-label',`${group.length} otomatik değişim adayını haritada aç`);
-        button.onclick=()=>{
-          const bounds=new maplibregl.LngLatBounds();group.forEach(feature=>bounds.extend(feature.geometry.coordinates as [number,number]));
-          current.fitBounds(bounds,{padding:80,maxZoom:12,duration:450});
-        };
-      }else{
-        const feature=group[0];center=feature.geometry.coordinates as [number,number];
-        button.className=`change-marker ${feature.properties.direction}`;
-        button.textContent=feature.properties.direction==='decrease'?'↓':'↑';
-        button.setAttribute('aria-label',`Otomatik NDVI ${feature.properties.direction==='decrease'?'azalış':'artış'} adayını incele`);
-        button.title=`${feature.properties.beforeDate.slice(0,10)} → ${feature.properties.afterDate.slice(0,10)}`;
-        button.onclick=()=>latest.current.onChangeSelect(feature);
+    const current = map.current;
+    if (!current) return;
+    changeMarkers.current.forEach(marker => marker.remove());
+    changeMarkers.current = [];
+    if (!showChanges) return;
+    const zoom = current.getZoom();
+    const narrow = (element.current?.clientWidth ?? 900) < 540;
+    const activeChangeId = latest.current.selectedChange?.properties.id ?? null;
+    const groups = new Map<string,ChangeFeature[]>();
+
+    latest.current.changes.features.forEach(feature => {
+      let key: string;
+      if (feature.properties.id === activeChangeId || zoom >= 11.4) {
+        key = `single:${feature.properties.id}`;
+      } else if (zoom < 4.5) {
+        key = 'national-candidates';
+      } else if (zoom < 7.5) {
+        const province = latest.current.events.find(event => event.id === feature.properties.eventId)?.province;
+        key = `province:${province ?? feature.properties.regionId}`;
+      } else {
+        const cell = 0.28 / Math.pow(2, zoom - 7.5);
+        const [lon, lat] = feature.geometry.coordinates;
+        key = `grid:${feature.properties.regionId}:${Math.round(lon / cell)}:${Math.round(lat / cell)}`;
       }
-      changeMarkers.current.push(new maplibregl.Marker({element:button,anchor:'bottom',offset:group.length>1?[0,-32]:[0,0]}).setLngLat(center).addTo(current));
+      groups.set(key, [...(groups.get(key) ?? []), feature]);
+    });
+
+    groups.forEach(group => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      let center: [number,number];
+      if (group.length > 1) {
+        center = [
+          group.reduce((sum,feature)=>sum+feature.geometry.coordinates[0],0)/group.length,
+          group.reduce((sum,feature)=>sum+feature.geometry.coordinates[1],0)/group.length,
+        ];
+        button.className = 'change-cluster';
+        button.textContent = narrow ? `${group.length} aday` : `${group.length} değişim adayı`;
+        button.setAttribute('aria-label',`${group.length} otomatik değişim adayına yakınlaş`);
+        button.onclick = () => {
+          isCountryViewRef.current = false;
+          setIsZoomed(true);
+          const lons = group.map(f => f.geometry.coordinates[0]);
+          const lats = group.map(f => f.geometry.coordinates[1]);
+          const span = Math.max(Math.max(...lons) - Math.min(...lons), Math.max(...lats) - Math.min(...lats));
+          if (span < 0.015) {
+            current.easeTo({ center, zoom: Math.min(Math.max(current.getZoom() + 2, 11.6), 14), duration: 450 });
+          } else {
+            const bounds = new maplibregl.LngLatBounds();
+            group.forEach(feature => bounds.extend(feature.geometry.coordinates as [number,number]));
+            current.fitBounds(bounds, { padding: 85, maxZoom: 13.2, duration: 450 });
+          }
+        };
+      } else {
+        const feature = group[0];
+        const isSelected = feature.properties.id === activeChangeId;
+        center = feature.geometry.coordinates as [number,number];
+        button.className = `change-marker ${feature.properties.direction}${isSelected ? ' is-selected' : ''}`;
+        button.textContent = feature.properties.direction === 'decrease' ? '↓' : '↑';
+        button.setAttribute('aria-label',`Otomatik NDVI ${feature.properties.direction === 'decrease' ? 'azalış' : 'artış'} adayını incele`);
+        button.setAttribute('aria-pressed', String(isSelected));
+        button.title = `${feature.properties.beforeDate.slice(0,10)} → ${feature.properties.afterDate.slice(0,10)}`;
+        button.onclick = () => latest.current.onChangeSelect(feature);
+      }
+      changeMarkers.current.push(
+        new maplibregl.Marker({
+          element: button,
+          anchor: 'bottom',
+          offset: group.length > 1 ? [0, -36] : [0, 0],
+        }).setLngLat(center).addTo(current)
+      );
     });
   }
 
@@ -75,39 +149,65 @@ export function CountryMap({events, selectedId, onSelect, summaries, changes, se
     if (!current) return;
     markers.current.forEach(marker => marker.remove());
     markers.current = [];
-    const groups = new Map<string,NatureEvent[]>();
-    latest.current.events.forEach(event => {
-      const key = current.getZoom() < 7.5 ? event.province : event.id;
-      groups.set(key,[...(groups.get(key) ?? []),event]);
-    });
-    for (const group of groups.values()) {
+    const zoom = current.getZoom();
+    const groups: NatureEvent[][] = [];
+    if (zoom < 4.6) {
+      // Screen-space clustering for narrow mobile national view so pills never collide.
+      latest.current.events.forEach(event => {
+        const pt = current.project(event.coordinates);
+        const target = groups.find(group => {
+          const cx = group.reduce((s, item) => s + current.project(item.coordinates).x, 0) / group.length;
+          const cy = group.reduce((s, item) => s + current.project(item.coordinates).y, 0) / group.length;
+          return Math.hypot(pt.x - cx, pt.y - cy) < 56;
+        });
+        if (target) target.push(event);
+        else groups.push([event]);
+      });
+    } else {
+      const byKey = new Map<string,NatureEvent[]>();
+      latest.current.events.forEach(event => {
+        const key = zoom < 7.5 ? event.province : event.id;
+        byKey.set(key, [...(byKey.get(key) ?? []), event]);
+      });
+      groups.push(...byKey.values());
+    }
+    for (const group of groups) {
       const button = document.createElement('button');
       button.type = 'button';
       let coordinates: [number,number];
       if (group.length > 1) {
-        coordinates = [group.reduce((sum,event)=>sum+event.coordinates[0],0)/group.length,
-          group.reduce((sum,event)=>sum+event.coordinates[1],0)/group.length];
+        coordinates = [
+          group.reduce((sum,event)=>sum+event.coordinates[0],0)/group.length,
+          group.reduce((sum,event)=>sum+event.coordinates[1],0)/group.length,
+        ];
+        const provinces = [...new Set(group.map(event => event.province))];
+        const clusterLabel = provinces.length === 1 ? `${provinces[0]} · ${group.length}` : `${group.length} olay`;
         button.className = 'event-cluster';
-        button.textContent = `${group[0].province} · ${group.length}`;
-        button.setAttribute('aria-label',`${group[0].province} ilindeki ${group.length} olaya yakınlaş`);
+        button.textContent = clusterLabel;
+        button.setAttribute('aria-label', provinces.length === 1
+          ? `${provinces[0]} ilindeki ${group.length} olaya yakınlaş`
+          : `Bu bölgedeki ${group.length} olaya yakınlaş`);
         button.onclick = () => {
+          isCountryViewRef.current = false;
+          setIsZoomed(true);
           const bounds = new maplibregl.LngLatBounds();
           group.forEach(event => bounds.extend(event.coordinates));
-          current.fitBounds(bounds,{padding:80,maxZoom:10.5,duration:450});
+          current.fitBounds(bounds, { padding: { top: 92, bottom: 112, left: 64, right: 64 }, maxZoom: 10.2, duration: 450 });
         };
       } else {
         const event = group[0];
+        const isSelected = event.id === latest.current.selectedId && !latest.current.selectedChange;
         coordinates = event.coordinates;
-        button.className = `event-marker ${event.category} ${event.analysis.status}${event.id === latest.current.selectedId ? ' is-selected' : ''}`;
+        button.className = `event-marker ${event.category} ${event.analysis.status}${isSelected ? ' is-selected' : ''}`;
         button.setAttribute('aria-label',`${event.title} olayını seç`);
-        button.setAttribute('aria-pressed',String(event.id === latest.current.selectedId));
+        button.setAttribute('aria-pressed', String(isSelected));
         const dot = document.createElement('span');
         dot.className = 'event-marker-dot';
         dot.setAttribute('aria-hidden','true');
         const label = document.createElement('span');
         label.className = 'event-marker-label';
-        label.textContent = event.location;
-        button.append(dot,label);
+        label.textContent = zoom < 6.8 ? event.title.split(' · ')[0] : event.location;
+        button.append(dot, label);
         button.onclick = () => latest.current.onSelect(event.id);
       }
       markers.current.push(new maplibregl.Marker({element:button,anchor:'bottom'}).setLngLat(coordinates).addTo(current));
@@ -119,43 +219,84 @@ export function CountryMap({events, selectedId, onSelect, summaries, changes, se
     let current: maplibregl.Map | undefined;
     let observer: ResizeObserver | undefined;
     try {
-      current = new maplibregl.Map({container:element.current,style:baseMapStyle(),
-        bounds:TURKEY_BOUNDS,fitBoundsOptions:{padding:28},minZoom:3,maxZoom:16,
-        attributionControl:{compact:false},locale:{'NavigationControl.ZoomIn':'Yakınlaştır',
-          'NavigationControl.ZoomOut':'Uzaklaştır','AttributionControl.ToggleAttribution':'Harita kaynakları'}});
+      current = new maplibregl.Map({
+        container: element.current,
+        style: baseMapStyle(),
+        bounds: TURKEY_BOUNDS,
+        fitBoundsOptions: { padding: boundsPadding(element.current) },
+        minZoom: 3,
+        maxZoom: 16,
+        attributionControl: { compact: false },
+        locale: {
+          'NavigationControl.ZoomIn': 'Yakınlaştır',
+          'NavigationControl.ZoomOut': 'Uzaklaştır',
+          'AttributionControl.ToggleAttribution': 'Harita kaynakları',
+        },
+      });
       map.current = current;
       current.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
-      current.on('load',()=>{setReady(true);paintMarkers();paintChanges()});
-      current.on('zoomend',paintMarkers);
+      current.on('load',()=>{
+        countryZoomRef.current = current!.getZoom();
+        setReady(true);
+        paintMarkers();
+        paintChanges();
+      });
+      current.on('zoomend',()=>{
+        if (!current) return;
+        const zoomed = current.getZoom() > countryZoomRef.current + 0.45;
+        isCountryViewRef.current = !zoomed && !latest.current.selectedId && !latest.current.selectedChange;
+        setIsZoomed(zoomed);
+        paintMarkers();
+      });
       current.on('error',event=>{
-        if (/WebGL|Worker failed/.test(event.error?.message ?? '')) setError('Etkileşimli harita yüklenemedi. Tüm olaylara aşağıdaki listeden erişebilirsiniz.');
+        if (/WebGL|Worker failed/.test(event.error?.message ?? '')) {
+          setError('Etkileşimli harita yüklenemedi. Tüm olaylara aşağıdaki listeden erişebilirsiniz.');
+        }
       });
       observer = new ResizeObserver(()=>{
         current?.resize();
-        if (!latest.current.selectedId) current?.fitBounds(TURKEY_BOUNDS,{padding:28,duration:0});
+        if (!latest.current.selectedId && !latest.current.selectedChange && isCountryViewRef.current) {
+          current?.fitBounds(TURKEY_BOUNDS, { padding: boundsPadding(element.current), duration: 0 });
+          if (current) countryZoomRef.current = current.getZoom();
+        }
       });
       observer.observe(element.current);
     } catch {
       setError('Harita bu tarayıcıda başlatılamadı. Tüm olaylara aşağıdaki listeden erişebilirsiniz.');
     }
-    return ()=>{observer?.disconnect();markers.current.forEach(marker=>marker.remove());changeMarkers.current.forEach(marker=>marker.remove());current?.remove();map.current=null};
+    return ()=>{
+      observer?.disconnect();
+      markers.current.forEach(marker=>marker.remove());
+      changeMarkers.current.forEach(marker=>marker.remove());
+      current?.remove();
+      map.current = null;
+    };
   },[]);
 
   useEffect(()=>{
     if (!ready || !map.current) return;
     paintMarkers();
     const selected = events.find(event=>event.id===selectedId);
-    if(selectedChange)map.current.flyTo({center:selectedChange.geometry.coordinates as [number,number],zoom:12,duration:500});
-    else if (selected) map.current.flyTo({center:selected.coordinates,zoom:10.2,duration:550});
-    else map.current.fitBounds(TURKEY_BOUNDS,{padding:28,duration:400});
+    if (selectedChange) {
+      isCountryViewRef.current = false;
+      setIsZoomed(true);
+      map.current.flyTo({center:selectedChange.geometry.coordinates as [number,number],zoom:12.4,duration:500});
+    } else if (selected) {
+      isCountryViewRef.current = false;
+      setIsZoomed(true);
+      map.current.flyTo({center:selected.coordinates,zoom:10.2,duration:550});
+    } else {
+      fitCountry(400);
+    }
   },[ready,events,selectedId,selectedChange]);
 
   useEffect(()=>{
-    if(!ready||!map.current)return;
-    const current=map.current;
-    paintChanges();current.on('zoomend',paintChanges);
-    return()=>{current.off('zoomend',paintChanges)};
-  },[ready,changes,showChanges]);
+    if (!ready || !map.current) return;
+    const current = map.current;
+    paintChanges();
+    current.on('zoomend',paintChanges);
+    return ()=>{current.off('zoomend',paintChanges)};
+  },[ready,changes,showChanges,selectedChange]);
 
   useEffect(()=>{
     const current = map.current;
@@ -179,14 +320,54 @@ export function CountryMap({events, selectedId, onSelect, summaries, changes, se
     overlays.current.forEach(id=>{if(map.current?.getLayer(id))map.current.setLayoutProperty(id,'visibility',showLayers?'visible':'none')});
   },[showLayers]);
 
-  return <div className="country-map-shell">
-    <div className="country-map-canvas" ref={element} role="region" aria-label="Türkiye genelindeki önemli doğa olayları haritası"/>
-    {!ready&&!error&&<div className="country-map-loading" role="status">Türkiye haritası yükleniyor…</div>}
-    {error&&<p className="map-error" role="alert">{error}</p>}
-    <div className="country-map-toolbar"><span className="map-status"><i/>{selectedId?'Seçilen olayın konumu':'Türkiye · ülke görünümü'}</span>
-      <button type="button" onClick={()=>{onSelect(null);map.current?.fitBounds(TURKEY_BOUNDS,{padding:28,duration:450})}} disabled={!ready}>Türkiye’yi göster ↗</button></div>
-    <div className="country-layer-control"><label><input type="checkbox" checked={showChanges} onChange={event=>setShowChanges(event.target.checked)} disabled={!ready}/><span>Güncel değişim adayları · NDVI</span></label>
-      <label><input type="checkbox" checked={showLayers} onChange={event=>setShowLayers(event.target.checked)} disabled={!ready||Object.keys(summaries).length===0}/><span>Olay arşivi analizleri · dNBR</span></label>
-      <p>Otomatik işaretler inceleme adayıdır. Yalnız taranan alanlar için sonuç bulunur.</p></div>
-  </div>;
+  const statusLabel = selectedChange
+    ? 'Seçilen değişim adayı'
+    : selectedId
+    ? 'Seçilen olayın konumu'
+    : isZoomed
+    ? 'Bölgesel görünüm'
+    : 'Türkiye · ülke görünümü';
+
+  return (
+    <div className="country-map-shell">
+      <div className="country-map-canvas" ref={element} role="region" aria-label="Türkiye genelindeki önemli doğa olayları haritası"/>
+      {!ready && !error && <div className="country-map-loading" role="status">Türkiye haritası yükleniyor…</div>}
+      {error && <p className="map-error" role="alert">{error}</p>}
+      <div className="country-map-toolbar">
+        <span className="map-status"><i/>{statusLabel}</span>
+        <button
+          type="button"
+          onClick={()=>{onSelect(null);fitCountry(450)}}
+          disabled={!ready}
+        >
+          Türkiye’yi göster ↗
+        </button>
+      </div>
+      <div className="country-layer-control">
+        <label>
+          <input
+            type="checkbox"
+            checked={showChanges}
+            onChange={event=>{
+              const next = event.target.checked;
+              setShowChanges(next);
+              onToggleChanges?.(next);
+            }}
+            disabled={!ready}
+          />
+          <span>Güncel değişim adayları · NDVI</span>
+        </label>
+        <label>
+          <input
+            type="checkbox"
+            checked={showLayers}
+            onChange={event=>setShowLayers(event.target.checked)}
+            disabled={!ready || Object.keys(summaries).length === 0}
+          />
+          <span>Olay arşivi analizleri · dNBR</span>
+        </label>
+        <p>Otomatik işaretler inceleme adayıdır. Yalnız taranan alanlar için sonuç bulunur.</p>
+      </div>
+    </div>
+  );
 }

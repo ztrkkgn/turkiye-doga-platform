@@ -1,4 +1,4 @@
-import catalog from './events-catalog.json';
+import catalog from './events-catalog.json' with { type: 'json' };
 
 export type EventCategory = 'fire' | 'water';
 export interface NatureEvent {
@@ -28,13 +28,43 @@ export function eventDateLabel(event: NatureEvent) {
   return new Intl.DateTimeFormat('tr-TR', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'}).format(new Date(event.date));
 }
 
-function searchText(text: string) {
+export function searchText(text: string) {
   return text.toLocaleLowerCase('tr-TR').replaceAll('ı','i').normalize('NFD').replace(/\p{Diacritic}/gu,'');
 }
 
+function tokenVariants(token: string): string[] {
+  const variants = [token];
+  if (token.length >= 3) {
+    // Handle Turkish consonant softening (ünsüz yumuşaması: k->ğ, p->b, t->d)
+    // and reverse lookup when searching an inflected form (e.g. kuraklığı -> kuraklık).
+    if (token.endsWith('k')) variants.push(`${token.slice(0, -1)}g`);
+    else if (token.endsWith('p')) variants.push(`${token.slice(0, -1)}b`);
+    else if (token.endsWith('t')) variants.push(`${token.slice(0, -1)}d`);
+    const hardened = token.replace(/g([aeiu]+)$/, 'k').replace(/b([aeiu]+)$/, 'p').replace(/d([aeiu]+)$/, 't');
+    if (hardened !== token && hardened.length >= 3) variants.push(hardened);
+  }
+  return variants;
+}
+
+function matchesQuery(haystack: string, words: string[], query: string): boolean {
+  const tokens = searchText(query.trim()).split(/[^a-z0-9]+/).filter(Boolean);
+  if (tokens.length === 0) return true;
+  return tokens.every(token => {
+    if (token.length <= 2) {
+      return words.some(word => word.startsWith(token));
+    }
+    return tokenVariants(token).some(variant => haystack.includes(variant));
+  });
+}
+
 export function filterEvents(events: NatureEvent[], query: string, category: EventCategory | 'all', analyzedOnly: boolean) {
-  const needle = searchText(query.trim());
-  return events.filter(event => (category === 'all' || event.category === category)
-    && (!analyzedOnly || event.analysis.status === 'available')
-    && (!needle || searchText(`${event.title} ${event.location} ${event.province} ${event.year}`).includes(needle)));
+  const trimmed = query.trim();
+  return events.filter(event => {
+    if (category !== 'all' && event.category !== category) return false;
+    if (analyzedOnly && event.analysis.status !== 'available') return false;
+    if (!trimmed) return true;
+    const haystack = searchText(`${event.title} ${event.location} ${event.province} ${event.year} ${categoryLabel(event.category)} ${event.summary}`);
+    const words = haystack.split(/[^a-z0-9]+/).filter(Boolean);
+    return matchesQuery(haystack, words, trimmed);
+  });
 }

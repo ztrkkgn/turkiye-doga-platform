@@ -6,11 +6,15 @@ import math
 import os
 import json
 from pathlib import Path
+import sys
 
 from PIL import Image
-from doga.config import public_slug, path_component
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / 'analysis/src') not in sys.path:
+    sys.path.insert(0, str(ROOT / 'analysis/src'))
+
+from doga.config import public_slug, path_component
 
 
 def validate_region(root, config_path):
