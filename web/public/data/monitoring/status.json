@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-11-28T11:43:27.756505+00:00",
-  "generatedAt": "2026-11-24T13:42:25.050656+00:00",
+  "checkedAt": "2026-11-29T11:55:18.074799+00:00",
+  "generatedAt": "2026-11-29T11:55:40.943241+00:00",
   "mode": "regional",
   "freshnessMaxAgeDays": 21,
   "featuresUrl": "/data/monitoring/changes.geojson",
@@ -72,7 +72,7 @@
         36.96
       ],
       "candidateCount": 17,
-      "latestSceneAt": "2026-11-26T08:50:07.026000Z",
+      "latestSceneAt": "2026-11-28T08:50:12.225000Z",
       "status": "available",
       "latestObservationAt": "2026-11-16T08:50:05.822000Z",
       "referenceObservationAt": "2026-11-08T08:50:13.192000Z",
@@ -141,24 +141,24 @@
         27.22,
         38.6
       ],
-      "candidateCount": 24,
+      "candidateCount": 38,
       "latestSceneAt": "2026-11-27T09:09:45.408000Z",
       "status": "available",
       "latestObservationAt": "2026-11-24T09:09:47.904000Z",
-      "referenceObservationAt": "2026-11-07T09:09:43.378000Z",
+      "referenceObservationAt": "2026-11-14T09:09:48.136000Z",
       "summaryUrl": "/data/monitor-yamanlar/summary.json",
-      "generatedAt": "2026-11-24T13:42:24.739021+00:00",
-      "fingerprint": "91ba4ea6d1d22c1b18ee3210a979b539c7338992317e73177848c7be13438d5c",
+      "generatedAt": "2026-11-29T11:55:40.943241+00:00",
+      "fingerprint": "bde02f0dc50905f5c0a3f57393ace6f93f09172016e4d1a2d581f17cdde493e8",
       "detector": {
-        "medianDelta": 0.04838967323303223,
-        "mad": 0.03012305498123169,
+        "medianDelta": 0.09126770496368408,
+        "mad": 0.02493041753768921,
         "modifiedZThreshold": 3.5,
         "madTolerance": 1e-06,
         "minimumAreaHa": 1.0,
         "formula": "0.6745 * (deltaNDVI - median(deltaNDVI)) / MAD",
         "status": "available",
-        "totalCandidates": 24,
-        "publishedCandidates": 24,
+        "totalCandidates": 38,
+        "publishedCandidates": 38,
         "maximumPublishedCandidates": 50
       }
     }
