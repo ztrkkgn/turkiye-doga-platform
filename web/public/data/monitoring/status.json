@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-11-30T13:38:06.465916+00:00",
+  "checkedAt": "2026-12-01T21:01:18.609844+00:00",
   "generatedAt": "2026-11-30T13:38:29.500183+00:00",
   "mode": "regional",
   "freshnessMaxAgeDays": 21,
@@ -36,7 +36,7 @@
         36.86
       ],
       "candidateCount": 22,
-      "latestSceneAt": "2026-11-29T09:00:11.682000Z",
+      "latestSceneAt": "2026-12-01T09:00:16.263000Z",
       "status": "available",
       "latestObservationAt": "2026-11-29T09:00:11.682000Z",
       "referenceObservationAt": "2026-10-30T09:00:09.532000Z",
@@ -70,9 +70,9 @@
         31.52,
         36.96
       ],
-      "candidateCount": 17,
-      "latestSceneAt": "2026-11-28T08:50:12.225000Z",
-      "status": "available",
+      "candidateCount": 0,
+      "latestSceneAt": "2026-12-01T08:50:10.413000Z",
+      "status": "insufficient-data",
       "latestObservationAt": "2026-11-16T08:50:05.822000Z",
       "referenceObservationAt": "2026-11-08T08:50:13.192000Z",
       "summaryUrl": "/data/monitor-manavgat/summary.json",
@@ -89,7 +89,8 @@
         "totalCandidates": 17,
         "publishedCandidates": 17,
         "maximumPublishedCandidates": 50
-      }
+      },
+      "reason": "Tarih penceresinde yerel bulut/gölge ve kara kapsamı kontrolünü geçen gözlem bulunamadı."
     },
     {
       "id": "monitor-bordubet",
@@ -106,7 +107,7 @@
         36.91
       ],
       "candidateCount": 29,
-      "latestSceneAt": "2026-11-29T09:00:14.994000Z",
+      "latestSceneAt": "2026-12-01T09:00:19.572000Z",
       "status": "available",
       "latestObservationAt": "2026-11-29T09:00:14.994000Z",
       "referenceObservationAt": "2026-11-07T09:10:11.824000Z",
