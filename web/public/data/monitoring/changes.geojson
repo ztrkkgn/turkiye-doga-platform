@@ -6,25 +6,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.16196444301312,
-          36.8351309584277
+          28.16197215400034,
+          36.83517899808285
         ]
       },
       "properties": {
-        "id": "monitor-marmaris-increase-215",
+        "id": "monitor-marmaris-increase-229",
         "regionId": "monitor-marmaris",
         "eventId": "mugla-marmaris-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.24169689416885376,
-        "areaHa": 9.6,
-        "pixelCount": 240,
+        "delta": 0.26999709010124207,
+        "areaHa": 9.120000000000001,
+        "pixelCount": 228,
         "beforeDate": "2026-10-30T09:00:09.532000Z",
-        "afterDate": "2026-11-29T09:00:11.682000Z",
+        "afterDate": "2026-12-04T09:00:14.991000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.13984289107011635,
-        "thresholdSigned": 0.13984289107011635,
-        "modifiedZ": 6.654145306834508
+        "threshold": 0.16100096941171,
+        "thresholdSigned": 0.16100096941171,
+        "modifiedZ": 6.668527591747715
       }
     },
     {
@@ -32,25 +32,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.16487641606682,
-          36.83857713785684
+          28.1647971040286,
+          36.83830571963245
         ]
       },
       "properties": {
-        "id": "monitor-marmaris-increase-189",
+        "id": "monitor-marmaris-increase-207",
         "regionId": "monitor-marmaris",
         "eventId": "mugla-marmaris-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.22023515403270721,
-        "areaHa": 6.08,
-        "pixelCount": 152,
+        "delta": 0.2545306980609894,
+        "areaHa": 5.84,
+        "pixelCount": 146,
         "beforeDate": "2026-10-30T09:00:09.532000Z",
-        "afterDate": "2026-11-29T09:00:11.682000Z",
+        "afterDate": "2026-12-04T09:00:14.991000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.13984289107011635,
-        "thresholdSigned": 0.13984289107011635,
-        "modifiedZ": 5.989532774509133
+        "threshold": 0.16100096941171,
+        "thresholdSigned": 0.16100096941171,
+        "modifiedZ": 6.218918104599844
       }
     },
     {
@@ -58,25 +58,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.161185288005008,
-          36.829458589320964
+          28.161124740824214,
+          36.829509914493926
         ]
       },
       "properties": {
-        "id": "monitor-marmaris-increase-271",
+        "id": "monitor-marmaris-increase-278",
         "regionId": "monitor-marmaris",
         "eventId": "mugla-marmaris-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.22967292368412018,
-        "areaHa": 5.8,
-        "pixelCount": 145,
+        "delta": 0.25036999583244324,
+        "areaHa": 5.12,
+        "pixelCount": 128,
         "beforeDate": "2026-10-30T09:00:09.532000Z",
-        "afterDate": "2026-11-29T09:00:11.682000Z",
+        "afterDate": "2026-12-04T09:00:14.991000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.13984289107011635,
-        "thresholdSigned": 0.13984289107011635,
-        "modifiedZ": 6.281795188821236
+        "threshold": 0.16100096941171,
+        "thresholdSigned": 0.16100096941171,
+        "modifiedZ": 6.097966095218278
       }
     },
     {
@@ -84,25 +84,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.190908420020616,
-          36.766644680829195
+          28.190891092453473,
+          36.76662464999029
         ]
       },
       "properties": {
-        "id": "monitor-marmaris-increase-827",
+        "id": "monitor-marmaris-increase-772",
         "regionId": "monitor-marmaris",
         "eventId": "mugla-marmaris-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.24871030449867249,
-        "areaHa": 3.48,
-        "pixelCount": 87,
+        "delta": 0.26291805505752563,
+        "areaHa": 3.36,
+        "pixelCount": 84,
         "beforeDate": "2026-10-30T09:00:09.532000Z",
-        "afterDate": "2026-11-29T09:00:11.682000Z",
+        "afterDate": "2026-12-04T09:00:14.991000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.13984289107011635,
-        "thresholdSigned": 0.13984289107011635,
-        "modifiedZ": 6.87133181500992
+        "threshold": 0.16100096941171,
+        "thresholdSigned": 0.16100096941171,
+        "modifiedZ": 6.462739369955353
       }
     },
     {
@@ -110,25 +110,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.164572138699075,
-          36.82649323407673
+          28.181654214743652,
+          36.8290917841766
         ]
       },
       "properties": {
-        "id": "monitor-marmaris-increase-352",
+        "id": "monitor-marmaris-increase-312",
         "regionId": "monitor-marmaris",
         "eventId": "mugla-marmaris-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.24050657451152802,
-        "areaHa": 3.44,
-        "pixelCount": 86,
+        "delta": 0.23183761537075043,
+        "areaHa": 2.84,
+        "pixelCount": 71,
         "beforeDate": "2026-10-30T09:00:09.532000Z",
-        "afterDate": "2026-11-29T09:00:11.682000Z",
+        "afterDate": "2026-12-04T09:00:14.991000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.13984289107011635,
-        "thresholdSigned": 0.13984289107011635,
-        "modifiedZ": 6.617284299445851
+        "threshold": 0.16100096941171,
+        "thresholdSigned": 0.16100096941171,
+        "modifiedZ": 5.559228033146319
       }
     },
     {
@@ -136,25 +136,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.181709286265903,
-          36.82903178003042
+          28.20091430876662,
+          36.81915167451162
         ]
       },
       "properties": {
-        "id": "monitor-marmaris-increase-315",
+        "id": "monitor-marmaris-increase-491",
         "regionId": "monitor-marmaris",
         "eventId": "mugla-marmaris-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.20633934438228607,
-        "areaHa": 3.08,
-        "pixelCount": 77,
+        "delta": 0.2525642216205597,
+        "areaHa": 2.7600000000000002,
+        "pixelCount": 69,
         "beforeDate": "2026-10-30T09:00:09.532000Z",
-        "afterDate": "2026-11-29T09:00:11.682000Z",
+        "afterDate": "2026-12-04T09:00:14.991000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.13984289107011635,
-        "thresholdSigned": 0.13984289107011635,
-        "modifiedZ": 5.55921681774646
+        "threshold": 0.16100096941171,
+        "thresholdSigned": 0.16100096941171,
+        "modifiedZ": 6.161752447504842
       }
     },
     {
@@ -162,25 +162,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.2008850959096,
-          36.819145383897116
+          28.164497314076687,
+          36.82626453670096
         ]
       },
       "properties": {
-        "id": "monitor-marmaris-increase-496",
+        "id": "monitor-marmaris-increase-388",
         "regionId": "monitor-marmaris",
         "eventId": "mugla-marmaris-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.2296672761440277,
-        "areaHa": 2.92,
-        "pixelCount": 73,
+        "delta": 0.2783360481262207,
+        "areaHa": 2.52,
+        "pixelCount": 63,
         "beforeDate": "2026-10-30T09:00:09.532000Z",
-        "afterDate": "2026-11-29T09:00:11.682000Z",
+        "afterDate": "2026-12-04T09:00:14.991000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.13984289107011635,
-        "thresholdSigned": 0.13984289107011635,
-        "modifiedZ": 6.281620299651091
+        "threshold": 0.16100096941171,
+        "thresholdSigned": 0.16100096941171,
+        "modifiedZ": 6.910941894398291
       }
     },
     {
@@ -188,25 +188,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.195404187504263,
-          36.832887093212115
+          28.19539194157895,
+          36.83290168287825
         ]
       },
       "properties": {
-        "id": "monitor-marmaris-increase-256",
+        "id": "monitor-marmaris-increase-265",
         "regionId": "monitor-marmaris",
         "eventId": "mugla-marmaris-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.24099555611610413,
-        "areaHa": 2.56,
-        "pixelCount": 64,
+        "delta": 0.2638413608074188,
+        "areaHa": 2.36,
+        "pixelCount": 59,
         "beforeDate": "2026-10-30T09:00:09.532000Z",
-        "afterDate": "2026-11-29T09:00:11.682000Z",
+        "afterDate": "2026-12-04T09:00:14.991000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.13984289107011635,
-        "thresholdSigned": 0.13984289107011635,
-        "modifiedZ": 6.632426748306766
+        "threshold": 0.16100096941171,
+        "thresholdSigned": 0.16100096941171,
+        "modifiedZ": 6.489579955892251
       }
     },
     {
@@ -214,103 +214,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.195928508514825,
-          36.82081869667626
+          28.19598014031885,
+          36.8208878857124
         ]
       },
       "properties": {
-        "id": "monitor-marmaris-increase-463",
+        "id": "monitor-marmaris-increase-455",
         "regionId": "monitor-marmaris",
         "eventId": "mugla-marmaris-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.22602738440036774,
-        "areaHa": 2.08,
-        "pixelCount": 52,
-        "beforeDate": "2026-10-30T09:00:09.532000Z",
-        "afterDate": "2026-11-29T09:00:11.682000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.13984289107011635,
-        "thresholdSigned": 0.13984289107011635,
-        "modifiedZ": 6.168902614421564
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.170845398792903,
-          36.82694744123676
-        ]
-      },
-      "properties": {
-        "id": "monitor-marmaris-increase-370",
-        "regionId": "monitor-marmaris",
-        "eventId": "mugla-marmaris-2021",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.20362554490566254,
-        "areaHa": 1.96,
-        "pixelCount": 49,
-        "beforeDate": "2026-10-30T09:00:09.532000Z",
-        "afterDate": "2026-11-29T09:00:11.682000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.13984289107011635,
-        "thresholdSigned": 0.13984289107011635,
-        "modifiedZ": 5.475177726277622
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.163428903666684,
-          36.80321912932725
-        ]
-      },
-      "properties": {
-        "id": "monitor-marmaris-increase-587",
-        "regionId": "monitor-marmaris",
-        "eventId": "mugla-marmaris-2021",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.180214524269104,
-        "areaHa": 1.96,
-        "pixelCount": 49,
-        "beforeDate": "2026-10-30T09:00:09.532000Z",
-        "afterDate": "2026-11-29T09:00:11.682000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.13984289107011635,
-        "thresholdSigned": 0.13984289107011635,
-        "modifiedZ": 4.750201204761579
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.21236454590089,
-          36.83694735408397
-        ]
-      },
-      "properties": {
-        "id": "monitor-marmaris-increase-210",
-        "regionId": "monitor-marmaris",
-        "eventId": "mugla-marmaris-2021",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.2083188146352768,
+        "delta": 0.24690251052379608,
         "areaHa": 1.8800000000000001,
         "pixelCount": 47,
         "beforeDate": "2026-10-30T09:00:09.532000Z",
-        "afterDate": "2026-11-29T09:00:11.682000Z",
+        "afterDate": "2026-12-04T09:00:14.991000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.13984289107011635,
-        "thresholdSigned": 0.13984289107011635,
-        "modifiedZ": 5.620515702606554
+        "threshold": 0.16100096941171,
+        "thresholdSigned": 0.16100096941171,
+        "modifiedZ": 5.997165967608933
       }
     },
     {
@@ -318,25 +240,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.1672479530548,
-          36.85080263113265
+          28.17087285878172,
+          36.82691477741894
         ]
       },
       "properties": {
-        "id": "monitor-marmaris-increase-95",
+        "id": "monitor-marmaris-increase-371",
         "regionId": "monitor-marmaris",
         "eventId": "mugla-marmaris-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.1704716831445694,
+        "delta": 0.22200217843055725,
         "areaHa": 1.84,
         "pixelCount": 46,
         "beforeDate": "2026-10-30T09:00:09.532000Z",
-        "afterDate": "2026-11-29T09:00:11.682000Z",
+        "afterDate": "2026-12-04T09:00:14.991000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.13984289107011635,
-        "thresholdSigned": 0.13984289107011635,
-        "modifiedZ": 4.4484915451186975
+        "threshold": 0.16100096941171,
+        "thresholdSigned": 0.16100096941171,
+        "modifiedZ": 5.2733109461459025
       }
     },
     {
@@ -344,25 +266,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.185372626974292,
-          36.82476446471367
+          28.185378163132807,
+          36.824744116796786
         ]
       },
       "properties": {
-        "id": "monitor-marmaris-increase-417",
+        "id": "monitor-marmaris-increase-415",
         "regionId": "monitor-marmaris",
         "eventId": "mugla-marmaris-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.19467411935329437,
-        "areaHa": 1.84,
-        "pixelCount": 46,
+        "delta": 0.20856060087680817,
+        "areaHa": 1.8,
+        "pixelCount": 45,
         "beforeDate": "2026-10-30T09:00:09.532000Z",
-        "afterDate": "2026-11-29T09:00:11.682000Z",
+        "afterDate": "2026-12-04T09:00:14.991000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.13984289107011635,
-        "thresholdSigned": 0.13984289107011635,
-        "modifiedZ": 5.197976084353835
+        "threshold": 0.16100096941171,
+        "thresholdSigned": 0.16100096941171,
+        "modifiedZ": 4.882563008639159
       }
     },
     {
@@ -370,51 +292,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.18739250774815,
-          36.82244516664372
+          28.187375083488398,
+          36.82246407135947
         ]
       },
       "properties": {
-        "id": "monitor-marmaris-increase-449",
+        "id": "monitor-marmaris-increase-444",
         "regionId": "monitor-marmaris",
         "eventId": "mugla-marmaris-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.25319603085517883,
-        "areaHa": 1.76,
-        "pixelCount": 44,
-        "beforeDate": "2026-10-30T09:00:09.532000Z",
-        "afterDate": "2026-11-29T09:00:11.682000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.13984289107011635,
-        "thresholdSigned": 0.13984289107011635,
-        "modifiedZ": 7.010242729698297
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.191574198182014,
-          36.8264140385996
-        ]
-      },
-      "properties": {
-        "id": "monitor-marmaris-increase-380",
-        "regionId": "monitor-marmaris",
-        "eventId": "mugla-marmaris-2021",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.32650962471961975,
+        "delta": 0.2750699520111084,
         "areaHa": 1.68,
         "pixelCount": 42,
         "beforeDate": "2026-10-30T09:00:09.532000Z",
-        "afterDate": "2026-11-29T09:00:11.682000Z",
+        "afterDate": "2026-12-04T09:00:14.991000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.13984289107011635,
-        "thresholdSigned": 0.13984289107011635,
-        "modifiedZ": 9.280568106998698
+        "threshold": 0.16100096941171,
+        "thresholdSigned": 0.16100096941171,
+        "modifiedZ": 6.815996169792999
       }
     },
     {
@@ -422,25 +318,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.197918909322674,
-          36.82111242066991
+          28.198030289595,
+          36.82097930562137
         ]
       },
       "properties": {
-        "id": "monitor-marmaris-increase-460",
+        "id": "monitor-marmaris-increase-453",
         "regionId": "monitor-marmaris",
         "eventId": "mugla-marmaris-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.20675146579742432,
-        "areaHa": 1.6,
-        "pixelCount": 40,
+        "delta": 0.22415760159492493,
+        "areaHa": 1.68,
+        "pixelCount": 42,
         "beforeDate": "2026-10-30T09:00:09.532000Z",
-        "afterDate": "2026-11-29T09:00:11.682000Z",
+        "afterDate": "2026-12-04T09:00:14.991000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.13984289107011635,
-        "thresholdSigned": 0.13984289107011635,
-        "modifiedZ": 5.5719791126770195
+        "threshold": 0.16100096941171,
+        "thresholdSigned": 0.16100096941171,
+        "modifiedZ": 5.335969302470753
       }
     },
     {
@@ -448,60 +344,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.163643721130622,
-          36.806681487371634
-        ]
-      },
-      "properties": {
-        "id": "monitor-marmaris-increase-565",
-        "regionId": "monitor-marmaris",
-        "eventId": "mugla-marmaris-2021",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.17254450917243958,
-        "areaHa": 1.36,
-        "pixelCount": 34,
-        "beforeDate": "2026-10-30T09:00:09.532000Z",
-        "afterDate": "2026-11-29T09:00:11.682000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.13984289107011635,
-        "thresholdSigned": 0.13984289107011635,
-        "modifiedZ": 4.512681407949648
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.160876399616456,
-          36.80158634839548
-        ]
-      },
-      "properties": {
-        "id": "monitor-marmaris-increase-594",
-        "regionId": "monitor-marmaris",
-        "eventId": "mugla-marmaris-2021",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.1662774384021759,
-        "areaHa": 1.36,
-        "pixelCount": 34,
-        "beforeDate": "2026-10-30T09:00:09.532000Z",
-        "afterDate": "2026-11-29T09:00:11.682000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.13984289107011635,
-        "thresholdSigned": 0.13984289107011635,
-        "modifiedZ": 4.318607034275159
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.16134349752049,
-          36.80440093512872
+          28.16347353500576,
+          36.80319539065513
         ]
       },
       "properties": {
@@ -510,15 +354,15 @@
         "eventId": "mugla-marmaris-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.1804407835006714,
-        "areaHa": 1.32,
-        "pixelCount": 33,
+        "delta": 0.19485795497894287,
+        "areaHa": 1.68,
+        "pixelCount": 42,
         "beforeDate": "2026-10-30T09:00:09.532000Z",
-        "afterDate": "2026-11-29T09:00:11.682000Z",
+        "afterDate": "2026-12-04T09:00:14.991000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.13984289107011635,
-        "thresholdSigned": 0.13984289107011635,
-        "modifiedZ": 4.757207846343299
+        "threshold": 0.16100096941171,
+        "thresholdSigned": 0.16100096941171,
+        "modifiedZ": 4.484225789546695
       }
     },
     {
@@ -526,25 +370,77 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.215712120669316,
-          36.77510136116613
+          28.167263530003883,
+          36.850771029086054
         ]
       },
       "properties": {
-        "id": "monitor-marmaris-increase-747",
+        "id": "monitor-marmaris-increase-108",
         "regionId": "monitor-marmaris",
         "eventId": "mugla-marmaris-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.17975465953350067,
+        "delta": 0.19023826718330383,
+        "areaHa": 1.6400000000000001,
+        "pixelCount": 41,
+        "beforeDate": "2026-10-30T09:00:09.532000Z",
+        "afterDate": "2026-12-04T09:00:14.991000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.16100096941171,
+        "thresholdSigned": 0.16100096941171,
+        "modifiedZ": 4.3499310260895925
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.191485864435613,
+          36.8263571498779
+        ]
+      },
+      "properties": {
+        "id": "monitor-marmaris-increase-386",
+        "regionId": "monitor-marmaris",
+        "eventId": "mugla-marmaris-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.3865596354007721,
+        "areaHa": 1.48,
+        "pixelCount": 37,
+        "beforeDate": "2026-10-30T09:00:09.532000Z",
+        "afterDate": "2026-12-04T09:00:14.991000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.16100096941171,
+        "thresholdSigned": 0.16100096941171,
+        "modifiedZ": 10.05701186632038
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.18174562667357,
+          36.80171279646222
+        ]
+      },
+      "properties": {
+        "id": "monitor-marmaris-decrease-395",
+        "regionId": "monitor-marmaris",
+        "eventId": "mugla-marmaris-2021",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.11181500554084778,
         "areaHa": 1.24,
         "pixelCount": 31,
         "beforeDate": "2026-10-30T09:00:09.532000Z",
-        "afterDate": "2026-11-29T09:00:11.682000Z",
+        "afterDate": "2026-12-04T09:00:14.991000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.13984289107011635,
-        "thresholdSigned": 0.13984289107011635,
-        "modifiedZ": 4.735960427242252
+        "threshold": 0.07979631662545512,
+        "thresholdSigned": -0.07979631662545512,
+        "modifiedZ": -4.430786331093266
       }
     },
     {
@@ -552,25 +448,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.209188483528145,
-          36.819555244485926
+          28.215735402992735,
+          36.7751042387136
         ]
       },
       "properties": {
-        "id": "monitor-marmaris-increase-489",
+        "id": "monitor-marmaris-increase-707",
         "regionId": "monitor-marmaris",
         "eventId": "mugla-marmaris-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.1959068328142166,
-        "areaHa": 1.08,
-        "pixelCount": 27,
+        "delta": 0.19081346690654755,
+        "areaHa": 1.12,
+        "pixelCount": 28,
         "beforeDate": "2026-10-30T09:00:09.532000Z",
-        "afterDate": "2026-11-29T09:00:11.682000Z",
+        "afterDate": "2026-12-04T09:00:14.991000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.13984289107011635,
-        "thresholdSigned": 0.13984289107011635,
-        "modifiedZ": 5.236149914141069
+        "threshold": 0.16100096941171,
+        "thresholdSigned": 0.16100096941171,
+        "modifiedZ": 4.366652136734023
       }
     },
     {
@@ -578,25 +474,389 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.144750547682033,
-          36.9046454926328
+          28.21001441590407,
+          36.85242317094093
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-decrease-15",
+        "id": "monitor-marmaris-increase-86",
+        "regionId": "monitor-marmaris",
+        "eventId": "mugla-marmaris-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.23547543585300446,
+        "areaHa": 1.04,
+        "pixelCount": 26,
+        "beforeDate": "2026-10-30T09:00:09.532000Z",
+        "afterDate": "2026-12-04T09:00:14.991000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.16100096941171,
+        "thresholdSigned": 0.16100096941171,
+        "modifiedZ": 5.664979820447808
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.163643461911263,
+          36.80666435886032
+        ]
+      },
+      "properties": {
+        "id": "monitor-marmaris-increase-555",
+        "regionId": "monitor-marmaris",
+        "eventId": "mugla-marmaris-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.1879124939441681,
+        "areaHa": 1.04,
+        "pixelCount": 26,
+        "beforeDate": "2026-10-30T09:00:09.532000Z",
+        "afterDate": "2026-12-04T09:00:14.991000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.16100096941171,
+        "thresholdSigned": 0.16100096941171,
+        "modifiedZ": 4.282320576894423
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.210955748030106,
+          36.788548332038346
+        ]
+      },
+      "properties": {
+        "id": "monitor-marmaris-decrease-490",
+        "regionId": "monitor-marmaris",
+        "eventId": "mugla-marmaris-2021",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.2575013041496277,
+        "areaHa": 1.0,
+        "pixelCount": 25,
+        "beforeDate": "2026-10-30T09:00:09.532000Z",
+        "afterDate": "2026-12-04T09:00:14.991000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.07979631662545512,
+        "thresholdSigned": -0.07979631662545512,
+        "modifiedZ": -8.665900883439429
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.212276166885463,
+          36.83647568612025
+        ]
+      },
+      "properties": {
+        "id": "monitor-marmaris-increase-233",
+        "regionId": "monitor-marmaris",
+        "eventId": "mugla-marmaris-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.221198171377182,
+        "areaHa": 1.0,
+        "pixelCount": 25,
+        "beforeDate": "2026-10-30T09:00:09.532000Z",
+        "afterDate": "2026-12-04T09:00:14.991000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.16100096941171,
+        "thresholdSigned": 0.16100096941171,
+        "modifiedZ": 5.249938384659648
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.160783590467744,
+          36.80167569960236
+        ]
+      },
+      "properties": {
+        "id": "monitor-marmaris-increase-591",
+        "regionId": "monitor-marmaris",
+        "eventId": "mugla-marmaris-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.1869358867406845,
+        "areaHa": 1.0,
+        "pixelCount": 25,
+        "beforeDate": "2026-10-30T09:00:09.532000Z",
+        "afterDate": "2026-12-04T09:00:14.991000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.16100096941171,
+        "thresholdSigned": 0.16100096941171,
+        "modifiedZ": 4.253930512633774
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.07813818078484,
+          36.85437607202211
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-608",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.11703596264123917,
+        "areaHa": 9.96,
+        "pixelCount": 249,
+        "beforeDate": "2026-11-07T09:10:11.824000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.06552412860741696,
+        "thresholdSigned": 0.06552412860741696,
+        "modifiedZ": 6.328836133339966
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.09116068841564,
+          36.85045096643696
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-694",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.16637647151947021,
+        "areaHa": 5.08,
+        "pixelCount": 127,
+        "beforeDate": "2026-11-07T09:10:11.824000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.06552412860741696,
+        "thresholdSigned": 0.06552412860741696,
+        "modifiedZ": 9.038431257840422
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.073221166859167,
+          36.828757871162495
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-966",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.17350566387176514,
+        "areaHa": 4.76,
+        "pixelCount": 119,
+        "beforeDate": "2026-11-07T09:10:11.824000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.06552412860741696,
+        "thresholdSigned": 0.06552412860741696,
+        "modifiedZ": 9.42993968121477
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.078099128988654,
+          36.84953588548459
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-696",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.14701762795448303,
+        "areaHa": 4.5200000000000005,
+        "pixelCount": 113,
+        "beforeDate": "2026-11-07T09:10:11.824000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.06552412860741696,
+        "thresholdSigned": 0.06552412860741696,
+        "modifiedZ": 7.975316398828516
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.066864625308757,
+          36.90032646468047
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-106",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.121627077460289,
+        "areaHa": 4.4,
+        "pixelCount": 110,
+        "beforeDate": "2026-11-07T09:10:11.824000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.06552412860741696,
+        "thresholdSigned": 0.06552412860741696,
+        "modifiedZ": 6.580962887046954
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.078860504123018,
+          36.8339396916218
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-915",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.14316442608833313,
+        "areaHa": 3.96,
+        "pixelCount": 99,
+        "beforeDate": "2026-11-07T09:10:11.824000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.06552412860741696,
+        "thresholdSigned": 0.06552412860741696,
+        "modifiedZ": 7.763713048404982
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.06243188366286,
+          36.88787649675096
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-255",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.10887417942285538,
+        "areaHa": 3.44,
+        "pixelCount": 86,
+        "beforeDate": "2026-11-07T09:10:11.824000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.06552412860741696,
+        "thresholdSigned": 0.06552412860741696,
+        "modifiedZ": 5.880621704292609
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.065072747422754,
+          36.889868802035956
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-228",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.1163182184100151,
+        "areaHa": 3.08,
+        "pixelCount": 77,
+        "beforeDate": "2026-11-07T09:10:11.824000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.06552412860741696,
+        "thresholdSigned": 0.06552412860741696,
+        "modifiedZ": 6.289420320374545
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.082251025263034,
+          36.83668635272838
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-889",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.1819741129875183,
+        "areaHa": 2.96,
+        "pixelCount": 74,
+        "beforeDate": "2026-11-07T09:10:11.824000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.06552412860741696,
+        "thresholdSigned": 0.06552412860741696,
+        "modifiedZ": 9.89499504764308
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.083349421156584,
+          36.84765038870214
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-decrease-216",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "decrease",
         "metric": "NDVI",
-        "delta": -0.1444900631904602,
-        "areaHa": 24.400000000000002,
-        "pixelCount": 610,
+        "delta": -0.09904241561889648,
+        "areaHa": 2.84,
+        "pixelCount": 71,
         "beforeDate": "2026-11-07T09:10:11.824000Z",
-        "afterDate": "2026-12-02T09:10:10.707000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.0541966531433999,
-        "thresholdSigned": -0.0541966531433999,
-        "modifiedZ": -8.123381553644068
+        "threshold": 0.061942723921442844,
+        "thresholdSigned": -0.061942723921442844,
+        "modifiedZ": -5.537375495902961
       }
     },
     {
@@ -604,25 +864,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.07809380813713,
-          36.85272526579248
+          28.057427421365144,
+          36.839994117725304
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-increase-219",
+        "id": "monitor-bordubet-increase-842",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.14550040662288666,
-        "areaHa": 15.200000000000001,
-        "pixelCount": 380,
+        "delta": 0.12497967481613159,
+        "areaHa": 2.68,
+        "pixelCount": 67,
         "beforeDate": "2026-11-07T09:10:11.824000Z",
-        "afterDate": "2026-12-02T09:10:10.707000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08251148201608056,
-        "thresholdSigned": 0.08251148201608056,
-        "modifiedZ": 6.725283350791618
+        "threshold": 0.06552412860741696,
+        "thresholdSigned": 0.06552412860741696,
+        "modifiedZ": 6.765074921080153
       }
     },
     {
@@ -630,51 +890,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.14277752611026,
-          36.908544476347075
+          28.07121244583715,
+          36.82647817760205
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-decrease-4",
-        "regionId": "monitor-bordubet",
-        "eventId": "mugla-bordubet-2022",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.13402599096298218,
-        "areaHa": 12.24,
-        "pixelCount": 306,
-        "beforeDate": "2026-11-07T09:10:11.824000Z",
-        "afterDate": "2026-12-02T09:10:10.707000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.0541966531433999,
-        "thresholdSigned": -0.0541966531433999,
-        "modifiedZ": -7.587579455934987
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.091066252209874,
-          36.85040983110693
-        ]
-      },
-      "properties": {
-        "id": "monitor-bordubet-increase-270",
+        "id": "monitor-bordubet-increase-984",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.17312189936637878,
-        "areaHa": 5.44,
-        "pixelCount": 136,
+        "delta": 0.1818835288286209,
+        "areaHa": 2.32,
+        "pixelCount": 58,
         "beforeDate": "2026-11-07T09:10:11.824000Z",
-        "afterDate": "2026-12-02T09:10:10.707000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08251148201608056,
-        "thresholdSigned": 0.08251148201608056,
-        "modifiedZ": 8.1396135878246
+        "threshold": 0.06552412860741696,
+        "thresholdSigned": 0.06552412860741696,
+        "modifiedZ": 9.890020506421564
       }
     },
     {
@@ -682,25 +916,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.062245890866535,
-          36.88792550481039
+          28.057161618427312,
+          36.85112384196612
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-increase-85",
+        "id": "monitor-bordubet-increase-688",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.12638390064239502,
-        "areaHa": 4.24,
-        "pixelCount": 106,
+        "delta": 0.1472109705209732,
+        "areaHa": 1.92,
+        "pixelCount": 48,
         "beforeDate": "2026-11-07T09:10:11.824000Z",
-        "afterDate": "2026-12-02T09:10:10.707000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08251148201608056,
-        "thresholdSigned": 0.08251148201608056,
-        "modifiedZ": 5.746442247390307
+        "threshold": 0.06552412860741696,
+        "thresholdSigned": 0.06552412860741696,
+        "modifiedZ": 7.9859340452093655
       }
     },
     {
@@ -708,25 +942,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.073039461889405,
-          36.82868517631671
+          28.08393295314607,
+          36.850206657684296
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-increase-434",
+        "id": "monitor-bordubet-increase-699",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.18885447084903717,
-        "areaHa": 4.24,
-        "pixelCount": 106,
+        "delta": 0.15981413424015045,
+        "areaHa": 1.92,
+        "pixelCount": 48,
         "beforeDate": "2026-11-07T09:10:11.824000Z",
-        "afterDate": "2026-12-02T09:10:10.707000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08251148201608056,
-        "thresholdSigned": 0.08251148201608056,
-        "modifiedZ": 8.945183792188342
+        "threshold": 0.06552412860741696,
+        "thresholdSigned": 0.06552412860741696,
+        "modifiedZ": 8.67805238251801
       }
     },
     {
@@ -734,25 +968,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.066861313000352,
-          36.90035238959458
+          28.066316402898906,
+          36.819707305140405
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-increase-38",
+        "id": "monitor-bordubet-increase-1031",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.14137043058872223,
-        "areaHa": 4.0,
-        "pixelCount": 100,
+        "delta": 0.11767075210809708,
+        "areaHa": 1.84,
+        "pixelCount": 46,
         "beforeDate": "2026-11-07T09:10:11.824000Z",
-        "afterDate": "2026-12-02T09:10:10.707000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08251148201608056,
-        "thresholdSigned": 0.08251148201608056,
-        "modifiedZ": 6.513812159224083
+        "threshold": 0.06552412860741696,
+        "thresholdSigned": 0.06552412860741696,
+        "modifiedZ": 6.363696382729111
       }
     },
     {
@@ -760,207 +994,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.07880465483585,
-          36.83393321153178
+          28.073729644328488,
+          36.854330240338555
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-increase-412",
+        "id": "monitor-bordubet-increase-650",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.1545092761516571,
-        "areaHa": 3.92,
-        "pixelCount": 98,
-        "beforeDate": "2026-11-07T09:10:11.824000Z",
-        "afterDate": "2026-12-02T09:10:10.707000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.08251148201608056,
-        "thresholdSigned": 0.08251148201608056,
-        "modifiedZ": 7.186573285204274
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.06494476059256,
-          36.88990904962291
-        ]
-      },
-      "properties": {
-        "id": "monitor-bordubet-increase-75",
-        "regionId": "monitor-bordubet",
-        "eventId": "mugla-bordubet-2022",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.13419455289840698,
-        "areaHa": 2.8000000000000003,
-        "pixelCount": 70,
-        "beforeDate": "2026-11-07T09:10:11.824000Z",
-        "afterDate": "2026-12-02T09:10:10.707000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.08251148201608056,
-        "thresholdSigned": 0.08251148201608056,
-        "modifiedZ": 6.1463786939543805
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.082203334764678,
-          36.83663896626234
-        ]
-      },
-      "properties": {
-        "id": "monitor-bordubet-increase-391",
-        "regionId": "monitor-bordubet",
-        "eventId": "mugla-bordubet-2022",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.190776064991951,
-        "areaHa": 2.8000000000000003,
-        "pixelCount": 70,
-        "beforeDate": "2026-11-07T09:10:11.824000Z",
-        "afterDate": "2026-12-02T09:10:10.707000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.08251148201608056,
-        "thresholdSigned": 0.08251148201608056,
-        "modifiedZ": 9.043577051555861
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.07116135185994,
-          36.82645535456585
-        ]
-      },
-      "properties": {
-        "id": "monitor-bordubet-increase-453",
-        "regionId": "monitor-bordubet",
-        "eventId": "mugla-bordubet-2022",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.19481787085533142,
-        "areaHa": 2.12,
-        "pixelCount": 53,
-        "beforeDate": "2026-11-07T09:10:11.824000Z",
-        "afterDate": "2026-12-02T09:10:10.707000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.08251148201608056,
-        "thresholdSigned": 0.08251148201608056,
-        "modifiedZ": 9.250533579860907
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.05715752825579,
-          36.85110387229119
-        ]
-      },
-      "properties": {
-        "id": "monitor-bordubet-increase-266",
-        "regionId": "monitor-bordubet",
-        "eventId": "mugla-bordubet-2022",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.15806426107883453,
-        "areaHa": 1.96,
-        "pixelCount": 49,
-        "beforeDate": "2026-11-07T09:10:11.824000Z",
-        "afterDate": "2026-12-02T09:10:10.707000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.08251148201608056,
-        "thresholdSigned": 0.08251148201608056,
-        "modifiedZ": 7.3686026462310465
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.07370443916167,
-          36.854302051164325
-        ]
-      },
-      "properties": {
-        "id": "monitor-bordubet-increase-237",
-        "regionId": "monitor-bordubet",
-        "eventId": "mugla-bordubet-2022",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.16211141645908356,
-        "areaHa": 1.8,
-        "pixelCount": 45,
-        "beforeDate": "2026-11-07T09:10:11.824000Z",
-        "afterDate": "2026-12-02T09:10:10.707000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.08251148201608056,
-        "thresholdSigned": 0.08251148201608056,
-        "modifiedZ": 7.575833091066637
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.083901638299988,
-          36.85018543208574
-        ]
-      },
-      "properties": {
-        "id": "monitor-bordubet-increase-273",
-        "regionId": "monitor-bordubet",
-        "eventId": "mugla-bordubet-2022",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.18102246522903442,
-        "areaHa": 1.76,
-        "pixelCount": 44,
-        "beforeDate": "2026-11-07T09:10:11.824000Z",
-        "afterDate": "2026-12-02T09:10:10.707000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.08251148201608056,
-        "thresholdSigned": 0.08251148201608056,
-        "modifiedZ": 8.544153968498165
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.06627882450887,
-          36.81971976445546
-        ]
-      },
-      "properties": {
-        "id": "monitor-bordubet-increase-477",
-        "regionId": "monitor-bordubet",
-        "eventId": "mugla-bordubet-2022",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.12811146676540375,
+        "delta": 0.14376196265220642,
         "areaHa": 1.72,
         "pixelCount": 43,
         "beforeDate": "2026-11-07T09:10:11.824000Z",
-        "afterDate": "2026-12-02T09:10:10.707000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08251148201608056,
-        "thresholdSigned": 0.08251148201608056,
-        "modifiedZ": 5.834900500785057
+        "threshold": 0.06552412860741696,
+        "thresholdSigned": 0.06552412860741696,
+        "modifiedZ": 7.796527508510726
       }
     },
     {
@@ -968,25 +1020,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.07666414221697,
-          36.83102475971461
+          28.076640689347084,
+          36.83099261331613
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-increase-424",
+        "id": "monitor-bordubet-increase-952",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.16661496460437775,
+        "delta": 0.1604439914226532,
         "areaHa": 1.56,
         "pixelCount": 39,
         "beforeDate": "2026-11-07T09:10:11.824000Z",
-        "afterDate": "2026-12-02T09:10:10.707000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08251148201608056,
-        "thresholdSigned": 0.08251148201608056,
-        "modifiedZ": 7.806432659850771
+        "threshold": 0.06552412860741696,
+        "thresholdSigned": 0.06552412860741696,
+        "modifiedZ": 8.712641769406032
       }
     },
     {
@@ -994,25 +1046,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.083356827475892,
-          36.84732677204833
+          28.06893735715167,
+          36.90213067317906
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-decrease-330",
+        "id": "monitor-bordubet-decrease-54",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "decrease",
         "metric": "NDVI",
-        "delta": -0.09122686088085175,
+        "delta": -0.12640900909900665,
         "areaHa": 1.52,
         "pixelCount": 38,
         "beforeDate": "2026-11-07T09:10:11.824000Z",
-        "afterDate": "2026-12-02T09:10:10.707000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.0541966531433999,
-        "thresholdSigned": -0.0541966531433999,
-        "modifiedZ": -5.396093848839156
+        "threshold": 0.061942723921442844,
+        "thresholdSigned": -0.061942723921442844,
+        "modifiedZ": -7.040245854433221
       }
     },
     {
@@ -1020,51 +1072,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.06893301402779,
-          36.902125177260764
+          28.139919327292063,
+          36.909203914805886
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-decrease-62",
-        "regionId": "monitor-bordubet",
-        "eventId": "mugla-bordubet-2022",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.1129041239619255,
-        "areaHa": 1.44,
-        "pixelCount": 36,
-        "beforeDate": "2026-11-07T09:10:11.824000Z",
-        "afterDate": "2026-12-02T09:10:10.707000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.0541966531433999,
-        "thresholdSigned": -0.0541966531433999,
-        "modifiedZ": -6.506055896017249
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.07981285774234,
-          36.84757620364879
-        ]
-      },
-      "properties": {
-        "id": "monitor-bordubet-increase-313",
+        "id": "monitor-bordubet-increase-1",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.17590314149856567,
-        "areaHa": 1.44,
-        "pixelCount": 36,
+        "delta": 0.10006551444530487,
+        "areaHa": 1.52,
+        "pixelCount": 38,
         "beforeDate": "2026-11-07T09:10:11.824000Z",
-        "afterDate": "2026-12-02T09:10:10.707000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08251148201608056,
-        "thresholdSigned": 0.08251148201608056,
-        "modifiedZ": 8.282024241752374
+        "threshold": 0.06552412860741696,
+        "thresholdSigned": 0.06552412860741696,
+        "modifiedZ": 5.396882962654716
       }
     },
     {
@@ -1072,25 +1098,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.057079171704466,
-          36.84093883787065
+          28.14166668804539,
+          36.90923996204651
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-increase-357",
+        "id": "monitor-bordubet-increase-2",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.13666044175624847,
-        "areaHa": 1.32,
-        "pixelCount": 33,
+        "delta": 0.1332586705684662,
+        "areaHa": 1.48,
+        "pixelCount": 37,
         "beforeDate": "2026-11-07T09:10:11.824000Z",
-        "afterDate": "2026-12-02T09:10:10.707000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08251148201608056,
-        "thresholdSigned": 0.08251148201608056,
-        "modifiedZ": 6.272642006556472
+        "threshold": 0.06552412860741696,
+        "thresholdSigned": 0.06552412860741696,
+        "modifiedZ": 7.219726221528801
       }
     },
     {
@@ -1098,25 +1124,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.07198764552258,
-          36.90435977151481
+          28.079781976048576,
+          36.847547790307665
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-increase-25",
+        "id": "monitor-bordubet-increase-758",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.11075600236654282,
-        "areaHa": 1.12,
-        "pixelCount": 28,
+        "delta": 0.14922529458999634,
+        "areaHa": 1.48,
+        "pixelCount": 37,
         "beforeDate": "2026-11-07T09:10:11.824000Z",
-        "afterDate": "2026-12-02T09:10:10.707000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08251148201608056,
-        "thresholdSigned": 0.08251148201608056,
-        "modifiedZ": 4.946231727340805
+        "threshold": 0.06552412860741696,
+        "thresholdSigned": 0.06552412860741696,
+        "modifiedZ": 8.096553145025684
       }
     },
     {
@@ -1124,25 +1150,103 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.135202513776118,
-          36.90803638104423
+          28.07998655465393,
+          36.83644519894963
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-increase-13",
+        "id": "monitor-bordubet-increase-895",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.1819343864917755,
+        "delta": 0.1373227834701538,
+        "areaHa": 1.28,
+        "pixelCount": 32,
+        "beforeDate": "2026-11-07T09:10:11.824000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.06552412860741696,
+        "thresholdSigned": 0.06552412860741696,
+        "modifiedZ": 7.442912012559235
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.135181444367014,
+          36.9080518369687
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-22",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.1810178905725479,
+        "areaHa": 1.2,
+        "pixelCount": 30,
+        "beforeDate": "2026-11-07T09:10:11.824000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.06552412860741696,
+        "thresholdSigned": 0.06552412860741696,
+        "modifiedZ": 9.842482910001044
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.066560525335216,
+          36.82560925017732
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-1000",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.12571489810943604,
+        "areaHa": 1.16,
+        "pixelCount": 29,
+        "beforeDate": "2026-11-07T09:10:11.824000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.06552412860741696,
+        "thresholdSigned": 0.06552412860741696,
+        "modifiedZ": 6.805450618377345
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.071989488532964,
+          36.9043592596023
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-63",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.10460524260997772,
         "areaHa": 1.04,
         "pixelCount": 26,
         "beforeDate": "2026-11-07T09:10:11.824000Z",
-        "afterDate": "2026-12-02T09:10:10.707000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08251148201608056,
-        "thresholdSigned": 0.08251148201608056,
-        "modifiedZ": 8.590847962471098
+        "threshold": 0.06552412860741696,
+        "thresholdSigned": 0.06552412860741696,
+        "modifiedZ": 5.646187754624181
       }
     },
     {
@@ -1150,25 +1254,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.066552378211533,
-          36.82568655411462
+          27.215731305933282,
+          38.51628296305744
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-increase-459",
-        "regionId": "monitor-bordubet",
-        "eventId": "mugla-bordubet-2022",
+        "id": "monitor-yamanlar-increase-1547",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.1296597123146057,
-        "areaHa": 1.04,
-        "pixelCount": 26,
-        "beforeDate": "2026-11-07T09:10:11.824000Z",
-        "afterDate": "2026-12-02T09:10:10.707000Z",
+        "delta": 0.37091562151908875,
+        "areaHa": 7.96,
+        "pixelCount": 199,
+        "beforeDate": "2026-11-14T09:09:48.136000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08251148201608056,
-        "thresholdSigned": 0.08251148201608056,
-        "modifiedZ": 5.914176827916363
+        "threshold": 0.2454468274863231,
+        "thresholdSigned": 0.2454468274863231,
+        "modifiedZ": 6.536530862887276
       }
     },
     {
@@ -1176,51 +1280,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.07986444997528,
-          36.83637487044679
+          27.153986363181957,
+          38.56115668044833
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-increase-398",
-        "regionId": "monitor-bordubet",
-        "eventId": "mugla-bordubet-2022",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.15881185233592987,
-        "areaHa": 1.0,
-        "pixelCount": 25,
-        "beforeDate": "2026-11-07T09:10:11.824000Z",
-        "afterDate": "2026-12-02T09:10:10.707000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.08251148201608056,
-        "thresholdSigned": 0.08251148201608056,
-        "modifiedZ": 7.406882290625013
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          27.200518029510956,
-          38.586801310444116
-        ]
-      },
-      "properties": {
-        "id": "monitor-yamanlar-decrease-33",
+        "id": "monitor-yamanlar-decrease-84",
         "regionId": "monitor-yamanlar",
         "eventId": "izmir-yamanlar-2024",
         "direction": "decrease",
         "metric": "NDVI",
-        "delta": -0.43414267897605896,
-        "areaHa": 1.92,
-        "pixelCount": 48,
-        "beforeDate": "2026-10-23T09:09:42.227000Z",
-        "afterDate": "2026-12-02T09:09:42.267000Z",
+        "delta": -0.16103032231330872,
+        "areaHa": 2.16,
+        "pixelCount": 54,
+        "beforeDate": "2026-11-14T09:09:48.136000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.2904329915082923,
-        "thresholdSigned": -0.2904329915082923,
-        "modifiedZ": -4.690044176374371
+        "threshold": 0.043791648224161844,
+        "thresholdSigned": -0.043791648224161844,
+        "modifiedZ": -6.337349756487734
       }
     },
     {
@@ -1228,25 +1306,233 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          27.199622465424703,
-          38.5845456726703
+          27.19547944629899,
+          38.534322298935926
         ]
       },
       "properties": {
-        "id": "monitor-yamanlar-decrease-36",
+        "id": "monitor-yamanlar-increase-1344",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.3321903645992279,
+        "areaHa": 2.08,
+        "pixelCount": 52,
+        "beforeDate": "2026-11-14T09:09:48.136000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.2454468274863231,
+        "thresholdSigned": 0.2454468274863231,
+        "modifiedZ": 5.599322222946988
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.1769806677948,
+          38.518956404971256
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-decrease-341",
         "regionId": "monitor-yamanlar",
         "eventId": "izmir-yamanlar-2024",
         "direction": "decrease",
         "metric": "NDVI",
-        "delta": -0.3685606122016907,
+        "delta": -0.19337844848632812,
+        "areaHa": 1.8800000000000001,
+        "pixelCount": 47,
+        "beforeDate": "2026-11-14T09:09:48.136000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.043791648224161844,
+        "thresholdSigned": -0.043791648224161844,
+        "modifiedZ": -7.120222376234871
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.159666903664572,
+          38.55285132330868
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-1094",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.34600475430488586,
+        "areaHa": 1.6400000000000001,
+        "pixelCount": 41,
+        "beforeDate": "2026-11-14T09:09:48.136000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.2454468274863231,
+        "thresholdSigned": 0.2454468274863231,
+        "modifiedZ": 5.933650938039508
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.1315983531259,
+          38.55416594907432
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-decrease-119",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.08695342391729355,
+        "areaHa": 1.6,
+        "pixelCount": 40,
+        "beforeDate": "2026-11-14T09:09:48.136000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.043791648224161844,
+        "thresholdSigned": -0.043791648224161844,
+        "modifiedZ": -4.544578972800089
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.21480751983057,
+          38.500823546192855
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-1676",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.4239070415496826,
+        "areaHa": 1.44,
+        "pixelCount": 36,
+        "beforeDate": "2026-11-14T09:09:48.136000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.2454468274863231,
+        "thresholdSigned": 0.2454468274863231,
+        "modifiedZ": 7.819001804220309
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.204600421917192,
+          38.53267853655794
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-1374",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.37307846546173096,
+        "areaHa": 1.2,
+        "pixelCount": 30,
+        "beforeDate": "2026-11-14T09:09:48.136000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.2454468274863231,
+        "thresholdSigned": 0.2454468274863231,
+        "modifiedZ": 6.588874893401563
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.13953282214054,
+          38.58029845725539
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-281",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.31184014678001404,
+        "areaHa": 1.16,
+        "pixelCount": 29,
+        "beforeDate": "2026-11-14T09:09:48.136000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.2454468274863231,
+        "thresholdSigned": 0.2454468274863231,
+        "modifiedZ": 5.106816776067628
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.20313222145708,
+          38.533566554231285
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-1363",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.40601035952568054,
+        "areaHa": 1.16,
+        "pixelCount": 29,
+        "beforeDate": "2026-11-14T09:09:48.136000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.2454468274863231,
+        "thresholdSigned": 0.2454468274863231,
+        "modifiedZ": 7.385875561730319
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.219270091370085,
+          38.5458189302892
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-1212",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.35179293155670166,
         "areaHa": 1.08,
         "pixelCount": 27,
-        "beforeDate": "2026-10-23T09:09:42.227000Z",
-        "afterDate": "2026-12-02T09:09:42.267000Z",
+        "beforeDate": "2026-11-14T09:09:48.136000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.2904329915082923,
-        "thresholdSigned": -0.2904329915082923,
-        "modifiedZ": -4.146966266912371
+        "threshold": 0.2454468274863231,
+        "thresholdSigned": 0.2454468274863231,
+        "modifiedZ": 6.073733410342628
       }
     },
     {
@@ -1254,25 +1540,103 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          27.19119091494729,
-          38.5721691198601
+          27.186212186570785,
+          38.55310326892757
         ]
       },
       "properties": {
-        "id": "monitor-yamanlar-decrease-60",
+        "id": "monitor-yamanlar-decrease-127",
         "regionId": "monitor-yamanlar",
         "eventId": "izmir-yamanlar-2024",
         "direction": "decrease",
         "metric": "NDVI",
-        "delta": -0.4148293435573578,
+        "delta": -0.15092822909355164,
+        "areaHa": 1.04,
+        "pixelCount": 26,
+        "beforeDate": "2026-11-14T09:09:48.136000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.043791648224161844,
+        "thresholdSigned": -0.043791648224161844,
+        "modifiedZ": -6.092864121011347
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.185063333212398,
+          38.51818680650459
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-1549",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.49513182044029236,
+        "areaHa": 1.04,
+        "pixelCount": 26,
+        "beforeDate": "2026-11-14T09:09:48.136000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.2454468274863231,
+        "thresholdSigned": 0.2454468274863231,
+        "modifiedZ": 9.54274706670509
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.196083464872764,
+          38.51460562973728
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-1595",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.37482950091362,
+        "areaHa": 1.04,
+        "pixelCount": 26,
+        "beforeDate": "2026-11-14T09:09:48.136000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.2454468274863231,
+        "thresholdSigned": 0.2454468274863231,
+        "modifiedZ": 6.631252547802883
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.192388485542835,
+          38.50118094657848
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-1673",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.323801726102829,
         "areaHa": 1.0,
         "pixelCount": 25,
-        "beforeDate": "2026-10-23T09:09:42.227000Z",
-        "afterDate": "2026-12-02T09:09:42.267000Z",
+        "beforeDate": "2026-11-14T09:09:48.136000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.2904329915082923,
-        "thresholdSigned": -0.2904329915082923,
-        "modifiedZ": -4.530112561836935
+        "threshold": 0.2454468274863231,
+        "thresholdSigned": 0.2454468274863231,
+        "modifiedZ": 5.396304732516119
       }
     }
   ]
