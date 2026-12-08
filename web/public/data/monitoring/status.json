@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-07T13:22:20.801127+00:00",
-  "generatedAt": "2026-12-07T13:22:44.368680+00:00",
+  "checkedAt": "2026-12-08T14:24:02.652454+00:00",
+  "generatedAt": "2026-12-08T14:24:15.609122+00:00",
   "mode": "regional",
   "freshnessMaxAgeDays": 21,
   "featuresUrl": "/data/monitoring/changes.geojson",
@@ -70,17 +70,17 @@
         31.52,
         36.96
       ],
-      "candidateCount": 0,
-      "latestSceneAt": "2026-12-06T08:50:06.850000Z",
-      "status": "insufficient-data",
-      "latestObservationAt": "2026-11-16T08:50:05.822000Z",
-      "referenceObservationAt": "2026-11-08T08:50:13.192000Z",
+      "candidateCount": 17,
+      "latestSceneAt": "2026-12-08T08:50:09.963000Z",
+      "status": "available",
+      "latestObservationAt": "2026-12-08T08:50:09.963000Z",
+      "referenceObservationAt": "2026-11-16T08:50:05.822000Z",
       "summaryUrl": "/data/monitor-manavgat/summary.json",
-      "generatedAt": "2026-11-23T12:36:53.124536+00:00",
-      "fingerprint": "79add2dd53b0bf254ff2ae9163319a58d9ea46845da48ca7491eccca139e2480",
+      "generatedAt": "2026-12-08T14:24:15.609122+00:00",
+      "fingerprint": "61efd53f23c8ec4e18986f611f8954d391b594a611d9eb4b64779767841d4219",
       "detector": {
-        "medianDelta": -0.0033200085163116455,
-        "mad": 0.010711461305618286,
+        "medianDelta": 0.037312448024749756,
+        "mad": 0.02404695749282837,
         "modifiedZThreshold": 3.5,
         "madTolerance": 1e-06,
         "minimumAreaHa": 1.0,
@@ -89,8 +89,7 @@
         "totalCandidates": 17,
         "publishedCandidates": 17,
         "maximumPublishedCandidates": 50
-      },
-      "reason": "Tarih penceresinde yerel bulut/gölge ve kara kapsamı kontrolünü geçen gözlem bulunamadı."
+      }
     },
     {
       "id": "monitor-bordubet",
