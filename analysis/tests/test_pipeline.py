@@ -51,7 +51,7 @@ def configured_run(tmp_path, monkeypatch):
 
     monkeypatch.setattr(pipeline, "candidates", candidates)
     # These tests exercise quality gates, never image generation or live data.
-    for name in ("write_rgb", "write_index", "write_geotiff"):
+    for name in ("write_rgb", "write_swir", "write_index", "write_geotiff"):
         monkeypatch.setattr(pipeline, name, lambda *args, **kwargs: None)
     return config_path, tmp_path, marker
 
@@ -63,6 +63,7 @@ def scene(valid):
         "ndvi": np.where(valid, 0.7, np.nan),
         "nbr": np.where(valid, 0.6, np.nan),
         "rgb": np.zeros((3, 2, 5)),
+        "swir": np.zeros((3, 2, 5)),
     }
 
 

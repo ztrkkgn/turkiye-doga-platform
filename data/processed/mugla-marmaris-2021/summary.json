@@ -13,7 +13,7 @@
     36.86
   ],
   "areaKm2": 201.93,
-  "generatedAt": "2026-11-15T08:31:28.866966+00:00",
+  "generatedAt": "2026-12-09T18:48:10.275374+00:00",
   "methodVersion": "0.1.0",
   "configSha256": "6fcaae674c274fab041f0e828d51adfd55f71970259f6c81d729e9e305bae200",
   "grid": {
@@ -51,6 +51,7 @@
         "ndviMean": 0.587882936000824,
         "nbrMean": 0.39420485496520996,
         "rgbUrl": "/data/marmaris/before-rgb.png",
+        "swirUrl": "/data/marmaris/before-swir.png",
         "ndviUrl": "/data/marmaris/before-ndvi.png",
         "nbrUrl": "/data/marmaris/before-nbr.png",
         "stacUrl": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T35SPA_20210728T084602_L2A"
@@ -76,6 +77,7 @@
         "ndviMean": 0.4140881896018982,
         "nbrMean": 0.1763882339000702,
         "rgbUrl": "/data/marmaris/after-rgb.png",
+        "swirUrl": "/data/marmaris/after-swir.png",
         "ndviUrl": "/data/marmaris/after-ndvi.png",
         "nbrUrl": "/data/marmaris/after-nbr.png",
         "stacUrl": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T35SPA_20210817T085325_L2A"
@@ -100,6 +102,10 @@
       "displayRange": [
         -0.5,
         1.0
+      ],
+      "ndviDeltaDisplayRange": [
+        -0.5,
+        0.5
       ],
       "displayClippingOnly": true
     }
@@ -140,6 +146,7 @@
     "NDVI bitki örtüsünün spektral göstergesidir; ağaç sayısı, hayatta kalma oranı veya biyolojik çeşitlilik değildir.",
     "dNBR sürekli değişimi gösterir; yerel saha kalibrasyonu olmadan hasar sınıfı veya yanan alan toplamı verilmez.",
     "SCL maskesi ve 60 m tampon tüm dumanı, ince bulutları ve topografik gölgeyi gideremeyebilir.",
+    "Doğal renk (RGB) ve yanlış renk (SWIR) görseller gerçek gözlem bağlamını korur (bulut, su ve yapılar görünür kalır); tüm spektral metrikler yalnızca bulut/gölge kontrollü SCL 4/5 ortak kara piksellerinde hesaplanır.",
     "Tarihler yakın mevsimlerden seçildi; kuraklık, fenoloji ve atmosfer değişimleri yangın etkisinden tam ayrılamaz.",
     "Değişim tek başına nedenini veya herhangi bir faaliyetin yasallığını kanıtlamaz. Bağımsız piksel düzeyinde saha doğrulaması yapılmadı.",
     "Yalnızca iki tarihte de geçerli ortak kara pikselleri fark hesabına katılır; maskelenen alanlarda yorum yapılmaz.",
@@ -179,15 +186,17 @@
     "fieldValidated": false
   },
   "assetSha256": {
-    "after-ndvi.png": "43d2a86ad36a674c496c8b58230c2eba2b7f8c10f5c3a8b9fa61f81826073c1d",
-    "after-rgb.png": "28b67c5a6169494f395b5dc8616a9d3bc1260704c98554abe8e7c38bcad0b887",
-    "provenance.json": "ac0712ac5e9139e5a01eb54795467764181c61c821600c4389454bdb7fdd82de",
-    "before-nbr.png": "9bdce6770ef9112af74bcd4245ef97f28ff3dd2df913a1b006ee3e03bacda940",
+    "after-ndvi.png": "db785dff1e47fae876d8391760d8be375b140fe814191a3f4e14663aa010bc11",
+    "after-rgb.png": "02dc8745a247f079d009b8d184e182c4d113b7fa73b7ad831cd3c5253570a27a",
+    "provenance.json": "1345912a95125fab2e006d1b9491c762febee4243b25f96f0dc6cb055453b642",
+    "before-swir.png": "b45a5f61060d26cdbe72f32b1346853fe938a33e45a6baf383775beb3ce11fdb",
+    "before-nbr.png": "c1f7a1dd8fecece233f7664eadda2e7e35f36f567001a8f4ea5f96f4147acfb6",
     "aoi.geojson": "86dc14311c1c70a280f9c79586d158e0ff8adf0aecde23172fc30346349ee64b",
-    "ndvi_delta.png": "18564d01f236decff4fd1ad03a78c20270061570b06ecb9d5588e49398c0a388",
-    "before-ndvi.png": "828efdafe0943debba1d09d93b11bd5f455fd73b638745c15f41dfcb86cc0bfb",
-    "before-rgb.png": "f90d5313e6ebf5a23d7226f73b7b4bae730924c4035f961b333cd9f712b7beff",
+    "ndvi_delta.png": "5ef4d815e422468bcadc38da72c621b5bd9b2871f0a87ab7621820e61ea7bcb5",
+    "after-swir.png": "6831aeec40740d59c25f3f1f0806ab1813e3155f8ce57f18ffb991cbd0fd327b",
+    "before-ndvi.png": "4545e509adfd3ea6b0f5b7e80db89fc06c2e81fe6ca070a23417016fc219de3d",
+    "before-rgb.png": "995fd29159158e7efe63b334ec5b89f85637a6911d22544d8c55fc29c9394915",
     "dnbr.png": "49e58f4437fd915c4092cc0e3155323d333be7034ed8660f2f7c709ee72a4707",
-    "after-nbr.png": "cab948fcf6e276cd67cb6a866ea6ff1160360952d4967f7f335d621fd16cd845"
+    "after-nbr.png": "197af9f4ca04ff89ced790d3b7ab272fbfa393727f940ac184151f0b5acdc186"
   }
 }

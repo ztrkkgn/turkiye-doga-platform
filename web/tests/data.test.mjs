@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { validSummary } from '../lib/data.ts';
+import { copernicusBrowserUrl, freshnessLabel, validSummary } from '../lib/data.ts';
 
 // Synthetic contract fixture: not satellite data and never copied into public/.
 function record() {
@@ -56,4 +56,27 @@ test('loads the generated real Manavgat Sentinel-2 record when available',{skip:
  assert.equal(validSummary(actual,'/data/manavgat/'),true);
  assert.equal(actual.id,'antalya-manavgat-2021');
  assert.ok(actual.periods.every(p=>p.status!=='available'||p.observation.itemId.startsWith('S2')));
+});
+
+const yamanlarPath=new URL('../public/data/yamanlar/summary.json',import.meta.url);
+test('loads the generated real Yamanlar 2024 Sentinel-2 record when available',{skip:!existsSync(yamanlarPath)},()=>{
+ const actual=JSON.parse(readFileSync(yamanlarPath,'utf8'));
+ assert.equal(validSummary(actual,'/data/yamanlar/'),true);
+ assert.equal(actual.id,'izmir-yamanlar-2024');
+ assert.ok(actual.periods.every(p=>p.status!=='available'||(p.observation.itemId.startsWith('S2')&&p.observation.swirUrl?.startsWith('/data/yamanlar/'))));
+});
+
+test('validates optional swirUrl asset path and generates Copernicus Browser verification URLs',()=>{
+ const r=record();
+ r.periods[0].observation.swirUrl='/data/marmaris/before-swir.png';
+ assert.equal(validSummary(r),true);
+ r.periods[0].observation.swirUrl='/data/other/before-swir.png';
+ assert.equal(validSummary(r),false);
+ const url=new URL(copernicusBrowserUrl(36.8421,28.1104,'2026-12-04T09:00:14Z',14));
+ assert.equal(url.hostname,'browser.dataspace.copernicus.eu');
+ assert.equal(url.searchParams.get('datasetId'),'S2_L2A_CDAS');
+ assert.equal(url.searchParams.get('fromTime'),'2026-12-04T00:00:00.000Z');
+ assert.equal(freshnessLabel('2026-12-09T09:00:00Z',Date.parse('2026-12-09T18:00:00Z')),'Bugün');
+ assert.equal(freshnessLabel('2026-12-08T09:00:00Z',Date.parse('2026-12-09T18:00:00Z')),'1 gün önce');
+ assert.equal(freshnessLabel('2026-12-04T09:00:00Z',Date.parse('2026-12-09T18:00:00Z')),'5 gün önce');
 });

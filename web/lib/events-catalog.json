@@ -134,14 +134,15 @@
         27.16,
         38.55
       ],
-      "summary": "İzmir'in kuzeyindeki Yamanlar yangını ve ardından başlatılan rehabilitasyon çalışmaları, OGM'nin resmî kayıtlarında yer alıyor.",
+      "summary": "İzmir'in kuzeyindeki Yamanlar yangını öncesi ve sonrasındaki spektral değişim gerçek Sentinel-2 görüntüleriyle inceleniyor; rehabilitasyon kayıtları OGM kaynaklarından izlenebiliyor.",
       "story": [
         "İzmir Orman Bölge Müdürlüğünün 26 Eylül 2024 tarihli kaydı, Karşıyaka Yamanlar'da 15 Ağustos'ta çıkan yangını ve sonrasındaki saha çalışmalarını belgeliyor. Olay, ormanlarla yerleşim, tarım ve mera alanlarının bir arada bulunduğu bir çevrede yaşandı.",
-        "OGM'nin aynı yıl yayımladığı ikinci kayıt, yangından etkilenen orman alanlarında ağaçlandırma, doğal gençleştirme, erozyon ve sel kontrolü çalışmalarının programlandığını anlatıyor. Bu çalışmaların uzun vadeli etkisi, uygun mevsimlerdeki gözlemler ve saha bilgisiyle izlenmeli.",
-        "2024 yangınının öncesi ve sonrasını karşılaştıran olay analizi henüz üretilmedi. Bu kaynak kaydı rehabilitasyon başarısına ilişkin bir ölçüm değildir. Son uydu gözlemlerindeki değişim adayları, bu tarihsel kayıttan ayrı gösterilir."
+        "Platformun Yamanlar tarihsel analizi, Yamanlar Kule referans çevresindeki sınırlı çalışma penceresinde 14 Ağustos ve 24 Ağustos 2024 tarihli gerçek Sentinel-2 Collection 1 L2A gözlemlerini karşılaştırıyor. Ortak geçerli kara piksellerinde NDVI, NBR ve dNBR değişimleri hesaplanıyor; pencere resmî yangın sınırı değildir.",
+        "OGM'nin aynı yıl yayımladığı ikinci kayıt, yangından etkilenen orman alanlarında ağaçlandırma, doğal gençleştirme, erozyon ve sel kontrolü çalışmalarının programlandığını anlatıyor. Bu çalışmaların uzun vadeli etkisi ve güncel izleme adayları, tarihsel olay analizinden ayrı değerlendirilir."
       ],
       "analysis": {
-        "status": "pending"
+        "status": "available",
+        "summaryUrl": "/data/yamanlar/summary.json"
       },
       "sources": [
         {

@@ -102,46 +102,75 @@ def fresh_status(observed_at, now, max_age_days=21):
 
 
 def choose_usable(options, config, root, common_with=None):
-    """Check local SCL coverage, and common support with a selected latest scene."""
+    """Select the cleanest, full-swath scene passing local SCL and common-support gates."""
     grid = make_grid(config)
     halo = 3
-    expanded = Grid(grid.crs, grid.transform * Affine.translation(-halo, -halo),
+    expanded = Grid(grid.crs, grid.transform @ Affine.translation(-halo, -halo),
                     grid.width + 2*halo, grid.height + 2*halo, grid.mask)
     cache_path = root / 'data/cache' / config['id'] / 'scl-checks.json'
     cache = read_json(cache_path, {})
     grid_key = hashlib.sha256(json.dumps([config['bbox'], config['crs'], config['resolutionM']]).encode()).hexdigest()
     env = dict(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR', CPL_VSIL_CURL_ALLOWED_EXTENSIONS='.tif',
                GDAL_HTTP_TIMEOUT='35', GDAL_HTTP_MAX_RETRY='2', AWS_NO_SIGN_REQUEST='YES')
-    def valid_mask(item):
-        # A small on-disk SCL mask also avoids rereading the selected latest
-        # scene when testing several older references or an unchanged pair.
-        key = hashlib.sha256(f'{grid_key}:{item["id"]}'.encode()).hexdigest()
-        path = cache_path.parent / f'scl-mask-{key}.npy'
-        if path.exists():
+    min_valid = config['minValidFraction']
+    min_swath = config.get('minDataCoverage', 0.90)
+    clean_stop = config.get('cleanValidFraction', 0.88)
+
+    def read_scl_metrics(item):
+        key = f'{grid_key}:{item["id"]}'
+        mask_hash = hashlib.sha256(key.encode()).hexdigest()
+        path = cache_path.parent / f'scl-mask-{mask_hash}.npy'
+        cached = cache.get(key)
+        if path.exists() and isinstance(cached, dict) and 'dataCoverage' in cached:
             mask = np.load(path, allow_pickle=False)
             if mask.shape == grid.mask.shape and mask.dtype == np.bool_:
-                return mask
+                return mask, float(cached['valid']), float(cached['dataCoverage'])
         print(f'SCL quality check {config["id"]}: {item["id"]}', flush=True)
         scl = read_band(item['assets']['scl'], expanded, categorical=True)
         mask = grid.mask & valid_land_mask(scl, halo)[halo:-halo, halo:-halo]
+        data_mask = grid.mask & (scl[halo:-halo, halo:-halo] != 0)
+        area_count = float(grid.mask.sum())
+        valid_fraction = float(mask.sum() / area_count)
+        data_coverage = float(data_mask.sum() / area_count)
         path.parent.mkdir(parents=True, exist_ok=True)
         np.save(path, mask, allow_pickle=False)
-        return mask
+        cache[key] = {'valid': valid_fraction, 'dataCoverage': data_coverage}
+        atomic_json(cache_path, cache)
+        return mask, valid_fraction, data_coverage
 
+    def item_date(item):
+        dt = item.get('properties', {}).get('datetime')
+        return datetime.fromisoformat(dt.replace('Z', '+00:00')) if dt else None
+
+    passing = []
     with rasterio.Env(**env):
-        common_mask = valid_mask(common_with) if common_with is not None else None
-        for item in options[:12]:
-            key = f'{grid_key}:{item["id"]}'
-            fraction = cache.get(key)
-            valid = None
-            if fraction is None or common_mask is not None:
-                valid = valid_mask(item)
-                fraction = float(valid.sum() / grid.mask.sum())
-                cache[key] = fraction
-                atomic_json(cache_path, cache)
-            if fraction >= config['minValidFraction']:
-                if common_mask is None or float((valid & common_mask).sum() / grid.mask.sum()) >= config['minValidFraction']:
-                    return item
+        common_mask = read_scl_metrics(common_with)[0] if common_with is not None else None
+        area_count = float(grid.mask.sum())
+        for index, item in enumerate(options[:12]):
+            valid, fraction, data_coverage = read_scl_metrics(item)
+            if fraction < min_valid:
+                continue
+            effective = float((valid & common_mask).sum() / area_count) if common_mask is not None else fraction
+            if effective < min_valid:
+                continue
+            full_swath = data_coverage >= min_swath
+            passing.append((full_swath, effective, data_coverage, index, item))
+            # Fast-path: stop early if the top-ranked scene is already full-swath and very clean.
+            if full_swath and effective >= clean_stop:
+                return item
+    if passing:
+        dates = [item_date(entry[4]) for entry in passing]
+        newest = max((d for d in dates if d is not None), default=None)
+
+        def rank(entry):
+            full_swath, effective, data_coverage, index, item = entry
+            d = item_date(item)
+            age_days = max(0.0, (newest - d).total_seconds() / 86400) if (newest and d) else float(index)
+            # Prefer complete-swath orbits over diagonally clipped edges, then balance
+            # cloud-free valid coverage against recency (~0.8% coverage per day).
+            return (1 if full_swath else 0, round(effective - 0.008 * age_days, 6), data_coverage, -index)
+
+        return max(passing, key=rank)[4]
     if common_with is not None:
         raise InsufficientData('Güncel gözlemle yeterli ortak geçerli SCL kapsamı sağlayan referans bulunamadı.')
     raise InsufficientData('Tarih penceresinde yerel bulut/gölge ve kara kapsamı kontrolünü geçen gözlem bulunamadı.')
@@ -171,11 +200,11 @@ def process_region(region, settings, root, now, previous):
             options = {p['id']: candidates(config, p) for p in config['periods']}
             if not options['before'] or not options['after']:
                 raise InsufficientData('Referans veya güncel tarih penceresinde C1 katalog kaydı bulunamadı.')
-            base['latestSceneAt'] = options['after'][0]['properties']['datetime']
+            base['latestSceneAt'] = max(item['properties']['datetime'] for item in options['after'])
             selected = {'after': choose_usable(options['after'], config, root)}
             selected['before'] = choose_usable(options['before'], config, root, common_with=selected['after'])
             detection_settings = settings.get('detector', {})
-            source_files = [Path(__file__), Path(__file__).with_name('detection.py'), Path(__file__).with_name('pipeline.py')]
+            source_files = sorted(Path(__file__).parent.glob('*.py'))
             fingerprint = hashlib.sha256(json.dumps({'items': [selected[k]['id'] for k in ['before','after']],
                 'analysis': {key: config[key] for key in ['bbox', 'crs', 'tile', 'resolutionM', 'minValidFraction']},
                 'detector': detection_settings,

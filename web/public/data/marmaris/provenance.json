@@ -1969,14 +1969,14 @@
   },
   "sourceSha256": {
     "__init__.py": "e92b187bf57095ab554e27459bfe06600fdf38ce56fa2f0f9f399373e4c1ed26",
-    "catalog.py": "64e6400a5ff693afd8f818a338c79fefce1a3c3a61f7363931f2ecfe9791e210",
+    "catalog.py": "9e66b44d9b1da1e1616a8559117dae8d74017e4c1bdfa89eb5fb5c71a1dd453f",
     "cli.py": "b1f2e1967ce6b1d86c78c8ac58e6734dfc3da009ccc14d4f28c5f19de2d38a00",
     "config.py": "62020a9c91248e2386e6eb636bf5970dd55d4ec31000e627ca204154a8bf6251",
-    "detection.py": "548d31e1734f0323e14caf1343fe109940d77e40738861f6aed207bffaf7994f",
+    "detection.py": "48e3262ddd177830e0b70feceb1993e4b78f7a292e7fe06781bec721f3a50754",
     "indices.py": "764e98a42c029b978fafa84f51add7ffa546fd1a6238274ac6f75e2ea4066cc2",
-    "monitor.py": "8f4ec7add4efead453d2dd56549d929bd7a1778b1c6201080e089dee34383185",
-    "pipeline.py": "1da5d0aad61ba06009d50556f1d02588a05b7860eeb00eb35bdfd6fdaa774f5a",
-    "raster.py": "1c437d8b344e5e818f5486bfa5f8614e6d1d70df81be3c45f14a8f03c01e7214"
+    "monitor.py": "346c293b1ae6d643d3f405169512320a373708646efb28e66fb8b6f74c9e44be",
+    "pipeline.py": "a2820d062d0e736de6cdbf281a1d66f5fe9f08aed438d02810298c7eb4466a05",
+    "raster.py": "67aa97d6fa38ef58b6692cac465801722fab19bcd995c423a03f45a41082a42d"
   },
   "indexFormulas": {
     "NDVI": "(B08-B04)/(B08+B04)",
@@ -2001,18 +2001,26 @@
       0,
       0.3
     ],
-    "gamma": 1.8
+    "gamma": 1.8,
+    "resampling": "bilinear"
   },
-  "rgbSclClasses": [
-    2,
-    4,
-    5,
-    6,
-    7
-  ],
+  "swirStretch": {
+    "bands": [
+      "B12",
+      "B8A",
+      "B04"
+    ],
+    "reflectanceRange": [
+      0,
+      0.45
+    ],
+    "gamma": 1.7,
+    "resampling": "bilinear"
+  },
+  "rgbSclClasses": "all finite pixels except SCL 0 (NoData) and SCL 1 (saturated/defective)",
   "analysisSclClasses": [
     4,
     5
   ],
-  "generatedAt": "2026-11-15T08:31:28.866966+00:00"
+  "generatedAt": "2026-12-09T18:48:10.275374+00:00"
 }

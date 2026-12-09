@@ -6,25 +6,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.11346602370047,
-          36.90660058681258
+          28.153400095138455,
+          36.8379452571784
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-increase-32",
+        "id": "monitor-bordubet-increase-293",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.15072762966156006,
-        "areaHa": 11.92,
-        "pixelCount": 298,
-        "beforeDate": "2026-11-24T09:10:16.353000Z",
-        "afterDate": "2026-12-07T09:10:13.933000Z",
+        "delta": 0.23789334297180176,
+        "areaHa": 8.08,
+        "pixelCount": 202,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08436004292797035,
-        "thresholdSigned": 0.08436004292797035,
-        "modifiedZ": 7.337851206369241
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 6.015441883206914
       }
     },
     {
@@ -32,25 +32,51 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.115859906609725,
-          36.84246178898814
+          28.078347749373542,
+          36.85443394767362
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-decrease-270",
+        "id": "monitor-bordubet-increase-172",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.23079416155815125,
+        "areaHa": 6.5600000000000005,
+        "pixelCount": 164,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 5.818301747577342
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.14638522809774,
+          36.83749620461801
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-decrease-97",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "decrease",
         "metric": "NDVI",
-        "delta": -0.07215821743011475,
-        "areaHa": 6.76,
-        "pixelCount": 169,
-        "beforeDate": "2026-11-24T09:10:16.353000Z",
-        "afterDate": "2026-12-07T09:10:13.933000Z",
+        "delta": -0.1315944790840149,
+        "areaHa": 6.44,
+        "pixelCount": 161,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.03669027459453529,
-        "thresholdSigned": -0.03669027459453529,
-        "modifiedZ": -5.551011553958929
+        "threshold": 0.10476568962044855,
+        "thresholdSigned": -0.10476568962044855,
+        "modifiedZ": -4.2450198671433865
       }
     },
     {
@@ -58,25 +84,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.084828749418573,
-          36.90211137531064
+          28.091127101441568,
+          36.85047145189989
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-increase-125",
+        "id": "monitor-bordubet-increase-198",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.2366001009941101,
-        "areaHa": 4.88,
-        "pixelCount": 122,
-        "beforeDate": "2026-11-24T09:10:16.353000Z",
-        "afterDate": "2026-12-07T09:10:13.933000Z",
+        "delta": 0.26039671897888184,
+        "areaHa": 4.68,
+        "pixelCount": 117,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08436004292797035,
-        "thresholdSigned": 0.08436004292797035,
-        "modifiedZ": 12.303615126947909
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 6.640347536361338
       }
     },
     {
@@ -84,25 +110,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.125982582305458,
-          36.90889283789745
+          28.15021285306969,
+          36.838058463509945
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-increase-2",
+        "id": "monitor-bordubet-increase-301",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.13069477677345276,
+        "delta": 0.21122664213180542,
         "areaHa": 4.64,
         "pixelCount": 116,
-        "beforeDate": "2026-11-24T09:10:16.353000Z",
-        "afterDate": "2026-12-07T09:10:13.933000Z",
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08436004292797035,
-        "thresholdSigned": 0.08436004292797035,
-        "modifiedZ": 6.17940756832856
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 5.274923122792983
       }
     },
     {
@@ -110,25 +136,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.12267361437812,
-          36.87748007421539
+          28.15374800664515,
+          36.83475778598853
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-increase-427",
+        "id": "monitor-bordubet-increase-329",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.2148505598306656,
-        "areaHa": 4.36,
-        "pixelCount": 109,
-        "beforeDate": "2026-11-24T09:10:16.353000Z",
-        "afterDate": "2026-12-07T09:10:13.933000Z",
+        "delta": 0.22607961297035217,
+        "areaHa": 4.5600000000000005,
+        "pixelCount": 114,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08436004292797035,
-        "thresholdSigned": 0.08436004292797035,
-        "modifiedZ": 11.045900225739114
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 5.687381477496092
       }
     },
     {
@@ -136,25 +162,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.10210688369968,
-          36.88554489129441
+          28.15832943714584,
+          36.83288589694445
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-increase-350",
+        "id": "monitor-bordubet-increase-352",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.26144474744796753,
-        "areaHa": 4.32,
-        "pixelCount": 108,
-        "beforeDate": "2026-11-24T09:10:16.353000Z",
-        "afterDate": "2026-12-07T09:10:13.933000Z",
+        "delta": 0.2987711727619171,
+        "areaHa": 4.5200000000000005,
+        "pixelCount": 113,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08436004292797035,
-        "thresholdSigned": 0.08436004292797035,
-        "modifiedZ": 13.74031127724647
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 7.7059837812601995
       }
     },
     {
@@ -162,51 +188,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.122864422105938,
-          36.905525829057346
+          28.147307179907056,
+          36.83994254965229
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-increase-50",
-        "regionId": "monitor-bordubet",
-        "eventId": "mugla-bordubet-2022",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.15448293089866638,
-        "areaHa": 4.08,
-        "pixelCount": 102,
-        "beforeDate": "2026-11-24T09:10:16.353000Z",
-        "afterDate": "2026-12-07T09:10:13.933000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.08436004292797035,
-        "thresholdSigned": 0.08436004292797035,
-        "modifiedZ": 7.555009733482208
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.13171208949181,
-          36.885428466672366
-        ]
-      },
-      "properties": {
-        "id": "monitor-bordubet-decrease-110",
+        "id": "monitor-bordubet-decrease-88",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "decrease",
         "metric": "NDVI",
-        "delta": -0.08068947494029999,
-        "areaHa": 3.64,
-        "pixelCount": 91,
-        "beforeDate": "2026-11-24T09:10:16.353000Z",
-        "afterDate": "2026-12-07T09:10:13.933000Z",
+        "delta": -0.130827859044075,
+        "areaHa": 4.48,
+        "pixelCount": 112,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.03669027459453529,
-        "thresholdSigned": -0.03669027459453529,
-        "modifiedZ": -6.044350223311811
+        "threshold": 0.10476568962044855,
+        "thresholdSigned": -0.10476568962044855,
+        "modifiedZ": -4.223731274861536
       }
     },
     {
@@ -214,25 +214,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.078978161477398,
-          36.83283914530002
+          28.151787983051673,
+          36.83238233138503
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-increase-862",
+        "id": "monitor-bordubet-increase-370",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.15361295640468597,
-        "areaHa": 3.48,
-        "pixelCount": 87,
-        "beforeDate": "2026-11-24T09:10:16.353000Z",
-        "afterDate": "2026-12-07T09:10:13.933000Z",
+        "delta": 0.2465822547674179,
+        "areaHa": 3.68,
+        "pixelCount": 92,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08436004292797035,
-        "thresholdSigned": 0.08436004292797035,
-        "modifiedZ": 7.504701551046167
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 6.256727906207746
       }
     },
     {
@@ -240,25 +240,181 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.07665330867598,
-          36.82540050467974
+          28.136812021883316,
+          36.8156172929509
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-increase-969",
+        "id": "monitor-bordubet-increase-559",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.2699402868747711,
+        "delta": 0.30472224950790405,
+        "areaHa": 3.6,
+        "pixelCount": 90,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 7.871241718547166
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.078303170262735,
+          36.84936037342946
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-206",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.2640279233455658,
+        "areaHa": 3.44,
+        "pixelCount": 86,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 6.7411839680054575
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.066816644869828,
+          36.90034566524469
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-34",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.2163764387369156,
+        "areaHa": 3.36,
+        "pixelCount": 84,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 5.417929976969721
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.122533194685133,
+          36.82666661852516
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-481",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.35066428780555725,
+        "areaHa": 3.12,
+        "pixelCount": 78,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 9.14702538054561
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.14517855210207,
+          36.84719320846042
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-229",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.2656346559524536,
+        "areaHa": 3.04,
+        "pixelCount": 76,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 6.785801997266304
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.14404770456923,
+          36.843471415258335
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-268",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.27053019404411316,
+        "areaHa": 3.0,
+        "pixelCount": 75,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 6.921748240521022
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.06261470608556,
+          36.88803355019826
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-77",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.2130679041147232,
         "areaHa": 2.92,
         "pixelCount": 73,
-        "beforeDate": "2026-11-24T09:10:16.353000Z",
-        "afterDate": "2026-12-07T09:10:13.933000Z",
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08436004292797035,
-        "thresholdSigned": 0.08436004292797035,
-        "modifiedZ": 14.231584470119909
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 5.326053896313438
       }
     },
     {
@@ -266,51 +422,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.058773420572695,
-          36.853023906263005
+          28.065002346907576,
+          36.889820484454646
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-decrease-239",
-        "regionId": "monitor-bordubet",
-        "eventId": "mugla-bordubet-2022",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.0810524970293045,
-        "areaHa": 2.84,
-        "pixelCount": 71,
-        "beforeDate": "2026-11-24T09:10:16.353000Z",
-        "afterDate": "2026-12-07T09:10:13.933000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.03669027459453529,
-        "thresholdSigned": -0.03669027459453529,
-        "modifiedZ": -6.0653427714937616
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.070032501111314,
-          36.8378810298136
-        ]
-      },
-      "properties": {
-        "id": "monitor-bordubet-increase-782",
+        "id": "monitor-bordubet-increase-72",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.19265636801719666,
-        "areaHa": 2.64,
-        "pixelCount": 66,
-        "beforeDate": "2026-11-24T09:10:16.353000Z",
-        "afterDate": "2026-12-07T09:10:13.933000Z",
+        "delta": 0.2313712239265442,
+        "areaHa": 2.56,
+        "pixelCount": 64,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08436004292797035,
-        "thresholdSigned": 0.08436004292797035,
-        "modifiedZ": 9.762472425845914
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 5.834326433656353
       }
     },
     {
@@ -318,25 +448,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.058963792345814,
-          36.90191253321795
+          28.15091531049205,
+          36.84494312211827
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-increase-137",
+        "id": "monitor-bordubet-increase-256",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.12713317573070526,
-        "areaHa": 2.48,
-        "pixelCount": 62,
-        "beforeDate": "2026-11-24T09:10:16.353000Z",
-        "afterDate": "2026-12-07T09:10:13.933000Z",
+        "delta": 0.2366027534008026,
+        "areaHa": 2.56,
+        "pixelCount": 64,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08436004292797035,
-        "thresholdSigned": 0.08436004292797035,
-        "modifiedZ": 5.973450179620369
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 5.979602962035008
       }
     },
     {
@@ -344,25 +474,207 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.112208757882605,
-          36.841294462920416
+          28.073431199318698,
+          36.82824940999063
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-decrease-277",
+        "id": "monitor-bordubet-increase-454",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
-        "direction": "decrease",
+        "direction": "increase",
         "metric": "NDVI",
-        "delta": -0.07290539145469666,
+        "delta": 0.2724694609642029,
+        "areaHa": 2.4,
+        "pixelCount": 60,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 6.975600554100912
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.14911689927211,
+          36.83568666235277
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-318",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.2571938633918762,
+        "areaHa": 2.2800000000000002,
+        "pixelCount": 57,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 6.5514061009994915
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.152088274270692,
+          36.84251222806791
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-278",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.2540721595287323,
+        "areaHa": 2.2,
+        "pixelCount": 55,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 6.464718201773221
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.154279189860432,
+          36.82689860715859
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-471",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.22424504160881042,
+        "areaHa": 2.12,
+        "pixelCount": 53,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 5.636436498636833
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.159505305269292,
+          36.8364386471042
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-312",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.21959052979946136,
+        "areaHa": 2.04,
+        "pixelCount": 51,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 5.507183414947473
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.07122688615905,
+          36.82652911341942
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-485",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.28052711486816406,
+        "areaHa": 1.96,
+        "pixelCount": 49,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 7.199356912887386
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.141618757277513,
+          36.82049863278631
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-544",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.21915078163146973,
+        "areaHa": 1.96,
+        "pixelCount": 49,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 5.494971864286994
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.13498306121509,
+          36.81225680216767
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-580",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.35290247201919556,
         "areaHa": 1.8800000000000001,
         "pixelCount": 47,
-        "beforeDate": "2026-11-24T09:10:16.353000Z",
-        "afterDate": "2026-12-07T09:10:13.933000Z",
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.03669027459453529,
-        "thresholdSigned": -0.03669027459453529,
-        "modifiedZ": -5.594218530025729
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 9.20917845337626
       }
     },
     {
@@ -370,25 +682,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.124907922295435,
-          36.9055695358609
+          28.05710677991843,
+          36.85115519359726
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-increase-60",
+        "id": "monitor-bordubet-increase-196",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.152155339717865,
-        "areaHa": 1.8,
-        "pixelCount": 45,
-        "beforeDate": "2026-11-24T09:10:16.353000Z",
-        "afterDate": "2026-12-07T09:10:13.933000Z",
+        "delta": 0.28436416387557983,
+        "areaHa": 1.84,
+        "pixelCount": 46,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08436004292797035,
-        "thresholdSigned": 0.08436004292797035,
-        "modifiedZ": 7.4204116704694405
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 7.305909530388435
       }
     },
     {
@@ -396,25 +708,155 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.116943372530443,
-          36.84409316063431
+          28.078280139859448,
+          36.833328489811414
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-increase-701",
+        "id": "monitor-bordubet-increase-367",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.2032172679901123,
+        "delta": 0.23905988037586212,
+        "areaHa": 1.84,
+        "pixelCount": 46,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 6.047835947910097
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.08215022742166,
+          36.83624984799944
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-324",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.3089327812194824,
+        "areaHa": 1.76,
+        "pixelCount": 44,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 7.988165733349366
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.145009322077023,
+          36.83361937540341
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-359",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.26350417733192444,
+        "areaHa": 1.68,
+        "pixelCount": 42,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 6.726639846063994
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.14005905413305,
+          36.81772407226898
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-557",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.1974199116230011,
+        "areaHa": 1.6,
+        "pixelCount": 40,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 4.891518253060683
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.15750837464136,
+          36.82920703413241
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-434",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.21863999962806702,
+        "areaHa": 1.48,
+        "pixelCount": 37,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 5.480787745363883
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.07375656865624,
+          36.85428655656984
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-182",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.22896473109722137,
         "areaHa": 1.44,
         "pixelCount": 36,
-        "beforeDate": "2026-11-24T09:10:16.353000Z",
-        "afterDate": "2026-12-07T09:10:13.933000Z",
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08436004292797035,
-        "thresholdSigned": 0.08436004292797035,
-        "modifiedZ": 10.37317962036992
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 5.767499528535706
       }
     },
     {
@@ -422,25 +864,155 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.063971824120934,
-          36.83945660012421
+          28.076658235812857,
+          36.831013641716886
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-increase-771",
+        "id": "monitor-bordubet-increase-407",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.14767979085445404,
+        "delta": 0.2363290786743164,
+        "areaHa": 1.44,
+        "pixelCount": 36,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 5.972003174178603
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.139737989382883,
+          36.83371123727675
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-358",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.23410487174987793,
+        "areaHa": 1.4000000000000001,
+        "pixelCount": 35,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 5.910238242533257
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.140821890704427,
+          36.829028920648376
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-442",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.25520017743110657,
+        "areaHa": 1.4000000000000001,
+        "pixelCount": 35,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 6.496042602335666
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.15302457180184,
+          36.82877727412834
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-445",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.2339657098054886,
+        "areaHa": 1.4000000000000001,
+        "pixelCount": 35,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 5.906373796339695
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.141560207519277,
+          36.82481349707597
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-510",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.193240687251091,
+        "areaHa": 1.4000000000000001,
+        "pixelCount": 35,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 4.775463624857978
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.15139773334879,
+          36.829527052106734
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-432",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.25449514389038086,
         "areaHa": 1.36,
         "pixelCount": 34,
-        "beforeDate": "2026-11-24T09:10:16.353000Z",
-        "afterDate": "2026-12-07T09:10:13.933000Z",
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08436004292797035,
-        "thresholdSigned": 0.08436004292797035,
-        "modifiedZ": 7.16160324530317
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 6.476464231289279
       }
     },
     {
@@ -448,25 +1020,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.111313822449677,
-          36.82269986421635
+          28.083330564429758,
+          36.847291069601496
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-increase-999",
+        "id": "monitor-bordubet-decrease-55",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
-        "direction": "increase",
+        "direction": "decrease",
         "metric": "NDVI",
-        "delta": 0.15349888801574707,
+        "delta": -0.15798449516296387,
         "areaHa": 1.32,
         "pixelCount": 33,
-        "beforeDate": "2026-11-24T09:10:16.353000Z",
-        "afterDate": "2026-12-07T09:10:13.933000Z",
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08436004292797035,
-        "thresholdSigned": 0.08436004292797035,
-        "modifiedZ": 7.498105296373611
+        "threshold": 0.10476568962044855,
+        "thresholdSigned": -0.10476568962044855,
+        "modifiedZ": -4.977855252793203
       }
     },
     {
@@ -474,25 +1046,155 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.113240153663234,
-          36.84229540065293
+          28.13862540169364,
+          36.8199816185937
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-increase-720",
+        "id": "monitor-bordubet-increase-547",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.1870383471250534,
+        "delta": 0.23155930638313293,
+        "areaHa": 1.24,
+        "pixelCount": 31,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 5.839549373998484
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.072304065776567,
+          36.82970786944463
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-444",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.298414021730423,
+        "areaHa": 1.2,
+        "pixelCount": 30,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 7.696065905002858
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.066282549500038,
+          36.81975019785143
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-549",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.2136363387107849,
+        "areaHa": 1.2,
+        "pixelCount": 30,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 5.341838994176786
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.134154063137128,
+          36.810902858265116
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-decrease-231",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.21703888475894928,
+        "areaHa": 1.16,
+        "pixelCount": 29,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.10476568962044855,
+        "thresholdSigned": -0.10476568962044855,
+        "modifiedZ": -6.617761278027126
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.079839041438817,
+          36.847602436078716
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-234",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.2458338737487793,
+        "areaHa": 1.12,
+        "pixelCount": 28,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 6.235945800931027
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.057282731104397,
+          36.840913283775535
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-291",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.2488074153661728,
         "areaHa": 1.04,
         "pixelCount": 26,
-        "beforeDate": "2026-11-24T09:10:16.353000Z",
-        "afterDate": "2026-12-07T09:10:13.933000Z",
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08436004292797035,
-        "thresholdSigned": 0.08436004292797035,
-        "modifiedZ": 9.437598050876256
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 6.318519320833752
       }
     },
     {
@@ -500,25 +1202,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.11580197365831,
-          36.88311853942916
+          28.082279476153733,
+          36.83754722356846
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-increase-381",
+        "id": "monitor-bordubet-increase-315",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.17409881949424744,
-        "areaHa": 1.0,
-        "pixelCount": 25,
-        "beforeDate": "2026-11-24T09:10:16.353000Z",
-        "afterDate": "2026-12-07T09:10:13.933000Z",
+        "delta": 0.23515088856220245,
+        "areaHa": 1.04,
+        "pixelCount": 26,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08436004292797035,
-        "thresholdSigned": 0.08436004292797035,
-        "modifiedZ": 8.689341497160056
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 5.939285520555475
       }
     },
     {
@@ -526,25 +1228,77 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.0664950780794,
-          36.83883205104604
+          28.14377401607793,
+          36.83145894990649
         ]
       },
       "properties": {
-        "id": "monitor-bordubet-increase-777",
+        "id": "monitor-bordubet-increase-397",
         "regionId": "monitor-bordubet",
         "eventId": "mugla-bordubet-2022",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.1961214393377304,
+        "delta": 0.24418257176876068,
+        "areaHa": 1.04,
+        "pixelCount": 26,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 6.190090106120876
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.142374103763967,
+          36.82722881138382
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-474",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.17888599634170532,
+        "areaHa": 1.04,
+        "pixelCount": 26,
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 4.376842213753384
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.079630005433607,
+          36.83501404895141
+        ]
+      },
+      "properties": {
+        "id": "monitor-bordubet-increase-343",
+        "regionId": "monitor-bordubet",
+        "eventId": "mugla-bordubet-2022",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.24884071946144104,
         "areaHa": 1.0,
         "pixelCount": 25,
-        "beforeDate": "2026-11-24T09:10:16.353000Z",
-        "afterDate": "2026-12-07T09:10:13.933000Z",
+        "beforeDate": "2026-10-30T09:00:12.845000Z",
+        "afterDate": "2026-12-04T09:00:18.296000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08436004292797035,
-        "thresholdSigned": 0.08436004292797035,
-        "modifiedZ": 9.962847771736492
+        "threshold": 0.14731017375893732,
+        "thresholdSigned": 0.14731017375893732,
+        "modifiedZ": 6.319444156174004
       }
     }
   ]

@@ -28,19 +28,26 @@ def candidates(config, period):
         query={'eo:cloud_cover': {'lte': config['maxSceneCloudCover']}},
         max_items=200, method='GET').item_collection()
     items = [item.to_dict() for item in items if config['tile'] in item.id]
-    # Deduplicate acquisitions. Prefer the latest processing baseline/sequence.
-    by_date = {}
+    # Deduplicate same-orbit acquisitions while keeping distinct same-day orbits.
+    by_orbit_date = {}
     for item in items:
         p = item['properties']
-        key = (p['datetime'][:10], p.get('platform'))
+        key = (p['datetime'][:10], p.get('platform'), p.get('sat:relative_orbit') or p['datetime'][11:16])
         ranking = (float(p.get('s2:processing_baseline', 0)), int(p.get('s2:sequence', 0)))
-        old = by_date.get(key)
+        old = by_orbit_date.get(key)
         if old is None or ranking > old[0]:
-            by_date[key] = ranking, item
+            by_orbit_date[key] = ranking, item
     target = datetime.fromisoformat(period['target'])
-    return sorted([v[1] for v in by_date.values()], key=lambda item: (
-        abs((datetime.fromisoformat(item['properties']['datetime'][:10]) - target).days),
-        item['properties'].get('eo:cloud_cover', 100), item['id']))
+
+    def sort_key(item):
+        p = item['properties']
+        days = abs((datetime.fromisoformat(p['datetime'][:10]) - target).days)
+        cloud = float(p.get('eo:cloud_cover', 100))
+        nodata = float(p.get('s2:nodata_pixel_percentage', 0))
+        # Balance target proximity with scene cleanliness and swath completeness.
+        return (days * 1.5 + cloud + nodata * 0.5, days, cloud, item['id'])
+
+    return sorted([v[1] for v in by_orbit_date.values()], key=sort_key)
 
 
 def probe(config, destination):

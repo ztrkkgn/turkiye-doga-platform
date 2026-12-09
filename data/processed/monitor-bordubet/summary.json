@@ -13,7 +13,7 @@
     36.91
   ],
   "areaKm2": 118.6864,
-  "generatedAt": "2026-12-09T16:42:03.751668+00:00",
+  "generatedAt": "2026-12-09T19:05:46.680846+00:00",
   "methodVersion": "0.1.0",
   "configSha256": "511d9a6f3c9ef3a8e7575aa117e61549d32a05d93f08e83c83c4b35af6c379f1",
   "grid": {
@@ -40,20 +40,21 @@
       "target": "2026-11-24",
       "status": "available",
       "observation": {
-        "datetime": "2026-11-24T09:10:16.353000Z",
-        "itemId": "S2A_T35SNA_20261124T090219_L2A",
-        "productId": "S2A_MSIL2A_20261124T090221_N0513_R007_T35SNA_20261124T122215.SAFE",
-        "cloudCover": 20.296827,
+        "datetime": "2026-10-30T09:00:12.845000Z",
+        "itemId": "S2C_T35SNA_20261030T085758_L2A",
+        "productId": "S2C_MSIL2A_20261030T085101_N0513_R107_T35SNA_20261030T123008.SAFE",
+        "cloudCover": 20.027687,
         "baseline": "05.13",
         "boaOffsetApplied": null,
-        "validFraction": 0.5336045241914827,
-        "validPixelCount": 158329,
-        "ndviMean": 0.6732337474822998,
-        "nbrMean": 0.42849719524383545,
-        "rgbUrl": "/data/monitor-bordubet/20261124-20261207-e6d8cd16c743__before-rgb.png",
-        "ndviUrl": "/data/monitor-bordubet/20261124-20261207-e6d8cd16c743__before-ndvi.png",
-        "nbrUrl": "/data/monitor-bordubet/20261124-20261207-e6d8cd16c743__before-nbr.png",
-        "stacUrl": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T35SNA_20261124T090219_L2A"
+        "validFraction": 0.8867435527575189,
+        "validPixelCount": 263111,
+        "ndviMean": 0.6417995691299438,
+        "nbrMean": 0.3810046911239624,
+        "rgbUrl": "/data/monitor-bordubet/20261030-20261204-def3ce9bc20e__before-rgb.png",
+        "swirUrl": "/data/monitor-bordubet/20261030-20261204-def3ce9bc20e__before-swir.png",
+        "ndviUrl": "/data/monitor-bordubet/20261030-20261204-def3ce9bc20e__before-ndvi.png",
+        "nbrUrl": "/data/monitor-bordubet/20261030-20261204-def3ce9bc20e__before-nbr.png",
+        "stacUrl": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2C_T35SNA_20261030T085758_L2A"
       },
       "rejectedCandidates": []
     },
@@ -65,20 +66,21 @@
       "target": "2026-12-09",
       "status": "available",
       "observation": {
-        "datetime": "2026-12-07T09:10:13.933000Z",
-        "itemId": "S2B_T35SNA_20261207T090356_L2A",
-        "productId": "S2B_MSIL2A_20261207T090259_N0513_R007_T35SNA_20261207T112653.SAFE",
-        "cloudCover": 0.713312,
+        "datetime": "2026-12-04T09:00:18.296000Z",
+        "itemId": "S2B_T35SNA_20261204T085647_L2A",
+        "productId": "S2B_MSIL2A_20261204T085239_N0513_R107_T35SNA_20261204T111930.SAFE",
+        "cloudCover": 0.870131,
         "baseline": "05.13",
         "boaOffsetApplied": null,
-        "validFraction": 0.6006248399142614,
-        "validPixelCount": 178215,
-        "ndviMean": 0.6973145008087158,
-        "nbrMean": 0.41651639342308044,
-        "rgbUrl": "/data/monitor-bordubet/20261124-20261207-e6d8cd16c743__after-rgb.png",
-        "ndviUrl": "/data/monitor-bordubet/20261124-20261207-e6d8cd16c743__after-ndvi.png",
-        "nbrUrl": "/data/monitor-bordubet/20261124-20261207-e6d8cd16c743__after-nbr.png",
-        "stacUrl": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T35SNA_20261207T090356_L2A"
+        "validFraction": 0.8163226789253023,
+        "validPixelCount": 242216,
+        "ndviMean": 0.6595762372016907,
+        "nbrMean": 0.382866770029068,
+        "rgbUrl": "/data/monitor-bordubet/20261030-20261204-def3ce9bc20e__after-rgb.png",
+        "swirUrl": "/data/monitor-bordubet/20261030-20261204-def3ce9bc20e__after-swir.png",
+        "ndviUrl": "/data/monitor-bordubet/20261030-20261204-def3ce9bc20e__after-ndvi.png",
+        "nbrUrl": "/data/monitor-bordubet/20261030-20261204-def3ce9bc20e__after-nbr.png",
+        "stacUrl": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T35SNA_20261204T085647_L2A"
       },
       "rejectedCandidates": []
     }
@@ -87,19 +89,23 @@
     "fire": {
       "before": "before",
       "after": "after",
-      "pixelCount": 153112,
-      "commonValidFraction": 0.5160220547594333,
-      "commonAreaKm2": 61.2448,
-      "ndviDeltaMean": 0.02672509104013443,
-      "dnbrMean": 0.010095737874507904,
-      "dnbrMedian": 0.012221947312355042,
-      "beforeNdviCommonMean": 0.6715731620788574,
-      "afterNdviCommonMean": 0.6982982754707336,
-      "dnbrUrl": "/data/monitor-bordubet/20261124-20261207-e6d8cd16c743__dnbr.png",
-      "ndviDeltaUrl": "/data/monitor-bordubet/20261124-20261207-e6d8cd16c743__ndvi_delta.png",
+      "pixelCount": 234971,
+      "commonValidFraction": 0.7919053910136292,
+      "commonAreaKm2": 93.9884,
+      "ndviDeltaMean": 0.02673976495862007,
+      "dnbrMean": -0.007512796204537153,
+      "dnbrMedian": -0.005550205707550049,
+      "beforeNdviCommonMean": 0.6320616602897644,
+      "afterNdviCommonMean": 0.6588014364242554,
+      "dnbrUrl": "/data/monitor-bordubet/20261030-20261204-def3ce9bc20e__dnbr.png",
+      "ndviDeltaUrl": "/data/monitor-bordubet/20261030-20261204-def3ce9bc20e__ndvi_delta.png",
       "displayRange": [
         -0.5,
         1.0
+      ],
+      "ndviDeltaDisplayRange": [
+        -0.5,
+        0.5
       ],
       "displayClippingOnly": true
     }
@@ -120,6 +126,7 @@
     "NDVI bitki örtüsünün spektral göstergesidir; ağaç sayısı, hayatta kalma oranı veya biyolojik çeşitlilik değildir.",
     "dNBR sürekli değişimi gösterir; yerel saha kalibrasyonu olmadan hasar sınıfı veya yanan alan toplamı verilmez.",
     "SCL maskesi ve 60 m tampon tüm dumanı, ince bulutları ve topografik gölgeyi gideremeyebilir.",
+    "Doğal renk (RGB) ve yanlış renk (SWIR) görseller gerçek gözlem bağlamını korur (bulut, su ve yapılar görünür kalır); tüm spektral metrikler yalnızca bulut/gölge kontrollü SCL 4/5 ortak kara piksellerinde hesaplanır.",
     "Tarihler yakın mevsimlerden seçildi; kuraklık, fenoloji ve atmosfer değişimleri yangın etkisinden tam ayrılamaz.",
     "Değişim tek başına nedenini veya herhangi bir faaliyetin yasallığını kanıtlamaz. Bağımsız piksel düzeyinde saha doğrulaması yapılmadı.",
     "Yalnızca iki tarihte de geçerli ortak kara pikselleri fark hesabına katılır; maskelenen alanlarda yorum yapılmaz.",
@@ -159,16 +166,18 @@
     "fieldValidated": false
   },
   "assetSha256": {
-    "20261124-20261207-e6d8cd16c743__dnbr.png": "aa09cabbe08f11c724820cb1265407e37a91aea9a86ebc1d279299d30f74b74c",
-    "20261124-20261207-e6d8cd16c743__after-rgb.png": "dbe2f32d8fb8c5a01d3083ed958656699666e92c3e8af2859ead77ed34d55042",
-    "20261124-20261207-e6d8cd16c743__before-rgb.png": "72faf0fb7fbed9f33615369c1dc0e164315689f1a51bd9f7f9794232b1ad720d",
-    "20261124-20261207-e6d8cd16c743__ndvi_delta.png": "3b45963677b03b1dcf3272d7c07a3d839043c42beaabd08d381260a4a592246d",
-    "20261124-20261207-e6d8cd16c743__before-nbr.png": "c4bcd866a8f649cffaccbce443493a389737299c0e91292f79e5bb5870035c40",
-    "20261124-20261207-e6d8cd16c743__before-ndvi.png": "7959c700fc9e2dd1f90d87b4bea0cc01985b6e35ad963cfbdee95f1b6ebbd0ab",
-    "provenance.json": "b09e69e1434c66aa09de318eda7b111598c25438a25fd1690cdc0b206901c441",
-    "20261124-20261207-e6d8cd16c743__after-ndvi.png": "e8857ba22916db62f1cf1296436df12de0de87c49488d6ead1009c418495c06c",
+    "20261030-20261204-def3ce9bc20e__after-ndvi.png": "2dcf3107d4597c0b6256f5d5743a272490532b0987f56955f6c44b8ded7acee8",
+    "20261030-20261204-def3ce9bc20e__after-rgb.png": "2de707a22a7e45205ecfb27217373ddeff53bd16c0c0dc9449b792ed9ee1030e",
+    "provenance.json": "d321de5c355343144fc10044c34b2e137fda60e9e715afe5f74a5100e5d44d51",
+    "20261030-20261204-def3ce9bc20e__before-swir.png": "3bb02676021f7722be4008eb17703c2138406e8ca92432ae89decad6ed95bc31",
+    "20261030-20261204-def3ce9bc20e__before-nbr.png": "aa15ddd4ff665b0e52a31bda863f001923d1d4ca7fe05509c1a66013c5e2a562",
     "aoi.geojson": "bfc8205c4e0eb2896dd4576f419a9f0807a5559ee312a0b7cebeec21b70f093c",
-    "20261124-20261207-e6d8cd16c743__after-nbr.png": "fe8ff02dbd704c7ef0432ad955e30973bfa9b0a0096e3da76cc7fa7deb3de3f0"
+    "20261030-20261204-def3ce9bc20e__ndvi_delta.png": "e0d98ec6019c65fe0dad3952223a235447bf43d7e02145f6667648d875f79e81",
+    "20261030-20261204-def3ce9bc20e__after-swir.png": "716a2a7e8f88203991ff5c679416b35e35839cbe60fcc646a8699f2e47f89249",
+    "20261030-20261204-def3ce9bc20e__before-ndvi.png": "dfe97515720a691c135394b3f57b0d156c872c8fcea5a836fe40b4b5431d07f5",
+    "20261030-20261204-def3ce9bc20e__before-rgb.png": "57f3982d9001ae86dbbaec35ac070fbc35d9ce7ba67f63c14bbb20f3a66d37f4",
+    "20261030-20261204-def3ce9bc20e__dnbr.png": "b2d734886477b811a68b80fc965680b3dc77e8f11efca18d0f866939d2c7d040",
+    "20261030-20261204-def3ce9bc20e__after-nbr.png": "4435055e7be5fc5adb3e2a58af336053a0a1f3c3b2db100c050b2a6d5fe06037"
   },
-  "imageFilePrefix": "20261124-20261207-e6d8cd16c743__"
+  "imageFilePrefix": "20261030-20261204-def3ce9bc20e__"
 }

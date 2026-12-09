@@ -12,7 +12,7 @@ from rasterio.warp import transform_bounds, transform_geom, reproject
 from PIL import Image
 from affine import Affine
 
-from .indices import reflectance, valid_land_mask, normalized_difference, buffered_cloud_mask
+from .indices import reflectance, valid_land_mask, normalized_difference
 
 
 @dataclass
@@ -59,9 +59,10 @@ def read_band(asset, grid, categorical=False):
 def read_scene(item, grid):
     assets = item['assets']
     halo = 3
-    expanded = Grid(grid.crs, grid.transform * Affine.translation(-halo, -halo),
+    expanded = Grid(grid.crs, grid.transform @ Affine.translation(-halo, -halo),
                     grid.width + 2*halo, grid.height + 2*halo, grid.mask)
     scl = read_band(assets['scl'], expanded, categorical=True)
+    scl_inner = scl[halo:-halo, halo:-halo]
     valid = grid.mask & valid_land_mask(scl, halo)[halo:-halo, halo:-halo]
     bands = {}
     for key in ['red', 'green', 'blue', 'nir', 'nir08', 'swir22']:
@@ -74,14 +75,19 @@ def read_scene(item, grid):
     nbr = normalized_difference(bands['nir08'], bands['swir22'])
     valid &= np.isfinite(ndvi) & np.isfinite(nbr)
     ndvi[~valid], nbr[~valid] = np.nan, np.nan
+    # Visual composites (RGB and SWIR false color) preserve real measured pixels
+    # (including water, beaches, urban areas, and visible clouds) without artificial
+    # circular cloud-mask cutouts or rotated grid.mask edge notches.
+    # Only genuine sensor NoData (SCL 0) and saturated/defective (SCL 1) are masked.
+    # Analysis statistics remain strictly restricted to SCL 4/5 + 60 m cloud buffer.
+    visual_valid = ~np.isin(scl_inner, [0, 1])
     rgb = np.stack([bands[k] for k in ['red', 'green', 'blue']])
-    # RGB retains water, dark and unclassified surfaces as observational context.
-    # Analysis statistics remain restricted to SCL 4/5 on both dates.
-    rgb_valid = grid.mask & np.isin(scl[halo:-halo, halo:-halo], [2,4,5,6,7])
-    rgb_valid &= ~buffered_cloud_mask(scl, halo)[halo:-halo, halo:-halo]
-    rgb_valid &= np.all(np.isfinite(rgb), axis=0)
+    rgb_valid = visual_valid & np.all(np.isfinite(rgb), axis=0)
     rgb[:, ~rgb_valid] = np.nan
-    return {'ndvi': ndvi, 'nbr': nbr, 'rgb': rgb, 'valid': valid}
+    swir = np.stack([bands[k] for k in ['swir22', 'nir08', 'red']])
+    swir_valid = visual_valid & np.all(np.isfinite(swir), axis=0)
+    swir[:, ~swir_valid] = np.nan
+    return {'ndvi': ndvi, 'nbr': nbr, 'rgb': rgb, 'swir': swir, 'valid': valid}
 
 
 def write_geotiff(path, arrays, grid, descriptions):
@@ -94,7 +100,7 @@ def write_geotiff(path, arrays, grid, descriptions):
             dst.set_band_description(band, description)
 
 
-def display_array(array, grid, bbox):
+def display_array(array, grid, bbox, resampling=Resampling.nearest):
     """Shared Web Mercator grid; image-source geographic corners match the map."""
     display_bounds = transform_bounds('EPSG:4326', 'EPSG:3857', *bbox)
     height, width = grid.height, grid.width
@@ -102,29 +108,38 @@ def display_array(array, grid, bbox):
     output = np.full((height, width), np.nan, dtype=np.float32)
     reproject(array, output, src_transform=grid.transform, src_crs=grid.crs,
               dst_transform=transform, dst_crs='EPSG:3857', src_nodata=np.nan,
-              dst_nodata=np.nan, resampling=Resampling.nearest)
+              dst_nodata=np.nan, resampling=resampling)
     return output
 
 
-def write_rgb(path, array, grid, bbox):
-    display = np.stack([display_array(a, grid, bbox) for a in array])
+def write_rgb(path, array, grid, bbox, max_reflectance=0.30, gamma=1.8):
+    display = np.stack([display_array(a, grid, bbox, resampling=Resampling.bilinear) for a in array])
     valid = np.all(np.isfinite(display), axis=0)
-    # Identical fixed 0–0.30 reflectance stretch and gamma for both dates.
-    rgb = np.nan_to_num(np.clip(display / 0.30, 0, 1)) ** (1/1.8)
+    # Identical fixed reflectance stretch and gamma for both dates.
+    rgb = np.nan_to_num(np.clip(display / max_reflectance, 0, 1)) ** (1/gamma)
     rgba = np.dstack([(rgb.transpose(1, 2, 0) * 255).astype('uint8'), valid.astype('uint8')*255])
     Image.fromarray(rgba).save(path)
 
 
+def write_swir(path, array, grid, bbox):
+    """Copernicus-style False Color SWIR (B12, B8A, B04) highlighting burn scars and moisture."""
+    write_rgb(path, array, grid, bbox, max_reflectance=0.45, gamma=1.7)
+
+
 def write_index(path, array, grid, bbox, kind):
-    a = display_array(array, grid, bbox)
+    a = display_array(array, grid, bbox, resampling=Resampling.nearest)
     if kind == 'dnbr':
-        positions = [-0.5, 0, 1]
+        positions = [-0.5, 0, 1.0]
         colors = [[40,100,150], [242,235,215], [183,71,37]]
     elif kind == 'delta':
-        positions = [-1, 0, 1]
-        colors = [[183,71,37], [242,235,215], [30,113,92]]
+        # Diverging [-0.5, +0.5] range keeps both major fire drops and short-term shifts legible.
+        positions = [-0.5, 0, 0.5]
+        colors = [[183,71,37], [242,235,215], [26,120,94]]
+    elif kind == 'nbr':
+        positions = [-0.4, 0.0, 0.25, 0.55, 1.0]
+        colors = [[166,77,46], [230,218,195], [174,198,154], [64,132,96], [20,78,56]]
     else:
-        positions = [-1, 0, 1]
-        colors = [[162,142,117], [239,234,210], [24,92,57]]
+        positions = [-0.2, 0.0, 0.2, 0.45, 0.75, 1.0]
+        colors = [[138,118,98], [216,204,179], [229,224,186], [142,184,121], [46,125,75], [18,74,47]]
     channels = [np.interp(np.nan_to_num(a), positions, np.array(colors)[:,i]).astype('uint8') for i in range(3)]
     Image.fromarray(np.dstack(channels + [(np.isfinite(a)*255).astype('uint8')])).save(path)

@@ -14,7 +14,7 @@ from . import __version__
 from .catalog import candidates, EARTH_SEARCH, COLLECTION
 from .indices import comparison
 from .config import public_slug
-from .raster import (aoi_geometry, make_grid, read_scene, write_geotiff, write_index, write_rgb)
+from .raster import (aoi_geometry, make_grid, read_scene, write_geotiff, write_index, write_rgb, write_swir)
 
 LIMITATIONS = [
     'Çalışma penceresi resmî yangın sınırı değildir; karma arazi örtüsü içerir ve bütün bölgeyi temsil etmez.',
@@ -22,6 +22,7 @@ LIMITATIONS = [
     'NDVI bitki örtüsünün spektral göstergesidir; ağaç sayısı, hayatta kalma oranı veya biyolojik çeşitlilik değildir.',
     'dNBR sürekli değişimi gösterir; yerel saha kalibrasyonu olmadan hasar sınıfı veya yanan alan toplamı verilmez.',
     'SCL maskesi ve 60 m tampon tüm dumanı, ince bulutları ve topografik gölgeyi gideremeyebilir.',
+    'Doğal renk (RGB) ve yanlış renk (SWIR) görseller gerçek gözlem bağlamını korur (bulut, su ve yapılar görünür kalır); tüm spektral metrikler yalnızca bulut/gölge kontrollü SCL 4/5 ortak kara piksellerinde hesaplanır.',
     'Tarihler yakın mevsimlerden seçildi; kuraklık, fenoloji ve atmosfer değişimleri yangın etkisinden tam ayrılamaz.',
     'Değişim tek başına nedenini veya herhangi bir faaliyetin yasallığını kanıtlamaz. Bağımsız piksel düzeyinde saha doğrulaması yapılmadı.',
     'Yalnızca iki tarihte de geçerli ortak kara pikselleri fark hesabına katılır; maskelenen alanlarda yorum yapılmaz.',
@@ -104,6 +105,7 @@ def run(config_path, root, refresh=False, selected_items=None):
                 'validFraction': fraction, 'validPixelCount': int(scene['valid'].sum()),
                 'ndviMean': float(np.nanmean(scene['ndvi'])), 'nbrMean': float(np.nanmean(scene['nbr'])),
                 'rgbUrl': f'{public_base}/{identifier}-rgb.png',
+                'swirUrl': f'{public_base}/{identifier}-swir.png',
                 'ndviUrl': f'{public_base}/{identifier}-ndvi.png',
                 'nbrUrl': f'{public_base}/{identifier}-nbr.png',
                 'stacUrl': f'{EARTH_SEARCH}/collections/{COLLECTION}/items/{item["id"]}',
@@ -111,6 +113,8 @@ def run(config_path, root, refresh=False, selected_items=None):
             observations.append({**period, 'status': 'available', 'observation': observation,
                                  'rejectedCandidates': failures})
             write_rgb(stage / f'{identifier}-rgb.png', scene['rgb'], grid, config['bbox'])
+            if 'swir' in scene:
+                write_swir(stage / f'{identifier}-swir.png', scene['swir'], grid, config['bbox'])
             for kind in ['ndvi', 'nbr']:
                 write_index(stage / f'{identifier}-{kind}.png', scene[kind], grid, config['bbox'], kind)
             write_geotiff(cache / f'{identifier}-indices.tif', [scene['ndvi'], scene['nbr']], grid, ['NDVI', 'NBR'])
@@ -143,7 +147,7 @@ def run(config_path, root, refresh=False, selected_items=None):
                 'beforeNdviCommonMean': float(np.mean(scenes['before']['ndvi'][changes['mask']])),
                 'afterNdviCommonMean': float(np.mean(scenes['after']['ndvi'][changes['mask']])),
                 'dnbrUrl': f'{public_base}/dnbr.png', 'ndviDeltaUrl': f'{public_base}/ndvi_delta.png',
-                'displayRange': [-0.5, 1.0], 'displayClippingOnly': True}},
+                'displayRange': [-0.5, 1.0], 'ndviDeltaDisplayRange': [-0.5, 0.5], 'displayClippingOnly': True}},
             'sources': config['sources'], 'limitations': LIMITATIONS,
             'assets': {'aoiUrl': f'{public_base}/aoi.geojson',
                        'imageCoordinates': [[w,n], [e,n], [e,s], [w,s]],
@@ -166,8 +170,10 @@ def run(config_path, root, refresh=False, selected_items=None):
             'sourceResolutionsM': {'B02':10,'B03':10,'B04':10,'B08':10,'B8A':20,'B12':20,'SCL':20},
             'reflectanceResampling': 'average', 'sclResampling': 'nearest',
             'reflectanceEncoding': 'asset raster:bands scale and offset; mask raw nodata first',
-            'rgbStretch': {'reflectanceRange': [0,0.3], 'gamma': 1.8},
-            'rgbSclClasses': [2,4,5,6,7], 'analysisSclClasses': [4,5],
+            'rgbStretch': {'reflectanceRange': [0, 0.3], 'gamma': 1.8, 'resampling': 'bilinear'},
+            'swirStretch': {'bands': ['B12', 'B8A', 'B04'], 'reflectanceRange': [0, 0.45], 'gamma': 1.7, 'resampling': 'bilinear'},
+            'rgbSclClasses': 'all finite pixels except SCL 0 (NoData) and SCL 1 (saturated/defective)',
+            'analysisSclClasses': [4, 5],
             'generatedAt': summary['generatedAt']})
         summary['assetSha256'] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                                   for p in stage.iterdir() if p.is_file()}

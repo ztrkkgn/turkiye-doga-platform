@@ -45,7 +45,9 @@ def validate_region(root, config_path):
     for period in summary['periods']:
         obs = period['observation']
         assert period['status'] == 'available'
-        for key in ['rgbUrl', 'ndviUrl', 'nbrUrl']:
+        for key in ['rgbUrl', 'ndviUrl', 'nbrUrl', 'swirUrl']:
+            if key == 'swirUrl' and key not in obs:
+                continue
             assert obs[key].startswith(f'/data/{slug}/')
             assert '..' not in obs[key]
         assert period['start'] <= obs['datetime'][:10] <= period['end']
@@ -114,7 +116,9 @@ def version_monitor_assets(root=ROOT):
                 os.replace(path.parent / filename, path.parent / new_name)
         for period in summary['periods']:
             obs = period['observation']
-            for key in ['rgbUrl', 'ndviUrl', 'nbrUrl']:
+            for key in ['rgbUrl', 'ndviUrl', 'nbrUrl', 'swirUrl']:
+                if key not in obs:
+                    continue
                 filename = obs[key].rsplit('/', 1)[-1]
                 obs[key] = obs[key].rsplit('/', 1)[0] + '/' + mapping.get(filename, filename)
         change = summary['comparisons']['fire']

@@ -9,24 +9,24 @@ Ana harita Türkiye'nin tamamını gösterir. **Ülke genelinde sürekli piksel 
 | Olay sayfası | Tarihsel uydu analizi | Güncel bölgesel izleme |
 | --- | --- | --- |
 | Marmaris / İçmeler · 2021 | 28 Temmuz–17 Ağustos 2021, gerçek Sentinel-2 | Var |
-| Manavgat / Salur–Ulukapı · 2021 | 25 Temmuz–14 Ağustos 2021, gerçek Sentinel-2 | Var |
+| Manavgat / Salur–Ulukapı · 2021 | 20 Temmuz–14 Ağustos 2021, gerçek Sentinel-2 | Var |
+| İzmir / Yamanlar · 2024 | 14 Ağustos–24 Ağustos 2024, gerçek Sentinel-2 | Var |
 | Bördübet · 2022 | Kaynaklarla belgelenmiş olay; 2022 görüntü çifti henüz yayımlanmadı | Var |
-| İzmir / Yamanlar · 2024 | Kaynaklarla belgelenmiş olay; tarihsel analiz bekliyor | Var |
 | Tuz Gölü · 2021 | Kaynaklarla belgelenmiş kuraklık dönemi | Düzenli taramada değil |
 | Erçek Gölü · 2021 | Kaynaklarla belgelenmiş kıyı çekilmesi | Düzenli taramada değil |
 
-Her olayın ayrı `/bolge/<slug>/` sayfası vardır. Kaynaklı bir olay kaydı, platform tarafından uydu analizi yapılmış olması anlamına gelmez. Çalışma pencereleri resmî yangın veya göl kıyısı sınırı değildir. Bördübet'in tarihsel veri eksikliği ile aynı alandaki güncel gözlemler ayrı gösterilir. Karşılaştırma bileşeninde doğal renk (**RGB**), bitki örtüsü (**NDVI**) ve yanık/nem (**NBR**) katmanları; pilot haritada ise **dNBR** ve **ΔNDVI** katmanları arasında geçiş yapılabilir.
+Her olayın ayrı `/bolge/<slug>/` sayfası vardır. Kaynaklı bir olay kaydı, platform tarafından uydu analizi yapılmış olması anlamına gelmez. Çalışma pencereleri resmî yangın veya göl kıyısı sınırı değildir. Bördübet'in tarihsel veri eksikliği ile aynı alandaki güncel gözlemler ayrı gösterilir. Karşılaştırma bileşeninde doğal renk (**RGB**), yanlış renk yanık/nem (**SWIR · B12-B8A-B04**), bitki örtüsü (**NDVI**) ve yanık/nem (**NBR**) katmanları ile **Sürgülü / Yan yana / Geçiş** görünümleri; haritalarda ise **Harita (OSM) / Uydu (Esri) / Arazi (OpenTopoMap)** altlıkları, **dNBR / ΔNDVI / RGB / SWIR** katmanları ve opaklık kaydırıcısı kullanılabilir.
 
-**28 Kasım 2026 itibarıyla depodaki izleme kaydı** ([status.json](web/public/data/monitoring/status.json) günlük iş akışıyla güncellenir): dört alan kontrol edildi; üç alandaki uygun gerçek gözlem çiftlerinden toplam **75 incelenmemiş spektral değişim adayı** üretildi. Bu sayı doğrulanmış tahribat veya iyileşme sayısı değildir ve sonraki çalıştırmalarda değişebilir.
+**9 Aralık 2026 itibarıyla depodaki izleme kaydı** ([status.json](web/public/data/monitoring/status.json) günlük iş akışıyla güncellenir): dört alan tam yörünge kapsama ve bulut/gölge kalite seçimiyle kontrol edildi; dört alandaki uygun gerçek gözlem çiftlerinden toplam **108 incelenmemiş spektral değişim adayı** üretildi. Bu sayı doğrulanmış tahribat veya iyileşme sayısı değildir ve sonraki çalıştırmalarda değişebilir.
 
-| Çalışma alanı | Referans çekimi | Son kullanılan çekim | İncelenmemiş aday |
-| --- | --- | --- | ---: |
-| Marmaris / İçmeler | 22 Ekim 2026 | 30 Ekim 2026 (önceki ürün) | 0 · yeni uygun gözlem yok |
-| Manavgat | 8 Kasım 2026 | 16 Kasım 2026 | 17 |
-| Bördübet | 7 Kasım 2026 | 24 Kasım 2026 | 34 |
-| Yamanlar | 7 Kasım 2026 | 24 Kasım 2026 | 24 |
+| Çalışma alanı | Referans çekimi | Son kullanılan çekim | Ortak geçerli alan | İncelenmemiş aday |
+| --- | --- | --- | ---: | ---: |
+| Marmaris / İçmeler | 30 Ekim 2026 | 4 Aralık 2026 | %63,6 | 23 |
+| Manavgat | 16 Kasım 2026 | 8 Aralık 2026 | %93,8 | 17 |
+| Bördübet | 30 Ekim 2026 | 4 Aralık 2026 (tam yörünge R107) | %79,2 | 50 |
+| Yamanlar | 22 Kasım 2026 | 4 Aralık 2026 | %86,2 | 18 |
 
-Marmaris’te son 0–14 günlük aramada (24 Kasım geçişi dahil) bulut/gölge ve geçerli kara alanı kapısını geçen yeni çekim bulunmadı. Önceki ürün arşivde korunur; güncellik sınırını aştığı için güncel aday katmanına alınmaz.
+Bölgesel izlemede çalışma penceresinin tamamını kapsayan yörüngeler kısmi şerit kenarlarına (ör. Bördübet R007) tercih edilir ve temiz bulutsuz gözlemler seçilir. Her gözlem ve aday nokta için tek tıkla **ESA Copernicus Browser** doğrulama bağlantısı ile **GeoJSON / CSV** dışa aktarımı sunulur.
 
 Son veri kontrolü, analiz üretimi ve uydu çekimi farklı zamanlardır; arayüz bu ayrımı korur. Çekimi **21 günden eski** kayıtlar güncel işaret katmanına alınmaz. Kaynak veriye erişilemiyor veya kalite yetersizse bu durum açıkça gösterilir.
 
@@ -181,7 +181,8 @@ Yöntem ve kaynak kayıtları:
 - [Manavgat tarihsel analizi](docs/manavgat-analysis.md)
 - [Bördübet tarihsel veri eksikliği ve güncel izleme ayrımı](docs/bordubet-analysis.md)
 - [Güncel izleme yöntemi, sınırlamalar ve zamanlama](docs/monitoring-method-review.md)
-- [QA ve son kullanıcı (end-user) inceleme raporu](docs/qa-enduser-feedback.md)
+- [QA ve son kullanıcı (end-user) inceleme raporu (28 Kasım 2026)](docs/qa-enduser-feedback.md)
+- [QA, uydu görüntüsü ve global örnekler inceleme raporu (9 Aralık 2026)](docs/qa-satellite-global-review-2026-12.md)
 
 OSM altlığının görünür atfı ve [karo kullanım politikası](https://operations.osmfoundation.org/policies/tiles/) korunur. Earth Search hizmet garantili özel altyapı değildir. [Katkı rehberi](CONTRIBUTING.md) bilimsel değişiklik, test ve veri güvenliği kurallarını açıklar.
 

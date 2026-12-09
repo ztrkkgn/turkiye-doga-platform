@@ -1,12 +1,25 @@
 'use client';
 import { useEffect, useId, useMemo, useState } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { Comparison } from './comparison';
-import { date, number, validSummary, type Summary } from '@/lib/data';
+import {
+  copernicusBrowserUrl,
+  date,
+  freshnessLabel,
+  number,
+  validSummary,
+  type Summary,
+} from '@/lib/data';
 import { monitoringState, type ChangeFeatures, type MonitoringRegion, type MonitoringStatus } from '@/lib/monitoring';
 import { loadMonitoringSnapshot, monitoringAssetUrl, type MonitoringSnapshot } from '@/lib/monitoring-source';
 import type { NatureEvent } from '@/lib/events';
 import './recent-observations.css';
+
+const PilotMap = dynamic(() => import('./pilot-map').then(module => module.PilotMap), {
+  ssr: false,
+  loading: () => <div className="map-shell map-loading">Güncel bölge haritası hazırlanıyor…</div>,
+});
 
 const STATUS_URL = '/data/monitoring/status.json';
 const labels = {
@@ -29,6 +42,18 @@ function timestamp(value: string) {
   }).format(new Date(value));
 }
 
+function downloadBlob(filename: string, content: string, mimeType: string) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export function RecentObservations({
   event,
   compactUnmonitored = false,
@@ -46,6 +71,7 @@ export function RecentObservations({
   const [directionFilter, setDirectionFilter] = useState<DirectionFilter>('all');
   const [showAllCandidates, setShowAllCandidates] = useState(false);
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   useEffect(() => {
     const readHighlight = () => {
@@ -115,21 +141,47 @@ export function RecentObservations({
   }, [event.id]);
 
   const state = region && status ? monitoringState(region, status.freshnessMaxAgeDays) : undefined;
-  const observation = (id: string) => {
-    const raw = summary?.periods.find(period => period.id === id)?.observation;
-    return raw && snapshot
-      ? {
-          ...raw,
-          rgbUrl: monitoringAssetUrl(raw.rgbUrl, snapshot.baseUrl),
-          ndviUrl: monitoringAssetUrl(raw.ndviUrl, snapshot.baseUrl),
-          nbrUrl: monitoringAssetUrl(raw.nbrUrl, snapshot.baseUrl),
-        }
-      : undefined;
-  };
-  const before = observation('before');
-  const after = observation('after');
-  const comparison = summary?.comparisons.fire;
-  const available = state === 'available' && before && after && !error;
+
+  const resolvedSummary = useMemo<Summary | null>(() => {
+    if (!summary || !snapshot) return null;
+    const resolve = (path: string) => monitoringAssetUrl(path, snapshot.baseUrl);
+    return {
+      ...summary,
+      assets: {
+        ...summary.assets,
+        aoiUrl: resolve(summary.assets.aoiUrl),
+        provenanceUrl: summary.assets.provenanceUrl ? resolve(summary.assets.provenanceUrl) : undefined,
+      },
+      periods: summary.periods.map(period =>
+        period.observation
+          ? {
+              ...period,
+              observation: {
+                ...period.observation,
+                rgbUrl: resolve(period.observation.rgbUrl),
+                swirUrl: period.observation.swirUrl ? resolve(period.observation.swirUrl) : undefined,
+                ndviUrl: resolve(period.observation.ndviUrl),
+                nbrUrl: resolve(period.observation.nbrUrl),
+              },
+            }
+          : period
+      ),
+      comparisons: summary.comparisons.fire
+        ? {
+            fire: {
+              ...summary.comparisons.fire,
+              dnbrUrl: resolve(summary.comparisons.fire.dnbrUrl),
+              ndviDeltaUrl: resolve(summary.comparisons.fire.ndviDeltaUrl),
+            },
+          }
+        : {},
+    };
+  }, [summary, snapshot]);
+
+  const before = resolvedSummary?.periods.find(period => period.id === 'before')?.observation;
+  const after = resolvedSummary?.periods.find(period => period.id === 'after')?.observation;
+  const comparison = resolvedSummary?.comparisons.fire;
+  const available = state === 'available' && before && after && resolvedSummary && !error;
 
   const regionalCandidates = useMemo<ChangeFeatures['features']>(() => {
     if (!snapshot || !region) return [];
@@ -160,9 +212,54 @@ export function RecentObservations({
     const row = document.getElementById(`aday-${highlightedId}`);
     row?.scrollIntoView({
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-      block: 'center',
+      block: 'nearest',
     });
   }, [highlightedId, regionalCandidates]);
+
+  function handleCopyCoords(id: string, lat: number, lon: number) {
+    const text = `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+    navigator.clipboard?.writeText(text).then(() => {
+      setCopiedId(id);
+      window.setTimeout(() => setCopiedId(current => (current === id ? null : current)), 2000);
+    });
+  }
+
+  function handleExportGeoJson() {
+    if (!region) return;
+    const collection: ChangeFeatures = { type: 'FeatureCollection', features: filteredCandidates };
+    downloadBlob(`${region.id}-adaylar.geojson`, JSON.stringify(collection, null, 2), 'application/geo+json;charset=utf-8');
+  }
+
+  function handleExportCsv() {
+    if (!region) return;
+    const header = ['id', 'direction', 'delta_ndvi', 'area_ha', 'pixel_count', 'modified_z', 'latitude', 'longitude', 'before_date', 'after_date'];
+    const rows = filteredCandidates.map(item => {
+      const p = item.properties;
+      const [lon, lat] = item.geometry.coordinates;
+      return [
+        p.id,
+        p.direction,
+        p.delta.toFixed(6),
+        p.areaHa.toFixed(2),
+        p.pixelCount ?? '',
+        p.modifiedZ !== undefined ? p.modifiedZ.toFixed(3) : '',
+        lat.toFixed(6),
+        lon.toFixed(6),
+        p.beforeDate,
+        p.afterDate,
+      ].join(',');
+    });
+    downloadBlob(`${region.id}-adaylar.csv`, `\uFEFF${[header.join(','), ...rows].join('\n')}\n`, 'text/csv;charset=utf-8');
+  }
+
+  function focusCandidateOnRegionalMap(candidateId: string) {
+    setHighlightedId(candidateId);
+    setShowAllCandidates(true);
+    document.getElementById('guncel-bolge-haritasi')?.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'center',
+    });
+  }
 
   if (compactUnmonitored && !region && !loading && !error) {
     return (
@@ -199,10 +296,15 @@ export function RecentObservations({
         )}
       </div>
       <p className="recent-intro">
-        <strong>{event.location}.</strong> Bu bölüm seçilmiş çalışma penceresindeki güncel izlemeye ayrılmıştır. Yeni gözlemlerden hesaplanan işaretler,
-        incelenmesi gereken <strong>aday değişimlerdir</strong>; tarihsel olayın yeniden yaşandığı anlamına gelmez.
+        <strong>{event.location}.</strong> Bu bölüm seçilmiş çalışma penceresindeki güncel izlemeye ayrılmıştır. Yeni
+        gözlemlerden hesaplanan işaretler, incelenmesi gereken <strong>aday değişimlerdir</strong>; tarihsel olayın
+        yeniden yaşandığı anlamına gelmez.
       </p>
-      {loading && <p className="caption" role="status">Son izleme kaydı yükleniyor…</p>}
+      {loading && (
+        <p className="caption" role="status">
+          Son izleme kaydı yükleniyor…
+        </p>
+      )}
       {error && (
         <div className="scope-note" role="alert">
           <span>VERİ YÜKLENEMEDİ</span>
@@ -221,11 +323,21 @@ export function RecentObservations({
           </div>
           <div>
             <dt>Son geçerli uydu çekimi</dt>
-            <dd>{region.latestObservationAt ? date(region.latestObservationAt) : 'Geçerli gözlem kaydı yok'}</dd>
+            <dd>
+              {region.latestObservationAt ? date(region.latestObservationAt) : 'Geçerli gözlem kaydı yok'}
+              {region.latestObservationAt && (
+                <small>
+                  <strong>{freshnessLabel(region.latestObservationAt)}</strong> · Sentinel-2 C1 L2A
+                </small>
+              )}
+            </dd>
           </div>
           <div>
             <dt>Referans uydu çekimi</dt>
-            <dd>{region.referenceObservationAt ? date(region.referenceObservationAt) : 'Karşılaştırma kaydı yok'}</dd>
+            <dd>
+              {region.referenceObservationAt ? date(region.referenceObservationAt) : 'Karşılaştırma kaydı yok'}
+              <small>Tam yörünge ve bulut/gölge kontrollü çift</small>
+            </dd>
           </div>
         </dl>
       )}
@@ -244,7 +356,11 @@ export function RecentObservations({
               <dt>Katalogdaki son geçiş</dt>
               <dd>
                 {region.latestSceneAt ? date(region.latestSceneAt) : 'Yeni geçiş kaydı yok'}
-                <small>{region.latestSceneAt ? 'Bulut/gölge veya geçerli alan kapısını geçemedi' : 'Arama penceresinde uygun kayıt yok'}</small>
+                <small>
+                  {region.latestSceneAt
+                    ? 'Bulut/gölge veya geçerli alan kapısını geçemedi'
+                    : 'Arama penceresinde uygun kayıt yok'}
+                </small>
               </dd>
             </div>
             <div>
@@ -307,11 +423,41 @@ export function RecentObservations({
           <Comparison
             before={before}
             after={after}
+            center={[
+              (resolvedSummary.bbox[0] + resolvedSummary.bbox[2]) / 2,
+              (resolvedSummary.bbox[1] + resolvedSummary.bbox[3]) / 2,
+            ]}
             heading="Referans ve son geçerli gözlem."
             eyebrow="GERÇEK SENTINEL-2 / BÖLGESEL KARŞILAŞTIRMA"
             beforeLabel="REFERANS"
             afterLabel="SON GÖZLEM"
           />
+
+          <div className="recent-map-block" id="guncel-bolge-haritasi">
+            <div className="section-top">
+              <div>
+                <span className="eyebrow">ETKİLEŞİMLİ BÖLGE HARİTASI / ADAY KONUMLARI</span>
+                <h3>Son gözlem üzerinde aday değişim alanları.</h3>
+              </div>
+              <p>
+                Harita altlığını (Harita · Uydu · Arazi), uydu katmanını (RGB · SWIR · ΔNDVI · dNBR) ve opaklığı
+                değiştirerek her adayın sahadaki bağlamını inceleyin.
+              </p>
+            </div>
+            <div className="recent-map-frame">
+              <PilotMap
+                data={resolvedSummary}
+                detail
+                defaultOverlay="rgb"
+                candidates={filteredCandidates}
+                selectedCandidateId={highlightedId}
+                onSelectCandidate={candidateId => {
+                  setHighlightedId(candidateId);
+                  setShowAllCandidates(true);
+                }}
+              />
+            </div>
+          </div>
 
           {regionalCandidates.length > 0 && (
             <div className="candidate-list-block" aria-label="Bölgedeki incelenmemiş değişim adayları">
@@ -320,28 +466,38 @@ export function RecentObservations({
                   <span className="eyebrow">OTOMATİK TARAMA ÇIKTISI</span>
                   <h3>İncelenecek aday değişim alanları ({regionalCandidates.length})</h3>
                 </div>
-                <div className="candidate-direction-filters" role="group" aria-label="Aday yönüne göre filtrele">
-                  <button
-                    type="button"
-                    aria-pressed={directionFilter === 'all'}
-                    onClick={() => setDirectionFilter('all')}
-                  >
-                    Tümü ({regionalCandidates.length})
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={directionFilter === 'decrease'}
-                    onClick={() => setDirectionFilter('decrease')}
-                  >
-                    ↓ Azalış ({decreaseCount})
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={directionFilter === 'increase'}
-                    onClick={() => setDirectionFilter('increase')}
-                  >
-                    ↑ Artış ({increaseCount})
-                  </button>
+                <div className="candidate-header-actions">
+                  <div className="candidate-direction-filters" role="group" aria-label="Aday yönüne göre filtrele">
+                    <button
+                      type="button"
+                      aria-pressed={directionFilter === 'all'}
+                      onClick={() => setDirectionFilter('all')}
+                    >
+                      Tümü ({regionalCandidates.length})
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={directionFilter === 'decrease'}
+                      onClick={() => setDirectionFilter('decrease')}
+                    >
+                      ↓ Azalış ({decreaseCount})
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={directionFilter === 'increase'}
+                      onClick={() => setDirectionFilter('increase')}
+                    >
+                      ↑ Artış ({increaseCount})
+                    </button>
+                  </div>
+                  <div className="candidate-exports">
+                    <button type="button" onClick={handleExportGeoJson}>
+                      GeoJSON ↓
+                    </button>
+                    <button type="button" onClick={handleExportCsv}>
+                      CSV ↓
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -350,6 +506,7 @@ export function RecentObservations({
                   const p = candidate.properties;
                   const [lon, lat] = candidate.geometry.coordinates;
                   const isHighlighted = highlightedId === p.id;
+                  const isCopied = copiedId === p.id;
                   return (
                     <div
                       key={p.id}
@@ -364,6 +521,7 @@ export function RecentObservations({
                         <strong>
                           {p.delta > 0 ? '+' : ''}
                           {number(p.delta, 3)}
+                          {p.modifiedZ !== undefined ? <span> · |M| {number(Math.abs(p.modifiedZ), 1)}</span> : null}
                         </strong>
                       </div>
                       <div className="candidate-stat">
@@ -379,12 +537,36 @@ export function RecentObservations({
                           {number(lat, 4)}°K, {number(lon, 4)}°D
                         </span>
                       </div>
-                      <Link
-                        className="candidate-map-link"
-                        href={`/?aday=${encodeURIComponent(p.id)}#turkiye-haritasi`}
-                      >
-                        Haritada seç ↗
-                      </Link>
+                      <div className="candidate-row-actions">
+                        <button
+                          type="button"
+                          className="candidate-focus-btn"
+                          onClick={() => focusCandidateOnRegionalMap(p.id)}
+                        >
+                          Bölge haritasında gör
+                        </button>
+                        <button
+                          type="button"
+                          className="candidate-copy-btn"
+                          onClick={() => handleCopyCoords(p.id, lat, lon)}
+                        >
+                          {isCopied ? 'Kopyalandı ✓' : 'Koordinat'}
+                        </button>
+                        <a
+                          className="candidate-map-link"
+                          href={copernicusBrowserUrl(lat, lon, p.afterDate, 15)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Copernicus ↗
+                        </a>
+                        <Link
+                          className="candidate-map-link"
+                          href={`/?aday=${encodeURIComponent(p.id)}#turkiye-haritasi`}
+                        >
+                          Türkiye haritası ↗
+                        </Link>
+                      </div>
                     </div>
                   );
                 })}
@@ -407,7 +589,8 @@ export function RecentObservations({
           <div className="scope-note" role="note">
             <span>ADAY DEĞİŞİM / DOĞRULANMAMIŞ</span>
             <p>
-              İşaretler NDVI farkına dayanır; kayıp, yangın, kesim veya iyileşmenin kesin kanıtı değildir. Mevsim, tarım, nem ve veri maskesi farkları da sinyali etkileyebilir.{' '}
+              İşaretler NDVI farkına dayanır; kayıp, yangın, kesim veya iyileşmenin kesin kanıtı değildir. Mevsim, tarım,
+              nem ve veri maskesi farkları da sinyali etkileyebilir.{' '}
               {region!.candidateCount === 0
                 ? 'Aday bulunmaması, alanda değişim olmadığı anlamına gelmez.'
                 : 'Neden ve etki için görüntülerin ve saha bilgisinin ayrıca incelenmesi gerekir.'}
@@ -419,8 +602,12 @@ export function RecentObservations({
       {status && (
         <>
           <p className="caption">
-            Veri kaynağı: {snapshot?.origin === 'repository' ? 'otomatik güncellenen açık kaynak deposu' : 'bu sürümle kaydedilmiş yerel çıktı'}. Güncellik sınırı: son uydu çekiminden itibaren{' '}
-            {status.freshnessMaxAgeDays} gün. Düzenli tarama seçilmiş çalışma alanlarını kapsar; Türkiye’nin tamamı taranmaz.
+            Veri kaynağı:{' '}
+            {snapshot?.origin === 'repository'
+              ? 'otomatik güncellenen açık kaynak deposu'
+              : 'bu sürümle kaydedilmiş yerel çıktı'}
+            . Güncellik sınırı: son uydu çekiminden itibaren {status.freshnessMaxAgeDays} gün. Düzenli tarama seçilmiş
+            çalışma alanlarını kapsar; Türkiye’nin tamamı taranmaz.
           </p>
           <details className="recent-method">
             <summary>İzleme yöntemi ve sınırları</summary>

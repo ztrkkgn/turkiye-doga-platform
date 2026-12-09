@@ -1,0 +1,52 @@
+{
+  "id": "izmir-yamanlar-2024",
+  "publicSlug": "yamanlar",
+  "name": "Yamanlar · Karşıyaka çevresi",
+  "province": "İzmir",
+  "bbox": [
+    27.1,
+    38.5,
+    27.22,
+    38.6
+  ],
+  "crs": "EPSG:32635",
+  "resolutionM": 20,
+  "tile": "35SNC",
+  "description": "15 Ağustos 2024 İzmir Yamanlar yangını bağlamında, Yamanlar Kule referans çevresini kapsayan sınırlı araştırma kesiti. Resmî yangın sınırı değildir ve tüm İzmir yangın sahasını temsil etmez.",
+  "periods": [
+    {
+      "id": "before",
+      "label": "Yangın öncesi",
+      "start": "2024-08-05",
+      "end": "2024-08-14",
+      "target": "2024-08-14"
+    },
+    {
+      "id": "after",
+      "label": "Yangın sonrası",
+      "start": "2024-08-20",
+      "end": "2024-09-05",
+      "target": "2024-08-24"
+    }
+  ],
+  "maxSceneCloudCover": 20,
+  "minValidFraction": 0.5,
+  "sources": [
+    {
+      "title": "OGM · Yamanlar ormanlarının rehabilitasyonu, 18 Ekim 2024",
+      "url": "https://www.ogm.gov.tr/tr/haberler/yamanlar%E2%80%99da-yangindan-zarar-goren-orman-alanlari-agaclandiriliyor"
+    },
+    {
+      "title": "İzmir İRAP · Yamanlar Kule coğrafi referansı",
+      "url": "https://www.buca.bel.tr/uploads/announces/Izmir-IRAP_compressed%20%281%29-s%C4%B1k%C4%B1s%CC%A7t%C4%B1r%C4%B1ld%C4%B1.pdf"
+    },
+    {
+      "title": "Earth Search · Sentinel-2 Collection 1 L2A",
+      "url": "https://github.com/Element84/earth-search/blob/main/docs/collections/sentinel-2-l2a.md"
+    },
+    {
+      "title": "Copernicus Data Space STAC",
+      "url": "https://documentation.dataspace.copernicus.eu/APIs/STAC.html"
+    }
+  ]
+}

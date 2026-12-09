@@ -36,7 +36,7 @@ def detect_changes(before, after, grid, *, region_id, event_id, before_date, aft
             if area < min_area_ha:
                 continue
             rows, cols = np.where(labels == label)
-            x, y = grid.transform * (float(np.mean(cols)) + 0.5, float(np.mean(rows)) + 0.5)
+            x, y = grid.transform @ (float(np.mean(cols)) + 0.5, float(np.mean(rows)) + 0.5)
             lon, lat = transform(grid.crs, 'EPSG:4326', [x], [y])
             patch_delta = float(np.mean(delta[labels == label]))
             cutoff = center + (1 if direction == 'increase' else -1) * modified_z_threshold * mad / 0.6745

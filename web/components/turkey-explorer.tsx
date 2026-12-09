@@ -2,93 +2,179 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { EVENTS, categoryLabel, analysisLabel, eventDateLabel, filterEvents, type EventCategory, type NatureEvent } from '@/lib/events';
-import { date, number, validSummary, type Summary } from '@/lib/data';
+import {
+  EVENTS,
+  categoryLabel,
+  analysisLabel,
+  eventDateLabel,
+  filterEvents,
+  type EventCategory,
+  type NatureEvent,
+} from '@/lib/events';
+import {
+  copernicusBrowserUrl,
+  date,
+  freshnessLabel,
+  number,
+  shortDate,
+  validSummary,
+  type Summary,
+} from '@/lib/data';
 import { monitoringState, type MonitoringStatus, type ChangeFeatures } from '@/lib/monitoring';
-import { loadMonitoringSnapshot } from '@/lib/monitoring-source';
+import { loadMonitoringSnapshot, monitoringAssetUrl } from '@/lib/monitoring-source';
 
 type ChangeFeature = ChangeFeatures['features'][number];
 
-const CountryMap = dynamic(()=>import('./country-map').then(module=>module.CountryMap),{
-  ssr:false,
-  loading:()=> <div className="country-map-shell"><div className="country-map-loading">Türkiye haritası hazırlanıyor…</div></div>,
+const CountryMap = dynamic(() => import('./country-map').then(module => module.CountryMap), {
+  ssr: false,
+  loading: () => (
+    <div className="country-map-shell">
+      <div className="country-map-loading">Türkiye haritası hazırlanıyor…</div>
+    </div>
+  ),
 });
 
 export function TurkeyExplorer() {
-  const [query,setQuery] = useState('');
-  const [category,setCategory] = useState<EventCategory|'all'>('all');
-  const [analyzedOnly,setAnalyzedOnly] = useState(false);
-  const [selectedId,setSelectedId] = useState<string|null>(null);
-  const [summaries,setSummaries] = useState<Record<string,Summary>>({});
-  const [dataError,setDataError] = useState(false);
-  const [monitoring,setMonitoring] = useState<MonitoringStatus|null>(null);
-  const [changes,setChanges] = useState<ChangeFeatures>({type:'FeatureCollection',features:[]});
-  const [selectedChange,setSelectedChange] = useState<ChangeFeature|null>(null);
-  const [monitoringError,setMonitoringError] = useState(false);
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState<EventCategory | 'all'>('all');
+  const [analyzedOnly, setAnalyzedOnly] = useState(false);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [summaries, setSummaries] = useState<Record<string, Summary>>({});
+  const [monitoringSummaries, setMonitoringSummaries] = useState<Record<string, Summary>>({});
+  const [dataError, setDataError] = useState(false);
+  const [monitoring, setMonitoring] = useState<MonitoringStatus | null>(null);
+  const [changes, setChanges] = useState<ChangeFeatures>({ type: 'FeatureCollection', features: [] });
+  const [selectedChange, setSelectedChange] = useState<ChangeFeature | null>(null);
+  const [monitoringError, setMonitoringError] = useState(false);
   const initialQueryCandidateHandled = useRef(false);
 
-  const shown = useMemo(()=>filterEvents(EVENTS,query,category,analyzedOnly),[query,category,analyzedOnly]);
-  const selected = shown.find(event=>event.id===selectedId);
-  const analysisCount = EVENTS.filter(event=>event.analysis.status==='available').length;
-  const visibleChanges = useMemo<ChangeFeatures>(()=>({
-    type:'FeatureCollection',
-    features:changes.features.filter(feature=>shown.some(event=>event.id===feature.properties.eventId)
-      && monitoring?.regions.some(region=>region.id===feature.properties.regionId&&region.eventId===feature.properties.eventId
-        && monitoringState(region,monitoring.freshnessMaxAgeDays)==='available'
-        && region.latestObservationAt===feature.properties.afterDate&&region.referenceObservationAt===feature.properties.beforeDate)),
-  }),[changes,shown,monitoring]);
-  const visibleMonitoredCount = useMemo(()=>{
+  const shown = useMemo(() => filterEvents(EVENTS, query, category, analyzedOnly), [query, category, analyzedOnly]);
+  const selected = shown.find(event => event.id === selectedId);
+  const analysisCount = EVENTS.filter(event => event.analysis.status === 'available').length;
+  const visibleChanges = useMemo<ChangeFeatures>(
+    () => ({
+      type: 'FeatureCollection',
+      features: changes.features.filter(
+        feature =>
+          shown.some(event => event.id === feature.properties.eventId) &&
+          monitoring?.regions.some(
+            region =>
+              region.id === feature.properties.regionId &&
+              region.eventId === feature.properties.eventId &&
+              monitoringState(region, monitoring.freshnessMaxAgeDays) === 'available' &&
+              region.latestObservationAt === feature.properties.afterDate &&
+              region.referenceObservationAt === feature.properties.beforeDate
+          )
+      ),
+    }),
+    [changes, shown, monitoring]
+  );
+  const visibleMonitoredCount = useMemo(() => {
     if (!monitoring) return 0;
     return monitoring.regions.filter(region => shown.some(event => event.id === region.eventId)).length;
   }, [monitoring, shown]);
-  const selectedChangeEvent = selectedChange ? EVENTS.find(event=>event.id===selectedChange.properties.eventId) : null;
+  const selectedChangeEvent = selectedChange ? EVENTS.find(event => event.id === selectedChange.properties.eventId) : null;
 
-  useEffect(()=>{
+  useEffect(() => {
     const controller = new AbortController();
-    Promise.all(EVENTS.filter(event=>event.analysis.status==='available').map(async event=>{
-      try {
-        const url = event.analysis.summaryUrl;
-        if (!url) throw new Error('missing');
-        const response = await fetch(url,{signal:controller.signal});
-        if (!response.ok) throw new Error('unavailable');
-        const value:unknown = await response.json();
-        if (!validSummary(value,url.slice(0,url.lastIndexOf('/')+1)) || value.id!==event.id) throw new Error('invalid');
-        return [event.id,value] as const;
-      } catch {
-        if (!controller.signal.aborted) setDataError(true);
-        return null;
-      }
-    })).then(results=>{
-      if(!controller.signal.aborted) setSummaries(Object.fromEntries(results.filter(result=>result!==null)));
+    Promise.all(
+      EVENTS.filter(event => event.analysis.status === 'available').map(async event => {
+        try {
+          const url = event.analysis.summaryUrl;
+          if (!url) throw new Error('missing');
+          const response = await fetch(url, { signal: controller.signal });
+          if (!response.ok) throw new Error('unavailable');
+          const value: unknown = await response.json();
+          if (!validSummary(value, url.slice(0, url.lastIndexOf('/') + 1)) || value.id !== event.id)
+            throw new Error('invalid');
+          return [event.id, value] as const;
+        } catch {
+          if (!controller.signal.aborted) setDataError(true);
+          return null;
+        }
+      })
+    ).then(results => {
+      if (!controller.signal.aborted) setSummaries(Object.fromEntries(results.filter(result => result !== null)));
     });
-    return ()=>controller.abort();
-  },[]);
+    return () => controller.abort();
+  }, []);
 
-  useEffect(()=>{
+  useEffect(() => {
     const controller = new AbortController();
     async function refresh() {
       try {
         const snapshot = await loadMonitoringSnapshot(controller.signal);
+        if (controller.signal.aborted) return;
+        setMonitoring(snapshot.status);
+        setChanges(snapshot.changes);
+        setMonitoringError(false);
+
+        const entries = await Promise.all(
+          snapshot.status.regions.map(async region => {
+            if (monitoringState(region, snapshot.status.freshnessMaxAgeDays) !== 'available' || !region.summaryUrl) {
+              return null;
+            }
+            try {
+              const url = monitoringAssetUrl(region.summaryUrl, snapshot.baseUrl);
+              const res = await fetch(
+                snapshot.origin === 'repository'
+                  ? `${url}?snapshot=${encodeURIComponent(snapshot.status.checkedAt)}`
+                  : url,
+                { signal: controller.signal, cache: 'no-store' }
+              );
+              if (!res.ok) return null;
+              const raw: unknown = await res.json();
+              const prefix = region.summaryUrl.slice(0, region.summaryUrl.lastIndexOf('/') + 1);
+              if (!validSummary(raw, prefix) || raw.id !== region.id) return null;
+              const resolved: Summary = {
+                ...raw,
+                periods: raw.periods.map(p =>
+                  p.observation
+                    ? {
+                        ...p,
+                        observation: {
+                          ...p.observation,
+                          rgbUrl: monitoringAssetUrl(p.observation.rgbUrl, snapshot.baseUrl),
+                          swirUrl: p.observation.swirUrl
+                            ? monitoringAssetUrl(p.observation.swirUrl, snapshot.baseUrl)
+                            : undefined,
+                          ndviUrl: monitoringAssetUrl(p.observation.ndviUrl, snapshot.baseUrl),
+                          nbrUrl: monitoringAssetUrl(p.observation.nbrUrl, snapshot.baseUrl),
+                        },
+                      }
+                    : p
+                ),
+              };
+              return [region.eventId, resolved] as const;
+            } catch {
+              return null;
+            }
+          })
+        );
         if (!controller.signal.aborted) {
-          setMonitoring(snapshot.status);
-          setChanges(snapshot.changes);
-          setMonitoringError(false);
+          setMonitoringSummaries(Object.fromEntries(entries.filter(item => item !== null)));
         }
       } catch {
         if (!controller.signal.aborted) {
           setMonitoringError(true);
-          setChanges({type:'FeatureCollection',features:[]});
+          setChanges({ type: 'FeatureCollection', features: [] });
         }
       }
     }
     refresh();
-    const timer = window.setInterval(refresh,300000);
-    const onVisible = ()=>{if(document.visibilityState==='visible')refresh()};
-    document.addEventListener('visibilitychange',onVisible);
-    return ()=>{controller.abort();window.clearInterval(timer);document.removeEventListener('visibilitychange',onVisible)};
-  },[]);
+    const timer = window.setInterval(refresh, 300000);
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') refresh();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      controller.abort();
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, []);
 
-  useEffect(()=>{
+  useEffect(() => {
     if (initialQueryCandidateHandled.current || changes.features.length === 0) return;
     const params = new URLSearchParams(window.location.search);
     const candidateId = params.get('aday');
@@ -104,15 +190,25 @@ export function TurkeyExplorer() {
     }
   }, [changes]);
 
-  useEffect(()=>{setSelectedChange(null)},[query,category,analyzedOnly]);
+  useEffect(() => {
+    setSelectedChange(null);
+  }, [query, category, analyzedOnly]);
 
-  function selectEvent(id:string|null){setSelectedId(id);setSelectedChange(null)}
-  function reset() {setQuery('');setCategory('all');setAnalyzedOnly(false);selectEvent(null)}
+  function selectEvent(id: string | null) {
+    setSelectedId(id);
+    setSelectedChange(null);
+  }
+  function reset() {
+    setQuery('');
+    setCategory('all');
+    setAnalyzedOnly(false);
+    selectEvent(null);
+  }
   function selectFromList(event: NatureEvent) {
     selectEvent(event.id);
     document.getElementById('turkiye-haritasi')?.scrollIntoView({
-      behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',
-      block:'start',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start',
     });
   }
 
@@ -121,17 +217,25 @@ export function TurkeyExplorer() {
       <section className="intro country-intro">
         <div>
           <span className="eyebrow">GÜNCEL GÖZLEM / TÜRKİYE</span>
-          <h1>Bir ülke. <br/><em>Değişen doğası.</em></h1>
+          <h1>
+            Bir ülke. <br />
+            <em>Değişen doğası.</em>
+          </h1>
         </div>
         <div className="intro-note">
-          <p>Yangınlardan sulak alanlara, <br/>doğadaki değişimin izini sürün.</p>
-          <span>Kaynağı belgelenmiş olaylar. Gerçek uydu analizleri.</span>
+          <p>
+            Yangınlardan sulak alanlara, <br />
+            doğadaki değişimin izini sürün.
+          </p>
+          <span>Kaynağı belgelenmiş olaylar. Gerçek Sentinel-2 uydu analizleri.</span>
         </div>
       </section>
 
       <section className="country-discovery" aria-label="Türkiye doğa olaylarını keşfet">
         <div className="monitoring-strip">
-          <span><i/> Düzenli uydu izleme</span>
+          <span>
+            <i /> Düzenli uydu izleme
+          </span>
           {monitoring ? (
             <p>
               {visibleMonitoredCount === monitoring.regions.length
@@ -140,21 +244,79 @@ export function TurkeyExplorer() {
               · {visibleChanges.features.length} görünür değişim adayı{' '}
               <span>
                 Son kontrol:{' '}
-                {new Intl.DateTimeFormat('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Istanbul'}).format(new Date(monitoring.checkedAt))}
+                {new Intl.DateTimeFormat('tr-TR', {
+                  day: 'numeric',
+                  month: 'long',
+                  hour: '2-digit',
+                  minute: '2-digit',
+                  timeZone: 'Europe/Istanbul',
+                }).format(new Date(monitoring.checkedAt))}
               </span>
             </p>
           ) : (
-            <p>{monitoringError ? 'Güncel izleme kaydına ulaşılamadı. Olay arşivi aşağıda kullanılabilir.' : 'Son uydu izleme kaydı yükleniyor…'}</p>
+            <p>
+              {monitoringError
+                ? 'Güncel izleme kaydına ulaşılamadı. Olay arşivi aşağıda kullanılabilir.'
+                : 'Son uydu izleme kaydı yükleniyor…'}
+            </p>
           )}
         </div>
+
+        {monitoring && (
+          <div className="freshness-strip" aria-label="İzlenen bölgelerin son uydu çekim tazeliği">
+            {monitoring.regions.map(region => {
+              const ev = EVENTS.find(item => item.id === region.eventId);
+              const regionState = monitoringState(region, monitoring.freshnessMaxAgeDays);
+              const isActive = selectedId === region.eventId;
+              return (
+                <button
+                  key={region.id}
+                  type="button"
+                  className={`freshness-pill${isActive ? ' is-active' : ''}`}
+                  data-state={regionState}
+                  onClick={() => {
+                    if (category !== 'all' && ev && ev.category !== category) setCategory('all');
+                    if (query) setQuery('');
+                    if (analyzedOnly) setAnalyzedOnly(false);
+                    selectEvent(region.eventId);
+                  }}
+                >
+                  <span className="freshness-pill-head">
+                    <i aria-hidden="true" />
+                    <strong>{ev?.title.split(' · ')[0] ?? region.title}</strong>
+                    <small>
+                      {regionState === 'available' && region.latestObservationAt
+                        ? freshnessLabel(region.latestObservationAt)
+                        : 'Yeni çekim bekleniyor'}
+                    </small>
+                  </span>
+                  <span className="freshness-pill-meta">
+                    {region.latestObservationAt ? `Son çekim: ${shortDate(region.latestObservationAt)}` : 'Kayıt yok'}
+                    {regionState === 'available' ? ` · ${region.candidateCount} aday` : ''}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
         <div className="event-filters">
           <div className="category-filters" role="group" aria-label="Olay türü">
-            {([['all','Tüm olaylar'],['fire','Yangınlar'],['water','Su ve sulak alanlar']] as const).map(([value,label])=>(
+            {(
+              [
+                ['all', 'Tüm olaylar'],
+                ['fire', 'Yangınlar'],
+                ['water', 'Su ve sulak alanlar'],
+              ] as const
+            ).map(([value, label]) => (
               <button
                 type="button"
                 key={value}
-                aria-pressed={category===value}
-                onClick={()=>{setCategory(value);setSelectedId(null)}}
+                aria-pressed={category === value}
+                onClick={() => {
+                  setCategory(value);
+                  setSelectedId(null);
+                }}
               >
                 {label}
               </button>
@@ -166,40 +328,52 @@ export function TurkeyExplorer() {
             <input
               type="search"
               value={query}
-              onChange={event=>{setQuery(event.target.value);setSelectedId(null)}}
+              onChange={event => {
+                setQuery(event.target.value);
+                setSelectedId(null);
+              }}
               placeholder="İl, olay, kuraklık veya yıl ara"
             />
           </label>
         </div>
+
         <div className="country-explorer" id="turkiye-haritasi">
           <aside className="country-panel" aria-live="polite">
             {selectedChange && selectedChangeEvent ? (
               <>
                 <div className="panel-back-row">
-                  <button type="button" className="back-to-country" onClick={()=>selectEvent(null)}>← Ülke görünümü</button>
-                  <button type="button" className="back-to-country" onClick={()=>setSelectedChange(null)}>Olay özeti</button>
+                  <button type="button" className="back-to-country" onClick={() => selectEvent(null)}>
+                    ← Ülke görünümü
+                  </button>
+                  <button type="button" className="back-to-country" onClick={() => setSelectedChange(null)}>
+                    Olay özeti
+                  </button>
                 </div>
                 <span className="eyebrow">OTOMATİK TARAMA / İNCELEME ADAYI</span>
-                <h2>NDVI {selectedChange.properties.direction==='decrease'?'azalış':'artış'} adayı</h2>
+                <h2>NDVI {selectedChange.properties.direction === 'decrease' ? 'azalış' : 'artış'} adayı</h2>
                 <p className="event-location">{selectedChangeEvent.location}</p>
                 <div className="candidate-metric">
                   <div>
                     <span>Ortalama NDVI farkı</span>
                     <strong className={selectedChange.properties.direction === 'increase' ? 'gain-value' : undefined}>
-                      {selectedChange.properties.delta>0?'+':''}{number(selectedChange.properties.delta,3)}
+                      {selectedChange.properties.delta > 0 ? '+' : ''}
+                      {number(selectedChange.properties.delta, 3)}
                     </strong>
                   </div>
                   <div className="candidate-area-sub">
                     <span>Bağlı küme alanı</span>
                     <b>
-                      {number(selectedChange.properties.areaHa,2)} ha
+                      {number(selectedChange.properties.areaHa, 2)} ha
                       {selectedChange.properties.pixelCount ? ` · ${selectedChange.properties.pixelCount} piksel` : ''}
                     </b>
                   </div>
                 </div>
-                <p className="selected-date">{date(selectedChange.properties.beforeDate)} → {date(selectedChange.properties.afterDate)}</p>
+                <p className="selected-date">
+                  {date(selectedChange.properties.beforeDate)} → {date(selectedChange.properties.afterDate)}
+                </p>
                 <p className="selected-evidence">
-                  Bu nokta, yeni uydu gözlemleri arasında hesaplanan aykırı spektral değişimi gösterir. Yerinde doğrulanmış kayıp, yangın veya iyileşme sonucu değildir.
+                  Bu nokta, yeni uydu gözlemleri arasında hesaplanan aykırı spektral değişimi gösterir. Yerinde
+                  doğrulanmış kayıp, yangın veya iyileşme sonucu değildir.
                 </p>
                 <Link
                   className="primary-link"
@@ -207,39 +381,74 @@ export function TurkeyExplorer() {
                 >
                   Güncel görüntüleri karşılaştır <span>→</span>
                 </Link>
+                <a
+                  className="subtle-link"
+                  href={copernicusBrowserUrl(
+                    selectedChange.geometry.coordinates[1],
+                    selectedChange.geometry.coordinates[0],
+                    selectedChange.properties.afterDate,
+                    15
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Copernicus Browser’da doğrula ↗
+                </a>
                 <p className="location-disclaimer">Bulut kalıntıları, gölge ve mevsimsel değişimler yanlış aday oluşturabilir.</p>
               </>
             ) : selected ? (
               <>
-                <button type="button" className="back-to-country" onClick={()=>selectEvent(null)}>← Ülke görünümü</button>
-                <span className={`category-label ${selected.category}`}>{categoryLabel(selected.category)} · {selected.year}</span>
+                <button type="button" className="back-to-country" onClick={() => selectEvent(null)}>
+                  ← Ülke görünümü
+                </button>
+                <span className={`category-label ${selected.category}`}>
+                  {categoryLabel(selected.category)} · {selected.year}
+                </span>
                 <h2>{selected.title}</h2>
-                <p className="event-location">{selected.province} · {selected.location}</p>
+                <p className="event-location">
+                  {selected.province} · {selected.location}
+                </p>
                 <p className="event-summary">{selected.summary}</p>
                 <span className={`analysis-status ${selected.analysis.status}`}>{analysisLabel(selected)}</span>
                 <p className="selected-date">{eventDateLabel(selected)}</p>
                 <p className="selected-evidence">
-                  {selected.analysis.status==='available'
-                    ? 'Gerçek önce/sonra görüntüleri ve indeks sonuçları ayrıntı sayfasında.'
+                  {selected.analysis.status === 'available'
+                    ? 'Gerçek önce/sonra Sentinel-2 görüntüleri (RGB, SWIR, NDVI, NBR) ve indeks sonuçları ayrıntı sayfasında.'
                     : 'Olayın yaşandığı dönem için henüz uydu analizi yayımlanmadı. Belgelenmiş olayı, kaynaklarını ve varsa güncel gözlemlerini inceleyebilirsiniz.'}
                 </p>
-                <Link className="primary-link" href={`/bolge/${selected.slug}/`}>Bu olayı incele <span>→</span></Link>
+                <Link className="primary-link" href={`/bolge/${selected.slug}/`}>
+                  Bu olayı incele <span>→</span>
+                </Link>
                 <p className="location-disclaimer">Haritadaki işaret yaklaşık konumdur; olayın etki sınırı değildir.</p>
               </>
             ) : (
               <>
                 <span className="eyebrow">DOĞAYI YAKINDAN OKUYUN</span>
-                <h2>Türkiye’yi <br/>keşfedin.</h2>
-                <p className="event-summary">Haritadan bir olayı seçin. Ne olduğunu, nerede yaşandığını ve elimizde hangi verilerin bulunduğunu birlikte görün.</p>
+                <h2>
+                  Türkiye’yi <br />
+                  keşfedin.
+                </h2>
+                <p className="event-summary">
+                  Haritadan bir olayı seçin veya üstten uydu altlığına geçin. Ne olduğunu, nerede yaşandığını ve en son
+                  Sentinel-2 gözlemlerini birlikte görün.
+                </p>
                 <div className="country-counts">
-                  <div><strong>{EVENTS.length}</strong><span>kaynaklı olay kaydı</span></div>
-                  <div><strong>{analysisCount}</strong><span>olay dönemi analizi</span></div>
+                  <div>
+                    <strong>{EVENTS.length}</strong>
+                    <span>kaynaklı olay kaydı</span>
+                  </div>
+                  <div>
+                    <strong>{analysisCount}</strong>
+                    <span>olay dönemi analizi</span>
+                  </div>
                 </div>
                 <div className="scope-note">
                   <span>KAPSAM BİLGİSİ</span>
                   <p>Harita tüm Türkiye’yi gösterir. Uydu analizleri yalnız işlenmiş çalışma alanlarında bulunur.</p>
                 </div>
-                <a className="text-link" href="#olaylar">Olay listesine geç ↓</a>
+                <a className="text-link" href="#olaylar">
+                  Olay listesine geç ↓
+                </a>
               </>
             )}
           </aside>
@@ -248,60 +457,94 @@ export function TurkeyExplorer() {
             selectedId={selected?.id ?? null}
             onSelect={selectEvent}
             summaries={summaries}
+            monitoringSummaries={monitoringSummaries}
             changes={visibleChanges}
             selectedChange={selectedChange}
-            onChangeSelect={feature=>{setSelectedChange(feature);setSelectedId(feature.properties.eventId)}}
-            onToggleChanges={visible=>{if(!visible)setSelectedChange(null)}}
+            onChangeSelect={feature => {
+              setSelectedChange(feature);
+              setSelectedId(feature.properties.eventId);
+            }}
+            onToggleChanges={visible => {
+              if (!visible) setSelectedChange(null);
+            }}
           />
         </div>
         <div className="country-map-key">
-          <div><span className="key-dot fire"/> Yangın <span className="key-dot water"/> Su ve sulak alan</div>
+          <div>
+            <span className="key-dot fire" /> Yangın <span className="key-dot water" /> Su ve sulak alan
+          </div>
           <p>↓ / ↑: güncel NDVI değişim adayı · Dolu nokta: olay analizi var · Boş nokta: kaynaklı olay kaydı</p>
         </div>
         {dataError && (
           <p className="catalog-data-warning" role="status">
-            Bazı analiz katmanları yüklenemedi. Kaynaklı olay listesi kullanılabilir; yüklenemeyen katmanlar haritada gösterilmiyor.
+            Bazı analiz katmanları yüklenemedi. Kaynaklı olay listesi kullanılabilir; yüklenemeyen katmanlar haritada
+            gösterilmiyor.
           </p>
         )}
       </section>
 
       <section className="events-section" id="olaylar" aria-labelledby="events-heading">
         <div className="section-top">
-          <div><span className="eyebrow">OLAYLAR / YAKINDAN BAKIŞ</span><h2 id="events-heading">Her yerin bir hikâyesi var.</h2></div>
+          <div>
+            <span className="eyebrow">OLAYLAR / YAKINDAN BAKIŞ</span>
+            <h2 id="events-heading">Her yerin bir hikâyesi var.</h2>
+          </div>
           <label className="analyzed-filter">
-            <input type="checkbox" checked={analyzedOnly} onChange={event=>{setAnalyzedOnly(event.target.checked);setSelectedId(null)}}/>
+            <input
+              type="checkbox"
+              checked={analyzedOnly}
+              onChange={event => {
+                setAnalyzedOnly(event.target.checked);
+                setSelectedId(null);
+              }}
+            />
             Yalnız olay dönemi analizi olanlar
           </label>
         </div>
-        <p className="event-result-count" role="status">{EVENTS.length} olaydan {shown.length} tanesi gösteriliyor.</p>
+        <p className="event-result-count" role="status">
+          {EVENTS.length} olaydan {shown.length} tanesi gösteriliyor.
+        </p>
         <div className="event-rows">
-          {shown.map((event,index)=>(
+          {shown.map((event, index) => (
             <article key={event.id} className={`event-row ${event.category}`}>
-              <span className="event-row-number">{String(index+1).padStart(2,'0')}</span>
+              <span className="event-row-number">{String(index + 1).padStart(2, '0')}</span>
               <div className="event-row-story">
-                <span className={`category-label ${event.category}`}>{categoryLabel(event.category)} · {event.year}</span>
-                <h3><Link href={`/bolge/${event.slug}/`}>{event.title}</Link></h3>
-                <p>{event.province} · {event.summary}</p>
+                <span className={`category-label ${event.category}`}>
+                  {categoryLabel(event.category)} · {event.year}
+                </span>
+                <h3>
+                  <Link href={`/bolge/${event.slug}/`}>{event.title}</Link>
+                </h3>
+                <p>
+                  {event.province} · {event.summary}
+                </p>
               </div>
               <span className={`analysis-status ${event.analysis.status}`}>{analysisLabel(event)}</span>
               <div className="event-row-actions">
-                <button type="button" onClick={()=>selectFromList(event)}>Haritada göster ↗</button>
-                <Link href={`/bolge/${event.slug}/`} aria-label={`${event.title} ayrıntılarını aç`}>Ayrıntılar →</Link>
+                <button type="button" onClick={() => selectFromList(event)}>
+                  Haritada göster ↗
+                </button>
+                <Link href={`/bolge/${event.slug}/`} aria-label={`${event.title} ayrıntılarını aç`}>
+                  Ayrıntılar →
+                </Link>
               </div>
             </article>
           ))}
         </div>
-        {shown.length===0 && (
+        {shown.length === 0 && (
           <div className="event-empty">
             <h3>Bu aramaya uygun olay bulunamadı.</h3>
             <p>Başka bir il, olay veya yıl deneyin.</p>
-            <button type="button" onClick={reset}>Filtreleri temizle</button>
+            <button type="button" onClick={reset}>
+              Filtreleri temizle
+            </button>
           </div>
         )}
         <div className="catalog-note">
           <span aria-hidden="true">↳</span>
           <p>
-            Olay arşivi ve güncel tarama ayrı katmanlardır. Düzenli tarama seçili alanlarla sınırlıdır; Türkiye’nin tamamını veya canlı yangınları izleyen bir sistem değildir. Otomatik adaylar insan incelemesi gerektirir.
+            Olay arşivi ve güncel tarama ayrı katmanlardır. Düzenli tarama seçili alanlarla sınırlıdır; Türkiye’nin
+            tamamını veya canlı yangınları izleyen bir sistem değildir. Otomatik adaylar insan incelemesi gerektirir.
           </p>
           <Link href="/metodoloji/">Yöntem ve sınırlar ↗</Link>
         </div>

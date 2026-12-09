@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "id": "izmir-yamanlar-2024",
+  "name": "Yamanlar · Karşıyaka çevresi",
+  "province": "İzmir",
+  "status": "preliminary",
+  "publicSlug": "yamanlar",
+  "description": "15 Ağustos 2024 İzmir Yamanlar yangını bağlamında, Yamanlar Kule referans çevresini kapsayan sınırlı araştırma kesiti. Resmî yangın sınırı değildir ve tüm İzmir yangın sahasını temsil etmez.",
+  "bbox": [
+    27.1,
+    38.5,
+    27.22,
+    38.6
+  ],
+  "areaKm2": 116.0048,
+  "generatedAt": "2026-12-09T18:59:49.251998+00:00",
+  "methodVersion": "0.1.0",
+  "configSha256": "f3047089858e0fd4dc67bf9ab0f9c1401130f266319b33cdbf20957792293269",
+  "grid": {
+    "crs": "EPSG:32635",
+    "resolutionM": 20,
+    "width": 525,
+    "height": 557,
+    "transform": [
+      20.0,
+      0.0,
+      508700.0,
+      0.0,
+      -20.0,
+      4272420.0
+    ],
+    "displayCrs": "EPSG:3857"
+  },
+  "periods": [
+    {
+      "id": "before",
+      "label": "Yangın öncesi",
+      "start": "2024-08-05",
+      "end": "2024-08-14",
+      "target": "2024-08-14",
+      "status": "available",
+      "observation": {
+        "datetime": "2024-08-14T09:09:44.129000Z",
+        "itemId": "S2A_T35SNC_20240814T090245_L2A",
+        "productId": "S2A_MSIL2A_20240814T085601_N0511_R007_T35SNC_20240814T133149.SAFE",
+        "cloudCover": 0.00496,
+        "baseline": "05.11",
+        "boaOffsetApplied": null,
+        "validFraction": 0.9973276967849606,
+        "validPixelCount": 289237,
+        "ndviMean": 0.504077672958374,
+        "nbrMean": 0.35848885774612427,
+        "rgbUrl": "/data/yamanlar/before-rgb.png",
+        "swirUrl": "/data/yamanlar/before-swir.png",
+        "ndviUrl": "/data/yamanlar/before-ndvi.png",
+        "nbrUrl": "/data/yamanlar/before-nbr.png",
+        "stacUrl": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T35SNC_20240814T090245_L2A"
+      },
+      "rejectedCandidates": []
+    },
+    {
+      "id": "after",
+      "label": "Yangın sonrası",
+      "start": "2024-08-20",
+      "end": "2024-09-05",
+      "target": "2024-08-24",
+      "status": "available",
+      "observation": {
+        "datetime": "2024-08-24T09:09:40.405000Z",
+        "itemId": "S2A_T35SNC_20240824T090537_L2A",
+        "productId": "S2A_MSIL2A_20240824T085551_N0511_R007_T35SNC_20240824T151452.SAFE",
+        "cloudCover": 0.000375,
+        "baseline": "05.11",
+        "boaOffsetApplied": null,
+        "validFraction": 0.9644635394397473,
+        "validPixelCount": 279706,
+        "ndviMean": 0.46667835116386414,
+        "nbrMean": 0.29407158493995667,
+        "rgbUrl": "/data/yamanlar/after-rgb.png",
+        "swirUrl": "/data/yamanlar/after-swir.png",
+        "ndviUrl": "/data/yamanlar/after-ndvi.png",
+        "nbrUrl": "/data/yamanlar/after-nbr.png",
+        "stacUrl": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T35SNC_20240824T090537_L2A"
+      },
+      "rejectedCandidates": []
+    }
+  ],
+  "comparisons": {
+    "fire": {
+      "before": "before",
+      "after": "after",
+      "pixelCount": 279604,
+      "commonValidFraction": 0.9641118298553163,
+      "commonAreaKm2": 111.8416,
+      "ndviDeltaMean": -0.03312677517533302,
+      "dnbrMean": 0.060805659741163254,
+      "dnbrMedian": 0.0030674654990434647,
+      "beforeNdviCommonMean": 0.4999006390571594,
+      "afterNdviCommonMean": 0.4667738676071167,
+      "dnbrUrl": "/data/yamanlar/dnbr.png",
+      "ndviDeltaUrl": "/data/yamanlar/ndvi_delta.png",
+      "displayRange": [
+        -0.5,
+        1.0
+      ],
+      "ndviDeltaDisplayRange": [
+        -0.5,
+        0.5
+      ],
+      "displayClippingOnly": true
+    }
+  },
+  "sources": [
+    {
+      "title": "OGM · Yamanlar ormanlarının rehabilitasyonu, 18 Ekim 2024",
+      "url": "https://www.ogm.gov.tr/tr/haberler/yamanlar%E2%80%99da-yangindan-zarar-goren-orman-alanlari-agaclandiriliyor"
+    },
+    {
+      "title": "İzmir İRAP · Yamanlar Kule coğrafi referansı",
+      "url": "https://www.buca.bel.tr/uploads/announces/Izmir-IRAP_compressed%20%281%29-s%C4%B1k%C4%B1s%CC%A7t%C4%B1r%C4%B1ld%C4%B1.pdf"
+    },
+    {
+      "title": "Earth Search · Sentinel-2 Collection 1 L2A",
+      "url": "https://github.com/Element84/earth-search/blob/main/docs/collections/sentinel-2-l2a.md"
+    },
+    {
+      "title": "Copernicus Data Space STAC",
+      "url": "https://documentation.dataspace.copernicus.eu/APIs/STAC.html"
+    }
+  ],
+  "limitations": [
+    "Çalışma penceresi resmî yangın sınırı değildir; karma arazi örtüsü içerir ve bütün bölgeyi temsil etmez.",
+    "İlk çıktı iki tekil gözleme dayanır; medyan kompozit ve yıllık toparlanma serisi henüz üretilmedi.",
+    "NDVI bitki örtüsünün spektral göstergesidir; ağaç sayısı, hayatta kalma oranı veya biyolojik çeşitlilik değildir.",
+    "dNBR sürekli değişimi gösterir; yerel saha kalibrasyonu olmadan hasar sınıfı veya yanan alan toplamı verilmez.",
+    "SCL maskesi ve 60 m tampon tüm dumanı, ince bulutları ve topografik gölgeyi gideremeyebilir.",
+    "Doğal renk (RGB) ve yanlış renk (SWIR) görseller gerçek gözlem bağlamını korur (bulut, su ve yapılar görünür kalır); tüm spektral metrikler yalnızca bulut/gölge kontrollü SCL 4/5 ortak kara piksellerinde hesaplanır.",
+    "Tarihler yakın mevsimlerden seçildi; kuraklık, fenoloji ve atmosfer değişimleri yangın etkisinden tam ayrılamaz.",
+    "Değişim tek başına nedenini veya herhangi bir faaliyetin yasallığını kanıtlamaz. Bağımsız piksel düzeyinde saha doğrulaması yapılmadı.",
+    "Yalnızca iki tarihte de geçerli ortak kara pikselleri fark hesabına katılır; maskelenen alanlarda yorum yapılmaz.",
+    "SCL 2 karanlık piksel ve SCL 7 belirsiz sınıf dışlanır; koyu yanık yüzeylerin bir kısmı da dışlanabilir. Sonuç, kabul edilen piksellerle sınırlıdır.",
+    "İndeks bantlarında negatif yüzey yansıtımı bulunan pikseller hesaplamadan çıkarılır."
+  ],
+  "assets": {
+    "aoiUrl": "/data/yamanlar/aoi.geojson",
+    "imageCoordinates": [
+      [
+        27.1,
+        38.6
+      ],
+      [
+        27.22,
+        38.6
+      ],
+      [
+        27.22,
+        38.5
+      ],
+      [
+        27.1,
+        38.5
+      ]
+    ],
+    "provenanceUrl": "/data/yamanlar/provenance.json"
+  },
+  "quality": {
+    "minValidFraction": 0.5,
+    "acceptedSclClasses": [
+      4,
+      5
+    ],
+    "cloudBufferM": 60,
+    "observationType": "single-scene",
+    "fieldValidated": false
+  },
+  "assetSha256": {
+    "after-ndvi.png": "0ad08ac8ba8f16f912444bb77cb00865450c033a37aa310d43caed51659c2bda",
+    "after-rgb.png": "5baaf873ad9e2a874b4ad58cbb94ca363b371c0e37f2e3bb9a66ae17047d4ebd",
+    "provenance.json": "4d17773d8728dc3d46858e847e9195c3bb1a8addb6129b10b4227ab147661512",
+    "before-swir.png": "1644846574fe36161da4e72923086080b79aa07cd0d1a6b97f502eb64670a7c4",
+    "before-nbr.png": "3701504646705b2a76951eb10b84d5221cf14e4511f4197bd5eb0578f24c9a46",
+    "aoi.geojson": "de3056a7b7bc974ccf527406fd6e412965c163711141a2d7b823a0e221608517",
+    "ndvi_delta.png": "4776311dbe002b9f6005a99157cbbffe700a90d462a2814c84c79e779664bb9f",
+    "after-swir.png": "65326b74a765919805d19fe31e34fd67e3e87e44500622126107e71947c9a4aa",
+    "before-ndvi.png": "3ea94c400f6c5c31f8012d14374af2999591f06a39dca2a4c7a7d82bbf7aaef9",
+    "before-rgb.png": "655d47e88a590569a04a5cb88193847ebd77e052097115af1186086687645087",
+    "dnbr.png": "b660b577925176088b26a5040c07f6c46690375bc82fc42e0a0ac04e68f66542",
+    "after-nbr.png": "f2fc16d8f058ebd389bb30022dbc57ef44d17b24efda6ff22590e4e621c300bd"
+  }
+}

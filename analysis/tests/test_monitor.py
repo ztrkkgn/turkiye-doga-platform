@@ -162,3 +162,30 @@ def test_reference_selection_requires_common_scl_support_and_reuses_masks(tmp_pa
     else:
         with pytest.raises(monitor.InsufficientData, match='ortak'):
             monitor.choose_usable(options,config,tmp_path,common_with=latest)
+
+
+def test_choose_usable_prefers_full_swath_and_cleaner_scene_over_clipped_or_cloudy(tmp_path, monkeypatch):
+    grid = SimpleNamespace(crs='EPSG:32635', width=10, height=10,
+        transform=Affine(20,0,600000,0,-20,4100000), mask=np.ones((10,10),dtype=bool))
+    monkeypatch.setattr(monitor, 'make_grid', lambda _: grid)
+    monkeypatch.setattr(monitor, 'valid_land_mask', lambda scl, halo: scl == 4)
+    # Clipped orbit (R007-like): 35% outside swath (SCL=0), 65% clear land (SCL=4).
+    clipped = np.zeros((16, 16), dtype=np.uint8)
+    clipped[3:13, 3:10] = 4  # 70% coverage
+    # Full swath but cloudy: 100% inside swath, 60% clear land (40% cloud SCL=9).
+    cloudy = np.full((16, 16), 9, dtype=np.uint8)
+    cloudy[3:13, 3:9] = 4  # 60% valid
+    # Full swath and clean, 3 days older: 100% inside swath, 95% clear land.
+    clean = np.full((16, 16), 4, dtype=np.uint8)
+    clean[3:4, 3:8] = 9  # 95% valid
+    scls = {'clipped-new': clipped, 'cloudy-mid': cloudy, 'clean-full': clean}
+    monkeypatch.setattr(monitor, 'read_band', lambda asset, *args, **kwargs: scls[asset['name']])
+    items = [
+        {'id': 'clipped-new', 'properties': {'datetime': '2026-12-07T09:00:00Z'}, 'assets': {'scl': {'name': 'clipped-new'}}},
+        {'id': 'cloudy-mid', 'properties': {'datetime': '2026-12-06T09:00:00Z'}, 'assets': {'scl': {'name': 'cloudy-mid'}}},
+        {'id': 'clean-full', 'properties': {'datetime': '2026-12-04T09:00:00Z'}, 'assets': {'scl': {'name': 'clean-full'}}},
+    ]
+    config = {'id': 'monitor-swath', 'bbox': [28.0, 36.8, 28.1, 36.9], 'crs': 'EPSG:32635',
+              'resolutionM': 20, 'minValidFraction': 0.5}
+    chosen = monitor.choose_usable(items, config, tmp_path)
+    assert chosen['id'] == 'clean-full'

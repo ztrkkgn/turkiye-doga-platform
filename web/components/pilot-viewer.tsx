@@ -101,7 +101,11 @@ export function PilotViewer({
       </div>
       <div className="content-width" id="gozlem">
         {before && after ? (
-          <Comparison before={before} after={after}/>
+          <Comparison
+            before={before}
+            after={after}
+            center={data ? [(data.bbox[0] + data.bbox[2]) / 2, (data.bbox[1] + data.bbox[3]) / 2] : event.coordinates}
+          />
         ) : (
           <section className="empty-state">
             <h2>Uydu karşılaştırması</h2>

@@ -1,5 +1,5 @@
 {
-  "configSha256": "a703b97b09cb2976de076cf6e5dea7feaff441c3d8808bbfa27f4c72b47bb1cc",
+  "configSha256": "9dcaf31062830c3f6a5f0850da4cd9401b89bb205b478eb573b068b67c03471d",
   "items": {
     "before": {
       "type": "Feature",
@@ -97,7 +97,6 @@
           "sentinel-2-c1-l2a-to-stac": "v2025.06.17"
         },
         "updated": "2026-10-30T13:58:47.955Z",
-        "proj:code": "EPSG:32635",
         "storage:schemes": {
           "aws-us-west-2": {
             "type": "aws-s3",
@@ -106,7 +105,8 @@
             "requester_pays": false,
             "bucket": "e84-earth-search-sentinel-data"
           }
-        }
+        },
+        "proj:code": "EPSG:32635"
       },
       "links": [
         {
@@ -1103,7 +1103,6 @@
           "sentinel-2-c1-l2a-to-stac": "v2025.06.17"
         },
         "updated": "2026-12-04T12:33:53.733Z",
-        "proj:code": "EPSG:32635",
         "storage:schemes": {
           "aws-us-west-2": {
             "type": "aws-s3",
@@ -1112,7 +1111,8 @@
             "requester_pays": false,
             "bucket": "e84-earth-search-sentinel-data"
           }
-        }
+        },
+        "proj:code": "EPSG:32635"
       },
       "links": [
         {

@@ -105,8 +105,12 @@ def test_cloud_outside_aoi_still_masks_its_60m_halo(tmp_path):
     assert not actual["valid"][1, 0]
     assert not actual["valid"][1, 2]  # 60m away from cloud center.
     assert actual["valid"][1, 3]      # 80m away, clear land.
-    assert np.isnan(actual["rgb"][:, 1, 2]).all()
-    assert np.isfinite(actual["rgb"][:, 1, 3]).all()
+    assert np.isnan(actual["ndvi"][1, 2])
+    assert np.isnan(actual["nbr"][1, 2])
+    assert np.isfinite(actual["ndvi"][1, 3])
+    # Visual RGB & SWIR preserve real observational pixels instead of circular cutouts.
+    assert np.isfinite(actual["rgb"][:, 1, 2]).all()
+    assert np.isfinite(actual["swir"][:, 1, 2]).all()
 
 
 def test_rgb_context_does_not_expand_analytical_support(tmp_path):
@@ -116,7 +120,9 @@ def test_rgb_context_does_not_expand_analytical_support(tmp_path):
     np.testing.assert_array_equal(actual["valid"], [[False, True, True, False, False, False, False]])
     np.testing.assert_array_equal(np.isfinite(actual["ndvi"]), actual["valid"])
     np.testing.assert_array_equal(np.isfinite(actual["nbr"]), actual["valid"])
-    # Dark, water and unclassified pixels retain real measured RGB values;
+    # Dark, water and unclassified pixels retain real measured RGB/SWIR values;
     # NoData/defective pixels stay transparent rather than being fabricated.
     assert np.isfinite(actual["rgb"][:, 0, :5]).all()
     assert np.isnan(actual["rgb"][:, 0, 5:]).all()
+    assert np.isfinite(actual["swir"][:, 0, :5]).all()
+    assert np.isnan(actual["swir"][:, 0, 5:]).all()

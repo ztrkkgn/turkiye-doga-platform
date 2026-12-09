@@ -16,15 +16,15 @@ aranarak seçilmedi. Sentinel karesi **36SUF**, analiz gridi **EPSG:32636,
 
 ## Gerçek gözlem çifti ve sonuç
 
-- Önce: **25 Temmuz 2021**, `S2A_T36SUF_20210725T084120_L2A`.
+- Önce: **20 Temmuz 2021**, `S2B_T36SUF_20210720T084434_L2A` (%0,03 karo bulutu; önceki %14,25 bulutlu 25 Temmuz 2021 çekimi yerine aynı 20–27 Temmuz arama penceresindeki temiz gözlem seçildi).
 - Sonra: **14 Ağustos 2021**, `S2A_T36SUF_20210814T084312_L2A`.
 - Her iki gözlem Sentinel-2 **Collection 1 L2A** açık COG arşivinden okundu.
-- Ortak geçerli piksel: **327.249**, çalışma penceresinin yaklaşık **%73,57**'si.
-- Ortak destekte ortalama NDVI: önce **0,532526**, sonra **0,246301**.
-- Ortalama **ΔNDVI −0,286224**, **dNBR 0,509561**.
+- Ortak geçerli piksel: **381.022**, çalışma penceresinin yaklaşık **%85,66**'sı (bulutlu 25 Temmuz çekiminde %73,57 idi).
+- Ortak destekte ortalama NDVI: önce **0,532699**, sonra **0,246641**.
+- Ortalama **ΔNDVI −0,286058**, **dNBR 0,479884**.
 
 Bu değerler gerçek bantlardan hesaplanmıştır; ağaç kaybı yüzdesi veya
-saha kalibrasyonlu hasar sınıfı değildir. 130,8996 km² ortak geçerli destek,
+saha kalibrasyonlu hasar sınıfı değildir. 152,4088 km² ortak geçerli destek,
 yanan alan toplamı değildir. SCL4/5 filtresi karanlık veya belirsiz etiketli
 yanık yüzeyleri dışlayabilir. Pencere değişmemiş yüzeyleri de içerir.
 

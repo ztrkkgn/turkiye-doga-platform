@@ -12,7 +12,7 @@ def test_monitor_images_have_date_bound_urls_and_idempotent_packaging(tmp_path):
     processed.mkdir(parents=True)
     hashes = {}
     for phase in ['before','after']:
-        for kind in ['rgb','ndvi','nbr']:
+        for kind in ['rgb','swir','ndvi','nbr']:
             name = f'{phase}-{kind}.png'
             Image.new('RGBA',(4,3),(23,50,40,255)).save(directory/name)
             hashes[name] = hashlib.sha256((directory/name).read_bytes()).hexdigest()
@@ -24,7 +24,7 @@ def test_monitor_images_have_date_bound_urls_and_idempotent_packaging(tmp_path):
     summary = {'id':'monitor-fixture','periods':[
         {'id':p,'observation':{'itemId':'TEST_FIXTURE_'+p,
           'datetime':('2026-10-20' if p=='before' else '2026-11-08')+'T09:00:00Z',
-          **{k+'Url':f'/data/monitor-fixture/{p}-{k}.png' for k in ['rgb','ndvi','nbr']}}}
+          **{k+'Url':f'/data/monitor-fixture/{p}-{k}.png' for k in ['rgb','swir','ndvi','nbr']}}}
         for p in ['before','after']], 'comparisons':{'fire':{
             'dnbrUrl':'/data/monitor-fixture/dnbr.png','ndviDeltaUrl':'/data/monitor-fixture/ndvi_delta.png'}},
         'assetSha256':hashes}
@@ -34,8 +34,9 @@ def test_monitor_images_have_date_bound_urls_and_idempotent_packaging(tmp_path):
     first = json.loads(path.read_text())
     assert first['imageFilePrefix'].startswith('20261020-20261108-')
     assert not (directory/'before-rgb.png').exists()
+    assert not (directory/'before-swir.png').exists()
     for period in first['periods']:
-        for key in ['rgbUrl','ndviUrl','nbrUrl']:
+        for key in ['rgbUrl','swirUrl','ndviUrl','nbrUrl']:
             assert first['imageFilePrefix'] in period['observation'][key]
     for name,digest in first['assetSha256'].items():
         assert hashlib.sha256((directory/name).read_bytes()).hexdigest() == digest

@@ -67,7 +67,11 @@ export async function loadMonitoringSnapshot(signal?:AbortSignal):Promise<Monito
  if(signal?.aborted)throw signal.reason??new Error('Monitoring request aborted');
  let remote:string|undefined;
  try {remote=publicBase(process.env.NEXT_PUBLIC_MONITORING_BASE_URL?.trim()||DEFAULT_MONITORING_BASE_URL)}catch {/* Invalid overrides can only fall back to local data. */}
- if(remote) {
+ const preferLocalPreview =
+  typeof window !== 'undefined' &&
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
+  new URLSearchParams(window.location.search).get('source') === 'local';
+ if(remote && !preferLocalPreview) {
   try {return await readSnapshot(remote,'repository',signal)}catch(error){if(signal?.aborted)throw error}
  }
  return readSnapshot('','local',signal);
