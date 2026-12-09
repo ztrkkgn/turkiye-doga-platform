@@ -6,25 +6,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          27.120181046198507,
-          38.51559979948942
+          27.192019363432,
+          38.53280478175042
         ]
       },
       "properties": {
-        "id": "monitor-yamanlar-increase-1091",
+        "id": "monitor-yamanlar-increase-677",
         "regionId": "monitor-yamanlar",
         "eventId": "izmir-yamanlar-2024",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.2543182075023651,
-        "areaHa": 7.04,
-        "pixelCount": 176,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
+        "delta": 0.2447008341550827,
+        "areaHa": 10.64,
+        "pixelCount": 266,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
         "afterDate": "2026-12-04T09:09:46.243000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.06986546010508018,
-        "thresholdSigned": 0.06986546010508018,
-        "modifiedZ": 13.844305247951393
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 12.598984795720833
       }
     },
     {
@@ -32,25 +32,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          27.20224459349611,
-          38.51050477368267
+          27.122806698193127,
+          38.568424870706764
         ]
       },
       "properties": {
-        "id": "monitor-yamanlar-increase-1157",
+        "id": "monitor-yamanlar-increase-134",
         "regionId": "monitor-yamanlar",
         "eventId": "izmir-yamanlar-2024",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.20988355576992035,
-        "areaHa": 4.08,
-        "pixelCount": 102,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
+        "delta": 0.2601339817047119,
+        "areaHa": 10.16,
+        "pixelCount": 254,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
         "afterDate": "2026-12-04T09:09:46.243000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.06986546010508018,
-        "thresholdSigned": 0.06986546010508018,
-        "modifiedZ": 11.352362961416567
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 13.405868244210973
       }
     },
     {
@@ -58,25 +58,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          27.21896763356318,
-          38.52290749614684
+          27.18852439637891,
+          38.51815102728296
         ]
       },
       "properties": {
-        "id": "monitor-yamanlar-increase-1031",
+        "id": "monitor-yamanlar-increase-872",
         "regionId": "monitor-yamanlar",
         "eventId": "izmir-yamanlar-2024",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.2126568853855133,
-        "areaHa": 3.8000000000000003,
-        "pixelCount": 95,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
+        "delta": 0.20114701986312866,
+        "areaHa": 9.32,
+        "pixelCount": 233,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
         "afterDate": "2026-12-04T09:09:46.243000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.06986546010508018,
-        "thresholdSigned": 0.06986546010508018,
-        "modifiedZ": 11.50789422078614
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 10.321882749117554
       }
     },
     {
@@ -84,25 +84,233 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          27.204460806032774,
-          38.522893568958374
+          27.14301655563547,
+          38.540917649579896
         ]
       },
       "properties": {
-        "id": "monitor-yamanlar-increase-1032",
+        "id": "monitor-yamanlar-increase-523",
         "regionId": "monitor-yamanlar",
         "eventId": "izmir-yamanlar-2024",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.1635340005159378,
+        "delta": 0.24089336395263672,
+        "areaHa": 9.120000000000001,
+        "pixelCount": 228,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 12.39992075663913
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.129115637888326,
+          38.56747870882595
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-143",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.25142624974250793,
+        "areaHa": 8.84,
+        "pixelCount": 221,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 12.95060629770287
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.116336896101114,
+          38.53353948376713
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-673",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.20042116940021515,
+        "areaHa": 7.48,
+        "pixelCount": 187,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 10.283933476441943
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.111977221009273,
+          38.556625369292675
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-279",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.28650856018066406,
+        "areaHa": 5.76,
+        "pixelCount": 144,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 14.784796992524626
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.171257726292037,
+          38.502115740700816
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-995",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.187821164727211,
+        "areaHa": 5.5600000000000005,
+        "pixelCount": 139,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 9.625173804194157
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.21854346205731,
+          38.545484688831934
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-445",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.2946563959121704,
+        "areaHa": 3.96,
+        "pixelCount": 99,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 15.210786167553733
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.1768518780234,
+          38.523691267200384
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-841",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.18614183366298676,
+        "areaHa": 3.96,
+        "pixelCount": 99,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 9.537374187434162
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.157549303355502,
+          38.53956698587475
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-561",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.18581047654151917,
+        "areaHa": 3.56,
+        "pixelCount": 89,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 9.520050010626305
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.104514435402802,
+          38.55939081174779
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-260",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.2320181280374527,
         "areaHa": 3.16,
         "pixelCount": 79,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
         "afterDate": "2026-12-04T09:09:46.243000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.06986546010508018,
-        "thresholdSigned": 0.06986546010508018,
-        "modifiedZ": 8.753030859188188
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 11.935901285667425
       }
     },
     {
@@ -110,25 +318,103 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          27.195168783390397,
-          38.50613919593072
+          27.161530293187337,
+          38.583101985639274
         ]
       },
       "properties": {
-        "id": "monitor-yamanlar-increase-1229",
+        "id": "monitor-yamanlar-increase-21",
         "regionId": "monitor-yamanlar",
         "eventId": "izmir-yamanlar-2024",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.12629282474517822,
+        "delta": 0.23314128816127777,
+        "areaHa": 2.92,
+        "pixelCount": 73,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 11.994622898417143
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.11851566353242,
+          38.54417912347109
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-457",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.10777171701192856,
+        "areaHa": 2.8000000000000003,
+        "pixelCount": 70,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 5.43998901188067
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.105861130819328,
+          38.51133140000259
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-933",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.18792372941970825,
+        "areaHa": 2.7600000000000002,
+        "pixelCount": 69,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 9.630536142143002
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.19031453902099,
+          38.51541485410058
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-898",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.1882084161043167,
         "areaHa": 2.68,
         "pixelCount": 67,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
         "afterDate": "2026-12-04T09:09:46.243000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.06986546010508018,
-        "thresholdSigned": 0.06986546010508018,
-        "modifiedZ": 6.664506316175505
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 9.645420272102715
       }
     },
     {
@@ -136,25 +422,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          27.191872805856317,
-          38.50839521076386
+          27.164921989703263,
+          38.503530484031344
         ]
       },
       "properties": {
-        "id": "monitor-yamanlar-increase-1183",
+        "id": "monitor-yamanlar-increase-991",
         "regionId": "monitor-yamanlar",
         "eventId": "izmir-yamanlar-2024",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.14812298119068146,
-        "areaHa": 2.32,
-        "pixelCount": 58,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
+        "delta": 0.15597668290138245,
+        "areaHa": 2.68,
+        "pixelCount": 67,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
         "afterDate": "2026-12-04T09:09:46.243000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.06986546010508018,
-        "thresholdSigned": 0.06986546010508018,
-        "modifiedZ": 7.888764588655663
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 7.960264865276931
       }
     },
     {
@@ -162,77 +448,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          27.131004399990907,
-          38.55429278379626
+          27.203957185233826,
+          38.58948775509304
         ]
       },
       "properties": {
-        "id": "monitor-yamanlar-decrease-473",
-        "regionId": "monitor-yamanlar",
-        "eventId": "izmir-yamanlar-2024",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.1127084419131279,
-        "areaHa": 2.2,
-        "pixelCount": 55,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
-        "afterDate": "2026-12-04T09:09:46.243000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.05495386809839683,
-        "thresholdSigned": -0.05495386809839683,
-        "modifiedZ": -6.738937611041042
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          27.15390424091696,
-          38.560874450809635
-        ]
-      },
-      "properties": {
-        "id": "monitor-yamanlar-decrease-368",
-        "regionId": "monitor-yamanlar",
-        "eventId": "izmir-yamanlar-2024",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.19865232706069946,
-        "areaHa": 2.04,
-        "pixelCount": 51,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
-        "afterDate": "2026-12-04T09:09:46.243000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.05495386809839683,
-        "thresholdSigned": -0.05495386809839683,
-        "modifiedZ": -11.55876162941965
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          27.20431220956624,
-          38.50840012792797
-        ]
-      },
-      "properties": {
-        "id": "monitor-yamanlar-increase-1196",
+        "id": "monitor-yamanlar-increase-12",
         "regionId": "monitor-yamanlar",
         "eventId": "izmir-yamanlar-2024",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.23263153433799744,
-        "areaHa": 2.04,
-        "pixelCount": 51,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
+        "delta": 0.25562024116516113,
+        "areaHa": 2.6,
+        "pixelCount": 65,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
         "afterDate": "2026-12-04T09:09:46.243000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.06986546010508018,
-        "thresholdSigned": 0.06986546010508018,
-        "modifiedZ": 12.628093669700446
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 13.169878630269261
       }
     },
     {
@@ -240,25 +474,363 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          27.115395715816735,
-          38.52875491994868
+          27.147452750692857,
+          38.539047924733026
         ]
       },
       "properties": {
-        "id": "monitor-yamanlar-decrease-725",
+        "id": "monitor-yamanlar-increase-591",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.16220492124557495,
+        "areaHa": 2.56,
+        "pixelCount": 64,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 8.28589270088337
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.18708797903155,
+          38.52632107728985
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-decrease-331",
         "regionId": "monitor-yamanlar",
         "eventId": "izmir-yamanlar-2024",
         "direction": "decrease",
         "metric": "NDVI",
-        "delta": -0.1297491192817688,
+        "delta": -0.13122320175170898,
+        "areaHa": 2.48,
+        "pixelCount": 62,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.06322221001755139,
+        "thresholdSigned": -0.06322221001755139,
+        "modifiedZ": -7.0552614613941715
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.215331775868854,
+          38.54359024013481
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-505",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.17487849295139313,
+        "areaHa": 2.48,
+        "pixelCount": 62,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 8.948498641103473
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.21769961669716,
+          38.542651658167564
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-509",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.15553651750087738,
+        "areaHa": 2.2800000000000002,
+        "pixelCount": 57,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 7.937251920242649
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.1476932954457,
+          38.54205574273351
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-525",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.1686095893383026,
+        "areaHa": 2.2800000000000002,
+        "pixelCount": 57,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 8.620744723808468
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.186872777399184,
+          38.55302133908901
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-decrease-186",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.2020794004201889,
+        "areaHa": 2.16,
+        "pixelCount": 54,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.06322221001755139,
+        "thresholdSigned": -0.06322221001755139,
+        "modifiedZ": -10.759800263001052
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.13656492647999,
+          38.534734009313055
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-663",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.23307959735393524,
+        "areaHa": 2.12,
+        "pixelCount": 53,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 11.99139754913511
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.199181510336235,
+          38.53010512684481
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-784",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.19091454148292542,
+        "areaHa": 2.04,
+        "pixelCount": 51,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 9.786903256731533
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.132807799139034,
+          38.581494285263666
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-decrease-113",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.09280940145254135,
+        "areaHa": 1.92,
+        "pixelCount": 48,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.06322221001755139,
+        "thresholdSigned": -0.06322221001755139,
+        "modifiedZ": -5.046892166969286
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.135524228512203,
+          38.55562292270744
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-297",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.27478280663490295,
+        "areaHa": 1.92,
+        "pixelCount": 48,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 14.171745349836447
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.13418370607681,
+          38.53420957036849
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-679",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.29896116256713867,
+        "areaHa": 1.92,
+        "pixelCount": 48,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 15.435850105570033
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.197897457481655,
+          38.53140433536841
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-732",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.12996448576450348,
+        "areaHa": 1.92,
+        "pixelCount": 48,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 6.6002823172506515
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.163099719243185,
+          38.50781250062171
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-965",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.17419426143169403,
+        "areaHa": 1.92,
+        "pixelCount": 48,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 8.912725310588419
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.163997037800797,
+          38.54935023230493
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-370",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.1773366779088974,
         "areaHa": 1.84,
         "pixelCount": 46,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
         "afterDate": "2026-12-04T09:09:46.243000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.05495386809839683,
-        "thresholdSigned": -0.05495386809839683,
-        "modifiedZ": -7.694596829027151
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 9.07701868208405
       }
     },
     {
@@ -266,25 +838,103 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          27.193599223762117,
-          38.507199042369606
+          27.10797489221649,
+          38.519765581936376
         ]
       },
       "properties": {
-        "id": "monitor-yamanlar-increase-1220",
+        "id": "monitor-yamanlar-increase-873",
         "regionId": "monitor-yamanlar",
         "eventId": "izmir-yamanlar-2024",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.1990622878074646,
+        "delta": 0.1497042030096054,
+        "areaHa": 1.84,
+        "pixelCount": 46,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 7.632323971211953
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.140700031236165,
+          38.53189958710205
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-728",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.15781210362911224,
+        "areaHa": 1.8,
+        "pixelCount": 45,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 8.056225238976364
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.1854398573645,
+          38.54253141146023
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-517",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.1697758585214615,
+        "areaHa": 1.76,
+        "pixelCount": 44,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 8.681720185706233
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.1587030010288,
+          38.53747346115974
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-622",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.19326287508010864,
         "areaHa": 1.72,
         "pixelCount": 43,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
         "afterDate": "2026-12-04T09:09:46.243000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.06986546010508018,
-        "thresholdSigned": 0.06986546010508018,
-        "modifiedZ": 10.745494803836785
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 9.909679994594446
       }
     },
     {
@@ -292,181 +942,363 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          27.188442331042243,
-          38.550682625372275
+          27.200803182033937,
+          38.53107523331497
         ]
       },
       "properties": {
-        "id": "monitor-yamanlar-decrease-520",
-        "regionId": "monitor-yamanlar",
-        "eventId": "izmir-yamanlar-2024",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.11571551859378815,
-        "areaHa": 1.56,
-        "pixelCount": 39,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
-        "afterDate": "2026-12-04T09:09:46.243000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.05495386809839683,
-        "thresholdSigned": -0.05495386809839683,
-        "modifiedZ": -6.907577653153007
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          27.13279518428935,
-          38.58172881636434
-        ]
-      },
-      "properties": {
-        "id": "monitor-yamanlar-decrease-182",
-        "regionId": "monitor-yamanlar",
-        "eventId": "izmir-yamanlar-2024",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.08602061122655869,
-        "areaHa": 1.32,
-        "pixelCount": 33,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
-        "afterDate": "2026-12-04T09:09:46.243000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.05495386809839683,
-        "thresholdSigned": -0.05495386809839683,
-        "modifiedZ": -5.242255827099341
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          27.17690517650534,
-          38.51892253360159
-        ]
-      },
-      "properties": {
-        "id": "monitor-yamanlar-decrease-828",
-        "regionId": "monitor-yamanlar",
-        "eventId": "izmir-yamanlar-2024",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.07915401458740234,
-        "areaHa": 1.16,
-        "pixelCount": 29,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
-        "afterDate": "2026-12-04T09:09:46.243000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.05495386809839683,
-        "thresholdSigned": -0.05495386809839683,
-        "modifiedZ": -4.857169821863532
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          27.114281678786483,
-          38.506060915597025
-        ]
-      },
-      "properties": {
-        "id": "monitor-yamanlar-decrease-960",
-        "regionId": "monitor-yamanlar",
-        "eventId": "izmir-yamanlar-2024",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.1088758334517479,
-        "areaHa": 1.12,
-        "pixelCount": 28,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
-        "afterDate": "2026-12-04T09:09:46.243000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.05495386809839683,
-        "thresholdSigned": -0.05495386809839683,
-        "modifiedZ": -6.524000873151174
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          27.136524919850288,
-          38.52378549142322
-        ]
-      },
-      "properties": {
-        "id": "monitor-yamanlar-decrease-781",
-        "regionId": "monitor-yamanlar",
-        "eventId": "izmir-yamanlar-2024",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.10013151168823242,
-        "areaHa": 1.04,
-        "pixelCount": 26,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
-        "afterDate": "2026-12-04T09:09:46.243000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.05495386809839683,
-        "thresholdSigned": -0.05495386809839683,
-        "modifiedZ": -6.033610056074952
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          27.144777461829623,
-          38.50254167703737
-        ]
-      },
-      "properties": {
-        "id": "monitor-yamanlar-decrease-990",
-        "regionId": "monitor-yamanlar",
-        "eventId": "izmir-yamanlar-2024",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.07544907927513123,
-        "areaHa": 1.04,
-        "pixelCount": 26,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
-        "afterDate": "2026-12-04T09:09:46.243000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.05495386809839683,
-        "thresholdSigned": -0.05495386809839683,
-        "modifiedZ": -4.649393129269737
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          27.217827315419466,
-          38.5277473054977
-        ]
-      },
-      "properties": {
-        "id": "monitor-yamanlar-increase-974",
+        "id": "monitor-yamanlar-increase-752",
         "regionId": "monitor-yamanlar",
         "eventId": "izmir-yamanlar-2024",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.11992243677377701,
-        "areaHa": 1.0,
-        "pixelCount": 25,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
+        "delta": 0.22305789589881897,
+        "areaHa": 1.72,
+        "pixelCount": 43,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
         "afterDate": "2026-12-04T09:09:46.243000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.06986546010508018,
-        "thresholdSigned": 0.06986546010508018,
-        "modifiedZ": 6.307248218077791
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 11.467438000129365
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.169394948417036,
+          38.562579229573494
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-198",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.13892319798469543,
+        "areaHa": 1.68,
+        "pixelCount": 42,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 7.068666137661474
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.105249653297314,
+          38.51613011371087
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-895",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.20260803401470184,
+        "areaHa": 1.6,
+        "pixelCount": 40,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 10.39826821314058
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.14317891151589,
+          38.54470172490194
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-462",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.1402798444032669,
+        "areaHa": 1.56,
+        "pixelCount": 39,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 7.139594996280793
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.17366847537025,
+          38.53361379375961
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-695",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.2514069974422455,
+        "areaHa": 1.48,
+        "pixelCount": 37,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 12.949599739424515
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.164302358009103,
+          38.53442026478806
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-675",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.1438826471567154,
+        "areaHa": 1.44,
+        "pixelCount": 36,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 7.327958510630925
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.111901458874122,
+          38.53139793649704
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-745",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.14111147820949554,
+        "areaHa": 1.44,
+        "pixelCount": 36,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 7.183074885998226
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.122006663270554,
+          38.54374553375514
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-485",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.09737192094326019,
+        "areaHa": 1.4000000000000001,
+        "pixelCount": 35,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 4.896261733404484
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.196103312764325,
+          38.53894391330554
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-decrease-268",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.11924667656421661,
+        "areaHa": 1.36,
+        "pixelCount": 34,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.06322221001755139,
+        "thresholdSigned": -0.06322221001755139,
+        "modifiedZ": -6.429098851781523
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.139591676451833,
+          38.53693094518464
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-637",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.13942784070968628,
+        "areaHa": 1.36,
+        "pixelCount": 34,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 7.09505011804439
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.10671929524357,
+          38.51365714593851
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-917",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.10240829735994339,
+        "areaHa": 1.32,
+        "pixelCount": 33,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 5.159576054603039
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.18848269511131,
+          38.550786401059774
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-decrease-196",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.11117462068796158,
+        "areaHa": 1.28,
+        "pixelCount": 32,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.06322221001755139,
+        "thresholdSigned": -0.06322221001755139,
+        "modifiedZ": -6.007071636601154
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.136209295783605,
+          38.56641027895568
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-173",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.14822819828987122,
+        "areaHa": 1.28,
+        "pixelCount": 32,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 7.55515476289479
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.138740707356042,
+          38.56709297070642
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-167",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.2038242369890213,
+        "areaHa": 1.2,
+        "pixelCount": 30,
+        "beforeDate": "2026-11-24T09:09:47.904000Z",
+        "afterDate": "2026-12-04T09:09:46.243000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.0706658168710365,
+        "thresholdSigned": 0.0706658168710365,
+        "modifiedZ": 10.461854338189092
       }
     }
   ]
