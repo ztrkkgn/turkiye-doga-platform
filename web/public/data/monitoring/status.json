@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-11T19:31:00.233238+00:00",
-  "generatedAt": "2026-12-09T19:11:31.110651+00:00",
+  "checkedAt": "2026-12-12T18:09:50.984024+00:00",
+  "generatedAt": "2026-12-12T18:10:14.594359+00:00",
   "mode": "regional",
   "freshnessMaxAgeDays": 21,
   "featuresUrl": "/data/monitoring/changes.geojson",
@@ -35,9 +35,9 @@
         28.28,
         36.86
       ],
-      "candidateCount": 23,
+      "candidateCount": 0,
       "latestSceneAt": "2026-12-11T09:00:13.507000Z",
-      "status": "available",
+      "status": "insufficient-data",
       "latestObservationAt": "2026-12-04T09:00:14.991000Z",
       "referenceObservationAt": "2026-10-30T09:00:09.532000Z",
       "summaryUrl": "/data/monitor-marmaris/summary.json",
@@ -54,7 +54,8 @@
         "totalCandidates": 23,
         "publishedCandidates": 23,
         "maximumPublishedCandidates": 50
-      }
+      },
+      "reason": "Güncel gözlemle yeterli ortak geçerli SCL kapsamı sağlayan referans bulunamadı."
     },
     {
       "id": "monitor-manavgat",
@@ -106,22 +107,22 @@
         36.91
       ],
       "candidateCount": 50,
-      "latestSceneAt": "2026-12-11T09:00:16.813000Z",
+      "latestSceneAt": "2026-12-12T09:10:10.314000Z",
       "status": "available",
       "latestObservationAt": "2026-12-04T09:00:18.296000Z",
-      "referenceObservationAt": "2026-10-30T09:00:12.845000Z",
+      "referenceObservationAt": "2026-11-04T09:00:16.172000Z",
       "summaryUrl": "/data/monitor-bordubet/summary.json",
-      "generatedAt": "2026-12-09T19:05:46.680846+00:00",
-      "fingerprint": "a9f6ac16b7e0392c872ac830146df03c804af00358ed8cc2959e443672ba96ec",
+      "generatedAt": "2026-12-12T18:10:14.594359+00:00",
+      "fingerprint": "7965bc68cf79bc52e16d6b0485c59594a19b4ce13a2be114a0b61034f3472a9a",
       "detector": {
-        "medianDelta": 0.021272242069244385,
-        "mad": 0.024289309978485107,
+        "medianDelta": 0.005666851997375488,
+        "mad": 0.013838231563568115,
         "modifiedZThreshold": 3.5,
         "madTolerance": 1e-06,
         "minimumAreaHa": 1.0,
         "formula": "0.6745 * (deltaNDVI - median(deltaNDVI)) / MAD",
         "status": "available",
-        "totalCandidates": 51,
+        "totalCandidates": 72,
         "publishedCandidates": 50,
         "maximumPublishedCandidates": 50
       }
@@ -141,7 +142,7 @@
         38.6
       ],
       "candidateCount": 18,
-      "latestSceneAt": "2026-12-07T09:09:45.489000Z",
+      "latestSceneAt": "2026-12-12T09:09:41.873000Z",
       "status": "available",
       "latestObservationAt": "2026-12-04T09:09:46.243000Z",
       "referenceObservationAt": "2026-11-22T09:09:41.896000Z",
