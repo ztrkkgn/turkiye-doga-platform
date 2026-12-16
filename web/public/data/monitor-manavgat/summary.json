@@ -13,9 +13,9 @@
     36.96
   ],
   "areaKm2": 118.636,
-  "generatedAt": "2026-12-09T19:04:38.253181+00:00",
+  "generatedAt": "2026-12-16T14:21:39.371836+00:00",
   "methodVersion": "0.1.0",
-  "configSha256": "675674912e9b0367ddb80dba26bd91a30eab8c003d0fe309a78cc37b6e0e4a41",
+  "configSha256": "ea3a9fe287d064cf0f4624f46dec07f448ae0eeb797bbd2a193bd134a1be83a8",
   "grid": {
     "crs": "EPSG:32636",
     "resolutionM": 20,
@@ -35,9 +35,9 @@
     {
       "id": "before",
       "label": "Referans gözlem",
-      "start": "2026-10-28",
-      "end": "2026-11-24",
-      "target": "2026-11-24",
+      "start": "2026-11-04",
+      "end": "2026-12-01",
+      "target": "2026-12-01",
       "status": "available",
       "observation": {
         "datetime": "2026-11-16T08:50:05.822000Z",
@@ -50,10 +50,10 @@
         "validPixelCount": 286602,
         "ndviMean": 0.6061494946479797,
         "nbrMean": 0.3693258762359619,
-        "rgbUrl": "/data/monitor-manavgat/20261116-20261208-f37847565ede__before-rgb.png",
-        "swirUrl": "/data/monitor-manavgat/20261116-20261208-f37847565ede__before-swir.png",
-        "ndviUrl": "/data/monitor-manavgat/20261116-20261208-f37847565ede__before-ndvi.png",
-        "nbrUrl": "/data/monitor-manavgat/20261116-20261208-f37847565ede__before-nbr.png",
+        "rgbUrl": "/data/monitor-manavgat/20261116-20261216-a3b5b30e631e__before-rgb.png",
+        "swirUrl": "/data/monitor-manavgat/20261116-20261216-a3b5b30e631e__before-swir.png",
+        "ndviUrl": "/data/monitor-manavgat/20261116-20261216-a3b5b30e631e__before-ndvi.png",
+        "nbrUrl": "/data/monitor-manavgat/20261116-20261216-a3b5b30e631e__before-nbr.png",
         "stacUrl": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2C_T36SUF_20261116T084705_L2A"
       },
       "rejectedCandidates": []
@@ -61,26 +61,26 @@
     {
       "id": "after",
       "label": "Güncel gözlem",
-      "start": "2026-11-25",
-      "end": "2026-12-09",
-      "target": "2026-12-09",
+      "start": "2026-12-02",
+      "end": "2026-12-16",
+      "target": "2026-12-16",
       "status": "available",
       "observation": {
-        "datetime": "2026-12-08T08:50:09.963000Z",
-        "itemId": "S2A_T36SUF_20261208T084246_L2A",
-        "productId": "S2A_MSIL2A_20261208T084251_N0513_R064_T36SUF_20261208T120805.SAFE",
-        "cloudCover": 0.303728,
+        "datetime": "2026-12-16T08:50:07.479000Z",
+        "itemId": "S2C_T36SUF_20261216T084554_L2A",
+        "productId": "S2C_MSIL2A_20261216T084351_N0513_R064_T36SUF_20261216T121219.SAFE",
+        "cloudCover": 0.189877,
         "baseline": "05.13",
         "boaOffsetApplied": null,
-        "validFraction": 0.9383020331096801,
-        "validPixelCount": 278291,
-        "ndviMean": 0.6427247524261475,
-        "nbrMean": 0.374035120010376,
-        "rgbUrl": "/data/monitor-manavgat/20261116-20261208-f37847565ede__after-rgb.png",
-        "swirUrl": "/data/monitor-manavgat/20261116-20261208-f37847565ede__after-swir.png",
-        "ndviUrl": "/data/monitor-manavgat/20261116-20261208-f37847565ede__after-ndvi.png",
-        "nbrUrl": "/data/monitor-manavgat/20261116-20261208-f37847565ede__after-nbr.png",
-        "stacUrl": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T36SUF_20261208T084246_L2A"
+        "validFraction": 0.9326612495363971,
+        "validPixelCount": 276618,
+        "ndviMean": 0.6417062282562256,
+        "nbrMean": 0.410797119140625,
+        "rgbUrl": "/data/monitor-manavgat/20261116-20261216-a3b5b30e631e__after-rgb.png",
+        "swirUrl": "/data/monitor-manavgat/20261116-20261216-a3b5b30e631e__after-swir.png",
+        "ndviUrl": "/data/monitor-manavgat/20261116-20261216-a3b5b30e631e__after-ndvi.png",
+        "nbrUrl": "/data/monitor-manavgat/20261116-20261216-a3b5b30e631e__after-nbr.png",
+        "stacUrl": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2C_T36SUF_20261216T084554_L2A"
       },
       "rejectedCandidates": []
     }
@@ -89,16 +89,16 @@
     "fire": {
       "before": "before",
       "after": "after",
-      "pixelCount": 278119,
-      "commonValidFraction": 0.9377221079604842,
-      "commonAreaKm2": 111.2476,
-      "ndviDeltaMean": 0.03716906160116196,
-      "dnbrMean": -0.005662237759679556,
-      "dnbrMedian": -0.009032629430294037,
-      "beforeNdviCommonMean": 0.6055952310562134,
-      "afterNdviCommonMean": 0.6427643299102783,
-      "dnbrUrl": "/data/monitor-manavgat/20261116-20261208-f37847565ede__dnbr.png",
-      "ndviDeltaUrl": "/data/monitor-manavgat/20261116-20261208-f37847565ede__ndvi_delta.png",
+      "pixelCount": 276282,
+      "commonValidFraction": 0.9315283725007586,
+      "commonAreaKm2": 110.5128,
+      "ndviDeltaMean": 0.03764995560050011,
+      "dnbrMean": -0.04374849423766136,
+      "dnbrMedian": -0.04289688169956207,
+      "beforeNdviCommonMean": 0.6048492789268494,
+      "afterNdviCommonMean": 0.6424992084503174,
+      "dnbrUrl": "/data/monitor-manavgat/20261116-20261216-a3b5b30e631e__dnbr.png",
+      "ndviDeltaUrl": "/data/monitor-manavgat/20261116-20261216-a3b5b30e631e__ndvi_delta.png",
       "displayRange": [
         -0.5,
         1.0
@@ -162,18 +162,18 @@
     "fieldValidated": false
   },
   "assetSha256": {
-    "20261116-20261208-f37847565ede__after-ndvi.png": "1e761387ed88740765bb84e7da737fc879040fd28a66c8a35d209037e59573ef",
-    "20261116-20261208-f37847565ede__after-rgb.png": "8204b1d0d578ca64c1eac1e0bc9744e0c3ccbfb7c5847b487e2ece5904807814",
-    "provenance.json": "15dcbc55d3dcfd5219120200b9135b181ae6f4fffb5709b1b764ea5863839601",
-    "20261116-20261208-f37847565ede__before-swir.png": "29b46652c0f5a24ffa91a0826e83827ff2dcaf300a6d981a20374b0e7ab2ac72",
-    "20261116-20261208-f37847565ede__before-nbr.png": "bec20729400e6a0c3a827369796c9caf6046ed7ae1fcb56d93b1d4b798e93cef",
+    "20261116-20261216-a3b5b30e631e__dnbr.png": "5b000b36833d56cc0d2cf69eb0d6ed5ccde1a3f80a86b08717872adf001ebf1b",
+    "20261116-20261216-a3b5b30e631e__after-rgb.png": "6f1932d626d08ffb1128344c5c05c667d95fbbb5c986d54eda9bee739a9d795d",
+    "20261116-20261216-a3b5b30e631e__after-swir.png": "cdec26e16affb52bb59af1ec28447b7116aa1321828c371e0b0afe8782a76aa5",
+    "20261116-20261216-a3b5b30e631e__before-rgb.png": "8f342ac89696bdd9cdc3c5fcdd538a2fef3db4159dff5020ddb4bb7fc71682f9",
+    "20261116-20261216-a3b5b30e631e__ndvi_delta.png": "a74acf1560a36b8e559421278f985af2b3649530d6d3cabc60e2d031d0eff6e5",
+    "20261116-20261216-a3b5b30e631e__before-nbr.png": "78d599adbec5c341fc8c4ee1f1ae9800de946dccc1c4878ab4ce01e5e9367d60",
+    "20261116-20261216-a3b5b30e631e__before-ndvi.png": "b02f84dec64a7df5c112936d731b67b052b9bfdc96f61e2038bf13e897b30c3c",
+    "provenance.json": "51da1c754d69757aaac164c845dee76f1c929031ea738ad58d41fe7a82298af2",
+    "20261116-20261216-a3b5b30e631e__after-ndvi.png": "ed43832378a075c8232c76f3f85eea9d46c230d0dd9e1fe284a4164b111ffc4e",
+    "20261116-20261216-a3b5b30e631e__before-swir.png": "df4bd3230813414acaf7a52983372ae5953b3b576e0d9528ff30252e1d657872",
     "aoi.geojson": "23cdf6e87c1301958d01882b00e2d454bcf84f0ad40e12cbfabfb0e285821c4f",
-    "20261116-20261208-f37847565ede__ndvi_delta.png": "96f53ffa069744b06b4f437fa844a72afbfdf3bd640a517004e268915dcb039e",
-    "20261116-20261208-f37847565ede__after-swir.png": "b0022232a1f692211c6d092da6d9b394bfbbcaea0a76a7b1c477c7b0af018630",
-    "20261116-20261208-f37847565ede__before-ndvi.png": "511ea02c4f67accbc84b7281348d39a2d4f96063b8ed16c9affaf1a709175183",
-    "20261116-20261208-f37847565ede__before-rgb.png": "90ede5df2ff306e0cf91a862b351efe1f96c896374218bb2061b456fa0f82d21",
-    "20261116-20261208-f37847565ede__dnbr.png": "4b146c73c61622cc9794e0a6cbaf10b894ec956fbb68e737a8eecf0cbdd4ba1f",
-    "20261116-20261208-f37847565ede__after-nbr.png": "07298e15ed9f560c3abf782a3678b0d34e0f2df6be22f00b650a5d12ff285545"
+    "20261116-20261216-a3b5b30e631e__after-nbr.png": "881a97ae214e9a8bd595bdc5a8e53222371c7279fd6397f09cc0d05937f4a7c8"
   },
-  "imageFilePrefix": "20261116-20261208-f37847565ede__"
+  "imageFilePrefix": "20261116-20261216-a3b5b30e631e__"
 }
