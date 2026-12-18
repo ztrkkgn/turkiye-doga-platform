@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-17T09:47:28.527316+00:00",
-  "generatedAt": "2026-12-16T14:21:39.371836+00:00",
+  "checkedAt": "2026-12-18T09:34:52.103601+00:00",
+  "generatedAt": "2026-12-18T09:35:13.966982+00:00",
   "mode": "regional",
   "freshnessMaxAgeDays": 21,
   "featuresUrl": "/data/monitoring/changes.geojson",
@@ -106,7 +106,7 @@
         36.91
       ],
       "candidateCount": 10,
-      "latestSceneAt": "2026-12-14T09:10:11.398000Z",
+      "latestSceneAt": "2026-12-17T09:10:12.329000Z",
       "status": "available",
       "latestObservationAt": "2026-12-04T09:00:18.296000Z",
       "referenceObservationAt": "2026-11-29T09:00:14.994000Z",
@@ -140,24 +140,24 @@
         27.22,
         38.6
       ],
-      "candidateCount": 18,
-      "latestSceneAt": "2026-12-14T09:09:42.953000Z",
+      "candidateCount": 23,
+      "latestSceneAt": "2026-12-17T09:09:43.883000Z",
       "status": "available",
-      "latestObservationAt": "2026-12-04T09:09:46.243000Z",
+      "latestObservationAt": "2026-12-17T09:09:43.883000Z",
       "referenceObservationAt": "2026-11-22T09:09:41.896000Z",
       "summaryUrl": "/data/monitor-yamanlar/summary.json",
-      "generatedAt": "2026-12-09T19:11:31.110651+00:00",
-      "fingerprint": "6150bf92d49aac8e6fc46c0670742bcc3994b3c55198ed2cfab9aaac39f0738a",
+      "generatedAt": "2026-12-18T09:35:13.966982+00:00",
+      "fingerprint": "1579f6f03f9844cb468e388c8966178ee68705734fb94b0f63b1b01d42a8ca43",
       "detector": {
-        "medianDelta": 0.007455796003341675,
-        "mad": 0.012027233839035034,
+        "medianDelta": 0.006415843963623047,
+        "mad": 0.015774667263031006,
         "modifiedZThreshold": 3.5,
         "madTolerance": 1e-06,
         "minimumAreaHa": 1.0,
         "formula": "0.6745 * (deltaNDVI - median(deltaNDVI)) / MAD",
         "status": "available",
-        "totalCandidates": 18,
-        "publishedCandidates": 18,
+        "totalCandidates": 23,
+        "publishedCandidates": 23,
         "maximumPublishedCandidates": 50
       }
     }
