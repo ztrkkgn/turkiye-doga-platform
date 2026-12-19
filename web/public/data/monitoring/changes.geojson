@@ -6,25 +6,207 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.18256375222719,
-          36.76643607652282
+          28.181833297219598,
+          36.80506461949628
         ]
       },
       "properties": {
-        "id": "monitor-marmaris-decrease-516",
+        "id": "monitor-marmaris-increase-109",
+        "regionId": "monitor-marmaris",
+        "eventId": "mugla-marmaris-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.12476395070552826,
+        "areaHa": 2.48,
+        "pixelCount": 62,
+        "beforeDate": "2026-12-04T09:00:14.991000Z",
+        "afterDate": "2026-12-14T09:00:13.894000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.09458479488488035,
+        "thresholdSigned": 0.09458479488488035,
+        "modifiedZ": 4.535033063978421
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.17085310461085,
+          36.84277727946803
+        ]
+      },
+      "properties": {
+        "id": "monitor-marmaris-decrease-364",
         "regionId": "monitor-marmaris",
         "eventId": "mugla-marmaris-2021",
         "direction": "decrease",
         "metric": "NDVI",
-        "delta": -0.2412981390953064,
+        "delta": -0.1560305804014206,
+        "areaHa": 2.36,
+        "pixelCount": 59,
+        "beforeDate": "2026-12-04T09:00:14.991000Z",
+        "afterDate": "2026-12-14T09:00:13.894000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.1095189174472888,
+        "thresholdSigned": -0.1095189174472888,
+        "modifiedZ": -5.095177456395569
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.2159122307414,
+          36.85543835172952
+        ]
+      },
+      "properties": {
+        "id": "monitor-marmaris-decrease-65",
+        "regionId": "monitor-marmaris",
+        "eventId": "mugla-marmaris-2021",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.1823521852493286,
+        "areaHa": 2.2800000000000002,
+        "pixelCount": 57,
+        "beforeDate": "2026-12-04T09:00:14.991000Z",
+        "afterDate": "2026-12-14T09:00:13.894000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.1095189174472888,
+        "thresholdSigned": -0.1095189174472888,
+        "modifiedZ": -5.9979108355684865
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.213026193297004,
+          36.8539410880112
+        ]
+      },
+      "properties": {
+        "id": "monitor-marmaris-decrease-92",
+        "regionId": "monitor-marmaris",
+        "eventId": "mugla-marmaris-2021",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.164807990193367,
+        "areaHa": 2.12,
+        "pixelCount": 53,
+        "beforeDate": "2026-12-04T09:00:14.991000Z",
+        "afterDate": "2026-12-14T09:00:13.894000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.1095189174472888,
+        "thresholdSigned": -0.1095189174472888,
+        "modifiedZ": -5.396210043415011
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.178597248799477,
+          36.795589577602954
+        ]
+      },
+      "properties": {
+        "id": "monitor-marmaris-increase-125",
+        "regionId": "monitor-marmaris",
+        "eventId": "mugla-marmaris-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.131867915391922,
+        "areaHa": 1.8,
+        "pixelCount": 45,
+        "beforeDate": "2026-12-04T09:00:14.991000Z",
+        "afterDate": "2026-12-14T09:00:13.894000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.09458479488488035,
+        "thresholdSigned": 0.09458479488488035,
+        "modifiedZ": 4.778672693246048
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.18249857145996,
+          36.76631811921487
+        ]
+      },
+      "properties": {
+        "id": "monitor-marmaris-decrease-1104",
+        "regionId": "monitor-marmaris",
+        "eventId": "mugla-marmaris-2021",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.22293348610401154,
+        "areaHa": 1.6400000000000001,
+        "pixelCount": 41,
+        "beforeDate": "2026-12-04T09:00:14.991000Z",
+        "afterDate": "2026-12-14T09:00:13.894000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.1095189174472888,
+        "thresholdSigned": -0.1095189174472888,
+        "modifiedZ": -7.389698876740768
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.17633369563092,
+          36.81988567600162
+        ]
+      },
+      "properties": {
+        "id": "monitor-marmaris-decrease-672",
+        "regionId": "monitor-marmaris",
+        "eventId": "mugla-marmaris-2021",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.13935284316539764,
+        "areaHa": 1.6,
+        "pixelCount": 40,
+        "beforeDate": "2026-12-04T09:00:14.991000Z",
+        "afterDate": "2026-12-14T09:00:13.894000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.1095189174472888,
+        "thresholdSigned": -0.1095189174472888,
+        "modifiedZ": -4.523192952448061
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.175279017567597,
+          36.83984478515062
+        ]
+      },
+      "properties": {
+        "id": "monitor-marmaris-decrease-392",
+        "regionId": "monitor-marmaris",
+        "eventId": "mugla-marmaris-2021",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.14057159423828125,
         "areaHa": 1.48,
         "pixelCount": 37,
-        "beforeDate": "2026-11-29T09:00:11.682000Z",
+        "beforeDate": "2026-12-04T09:00:14.991000Z",
         "afterDate": "2026-12-14T09:00:13.894000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.11059284249970965,
-        "thresholdSigned": -0.11059284249970965,
-        "modifiedZ": -7.485673709653949
+        "threshold": 0.1095189174472888,
+        "thresholdSigned": -0.1095189174472888,
+        "modifiedZ": -4.564991592035278
       }
     },
     {
@@ -32,25 +214,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.199396247008178,
-          36.829818701237414
+          28.211859023606404,
+          36.848937421675124
         ]
       },
       "properties": {
-        "id": "monitor-marmaris-decrease-187",
+        "id": "monitor-marmaris-decrease-227",
         "regionId": "monitor-marmaris",
         "eventId": "mugla-marmaris-2021",
         "direction": "decrease",
         "metric": "NDVI",
-        "delta": -0.14347946643829346,
-        "areaHa": 1.12,
-        "pixelCount": 28,
-        "beforeDate": "2026-11-29T09:00:11.682000Z",
+        "delta": -0.15721040964126587,
+        "areaHa": 1.44,
+        "pixelCount": 36,
+        "beforeDate": "2026-12-04T09:00:14.991000Z",
         "afterDate": "2026-12-14T09:00:13.894000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.11059284249970965,
-        "thresholdSigned": -0.11059284249970965,
-        "modifiedZ": -4.50283122295218
+        "threshold": 0.1095189174472888,
+        "thresholdSigned": -0.1095189174472888,
+        "modifiedZ": -5.135641221530208
       }
     },
     {
@@ -58,25 +240,155 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          31.403402551233953,
-          36.93434587587325
+          28.207615716133667,
+          36.82946652289646
         ]
       },
       "properties": {
-        "id": "monitor-manavgat-decrease-378",
+        "id": "monitor-marmaris-decrease-532",
+        "regionId": "monitor-marmaris",
+        "eventId": "mugla-marmaris-2021",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.1400602161884308,
+        "areaHa": 1.24,
+        "pixelCount": 31,
+        "beforeDate": "2026-12-04T09:00:14.991000Z",
+        "afterDate": "2026-12-14T09:00:13.894000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.1095189174472888,
+        "thresholdSigned": -0.1095189174472888,
+        "modifiedZ": -4.547453222409117
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.170780464501288,
+          36.81647754450123
+        ]
+      },
+      "properties": {
+        "id": "monitor-marmaris-decrease-755",
+        "regionId": "monitor-marmaris",
+        "eventId": "mugla-marmaris-2021",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.15854708850383759,
+        "areaHa": 1.2,
+        "pixelCount": 30,
+        "beforeDate": "2026-12-04T09:00:14.991000Z",
+        "afterDate": "2026-12-14T09:00:13.894000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.1095189174472888,
+        "thresholdSigned": -0.1095189174472888,
+        "modifiedZ": -5.1814843467291
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.170894877135613,
+          36.84798301991486
+        ]
+      },
+      "properties": {
+        "id": "monitor-marmaris-decrease-259",
+        "regionId": "monitor-marmaris",
+        "eventId": "mugla-marmaris-2021",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.16536293923854828,
+        "areaHa": 1.12,
+        "pixelCount": 28,
+        "beforeDate": "2026-12-04T09:00:14.991000Z",
+        "afterDate": "2026-12-14T09:00:13.894000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.1095189174472888,
+        "thresholdSigned": -0.1095189174472888,
+        "modifiedZ": -5.415242736509524
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.160791799760027,
+          36.846292163464504
+        ]
+      },
+      "properties": {
+        "id": "monitor-marmaris-decrease-298",
+        "regionId": "monitor-marmaris",
+        "eventId": "mugla-marmaris-2021",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.16203489899635315,
+        "areaHa": 1.08,
+        "pixelCount": 27,
+        "beforeDate": "2026-12-04T09:00:14.991000Z",
+        "afterDate": "2026-12-14T09:00:13.894000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.1095189174472888,
+        "thresholdSigned": -0.1095189174472888,
+        "modifiedZ": -5.301103304996135
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.19883671821391,
+          36.83316124068243
+        ]
+      },
+      "properties": {
+        "id": "monitor-marmaris-decrease-488",
+        "regionId": "monitor-marmaris",
+        "eventId": "mugla-marmaris-2021",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.16688740253448486,
+        "areaHa": 1.08,
+        "pixelCount": 27,
+        "beforeDate": "2026-12-04T09:00:14.991000Z",
+        "afterDate": "2026-12-14T09:00:13.894000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.1095189174472888,
+        "thresholdSigned": -0.1095189174472888,
+        "modifiedZ": -5.467526170993014
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.40217923077188,
+          36.92745487164525
+        ]
+      },
+      "properties": {
+        "id": "monitor-manavgat-decrease-557",
         "regionId": "monitor-manavgat",
         "eventId": "antalya-manavgat-2021",
         "direction": "decrease",
         "metric": "NDVI",
-        "delta": -0.34864291548728943,
-        "areaHa": 5.64,
-        "pixelCount": 141,
+        "delta": -0.7262856960296631,
+        "areaHa": 6.2,
+        "pixelCount": 155,
         "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.04827405327863389,
-        "thresholdSigned": -0.04827405327863389,
-        "modifiedZ": -15.825714459773323
+        "threshold": 0.046068361461206755,
+        "thresholdSigned": -0.046068361461206755,
+        "modifiedZ": -32.38214990206894
       }
     },
     {
@@ -84,25 +396,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          31.43748391965922,
-          36.86295277791246
+          31.43738194148931,
+          36.862951079278496
         ]
       },
       "properties": {
-        "id": "monitor-manavgat-increase-1424",
+        "id": "monitor-manavgat-increase-1751",
         "regionId": "monitor-manavgat",
         "eventId": "antalya-manavgat-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.17070372402668,
-        "areaHa": 4.48,
-        "pixelCount": 112,
+        "delta": 0.16785383224487305,
+        "areaHa": 4.32,
+        "pixelCount": 108,
         "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.12231094950742417,
-        "thresholdSigned": 0.12231094950742417,
-        "modifiedZ": 5.485810101135553
+        "threshold": 0.11879198855166086,
+        "thresholdSigned": 0.11879198855166086,
+        "modifiedZ": 5.583174673750722
       }
     },
     {
@@ -110,25 +422,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          31.510300667480177,
-          36.87653324305075
+          31.51029391434535,
+          36.87651676973316
         ]
       },
       "properties": {
-        "id": "monitor-manavgat-increase-1032",
+        "id": "monitor-manavgat-increase-1336",
         "regionId": "monitor-manavgat",
         "eventId": "antalya-manavgat-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.19742879271507263,
-        "areaHa": 4.4,
-        "pixelCount": 110,
+        "delta": 0.20039896667003632,
+        "areaHa": 4.28,
+        "pixelCount": 107,
         "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.12231094950742417,
-        "thresholdSigned": 0.12231094950742417,
-        "modifiedZ": 6.58248025245813
+        "threshold": 0.11879198855166086,
+        "thresholdSigned": 0.11879198855166086,
+        "modifiedZ": 6.965046912638735
       }
     },
     {
@@ -136,25 +448,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          31.402437350465988,
-          36.925547448095784
+          31.519277124102054,
+          36.87939183175453
         ]
       },
       "properties": {
-        "id": "monitor-manavgat-decrease-521",
+        "id": "monitor-manavgat-decrease-1166",
         "regionId": "monitor-manavgat",
         "eventId": "antalya-manavgat-2021",
         "direction": "decrease",
         "metric": "NDVI",
-        "delta": -0.35665106773376465,
-        "areaHa": 4.24,
-        "pixelCount": 106,
+        "delta": -0.10771993547677994,
+        "areaHa": 3.3200000000000003,
+        "pixelCount": 83,
         "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.04827405327863389,
-        "thresholdSigned": -0.04827405327863389,
-        "modifiedZ": -16.154331072076758
+        "threshold": 0.046068361461206755,
+        "thresholdSigned": -0.046068361461206755,
+        "modifiedZ": -6.117736878972587
       }
     },
     {
@@ -162,51 +474,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          31.518848688410365,
-          36.86417962979875
+          31.406711119615334,
+          36.95062135031736
         ]
       },
       "properties": {
-        "id": "monitor-manavgat-increase-1466",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.2830340266227722,
-        "areaHa": 2.84,
-        "pixelCount": 71,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.12231094950742417,
-        "thresholdSigned": 0.12231094950742417,
-        "modifiedZ": 10.095313312615472
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.401161190106535,
-          36.924866283048985
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-decrease-530",
+        "id": "monitor-manavgat-decrease-161",
         "regionId": "monitor-manavgat",
         "eventId": "antalya-manavgat-2021",
         "direction": "decrease",
         "metric": "NDVI",
-        "delta": -0.2549256384372711,
-        "areaHa": 2.8000000000000003,
-        "pixelCount": 70,
+        "delta": -0.2962481677532196,
+        "areaHa": 3.04,
+        "pixelCount": 76,
         "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.04827405327863389,
-        "thresholdSigned": -0.04827405327863389,
-        "modifiedZ": -11.980001597354303
+        "threshold": 0.046068361461206755,
+        "thresholdSigned": -0.046068361461206755,
+        "modifiedZ": -14.122679400519297
       }
     },
     {
@@ -214,129 +500,51 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          31.50247031124559,
-          36.90791183461749
+          31.518831782152777,
+          36.86415268390819
         ]
       },
       "properties": {
-        "id": "monitor-manavgat-decrease-805",
+        "id": "monitor-manavgat-increase-1809",
+        "regionId": "monitor-manavgat",
+        "eventId": "antalya-manavgat-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.27443766593933105,
+        "areaHa": 2.72,
+        "pixelCount": 68,
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.11879198855166086,
+        "thresholdSigned": 0.11879198855166086,
+        "modifiedZ": 10.108743349317484
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.434800536648538,
+          36.8848023698175
+        ]
+      },
+      "properties": {
+        "id": "monitor-manavgat-decrease-1108",
         "regionId": "monitor-manavgat",
         "eventId": "antalya-manavgat-2021",
         "direction": "decrease",
         "metric": "NDVI",
-        "delta": -0.17666998505592346,
-        "areaHa": 2.64,
-        "pixelCount": 66,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.04827405327863389,
-        "thresholdSigned": -0.04827405327863389,
-        "modifiedZ": -8.768760487510358
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.5193118744713,
-          36.87935333866657
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-decrease-1055",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.09496422111988068,
-        "areaHa": 2.56,
-        "pixelCount": 64,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.04827405327863389,
-        "thresholdSigned": -0.04827405327863389,
-        "modifiedZ": -5.415943192841097
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.43146639910338,
-          36.8652323497301
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-increase-1363",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.14718645811080933,
-        "areaHa": 2.56,
-        "pixelCount": 64,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.12231094950742417,
-        "thresholdSigned": 0.12231094950742417,
-        "modifiedZ": 4.520772971713593
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.51237342068241,
-          36.88409634963272
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-increase-871",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.15080706775188446,
-        "areaHa": 2.4,
-        "pixelCount": 60,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.12231094950742417,
-        "thresholdSigned": 0.12231094950742417,
-        "modifiedZ": 4.669345630936818
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.514312131321205,
-          36.880930983204706
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-increase-927",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.16791731119155884,
+        "delta": -0.1603444218635559,
         "areaHa": 2.32,
         "pixelCount": 58,
         "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.12231094950742417,
-        "thresholdSigned": 0.12231094950742417,
-        "modifiedZ": 5.371468925022255
+        "threshold": 0.046068361461206755,
+        "thresholdSigned": -0.046068361461206755,
+        "modifiedZ": -8.352181999819896
       }
     },
     {
@@ -344,1247 +552,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          31.434772345117718,
-          36.884782252466685
+          31.45791212559081,
+          36.95550478912645
         ]
       },
       "properties": {
-        "id": "monitor-manavgat-decrease-996",
+        "id": "monitor-manavgat-decrease-48",
         "regionId": "monitor-manavgat",
         "eventId": "antalya-manavgat-2021",
         "direction": "decrease",
         "metric": "NDVI",
-        "delta": -0.1544506847858429,
-        "areaHa": 2.04,
-        "pixelCount": 51,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.04827405327863389,
-        "thresholdSigned": -0.04827405327863389,
-        "modifiedZ": -7.856985716280141
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.511158574747437,
-          36.895503499459075
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-increase-684",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.36441048979759216,
-        "areaHa": 1.84,
-        "pixelCount": 46,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.12231094950742417,
-        "thresholdSigned": 0.12231094950742417,
-        "modifiedZ": 13.434617664816685
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.443694973524526,
-          36.86072041047265
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-increase-1566",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.16209639608860016,
-        "areaHa": 1.8,
-        "pixelCount": 45,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.12231094950742417,
-        "thresholdSigned": 0.12231094950742417,
-        "modifiedZ": 5.132606158335705
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.40852337787362,
-          36.94897340911778
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-decrease-165",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.40899795293807983,
-        "areaHa": 1.6,
-        "pixelCount": 40,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.04827405327863389,
-        "thresholdSigned": -0.04827405327863389,
-        "modifiedZ": -18.30239913460022
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.433171533440195,
-          36.862657777544705
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-increase-1486",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.15412603318691254,
-        "areaHa": 1.6,
-        "pixelCount": 40,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.12231094950742417,
-        "thresholdSigned": 0.12231094950742417,
-        "modifiedZ": 4.805540241633834
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.51199242536973,
-          36.894443738312006
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-decrease-923",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.3110710382461548,
-        "areaHa": 1.48,
-        "pixelCount": 37,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.04827405327863389,
-        "thresholdSigned": -0.04827405327863389,
-        "modifiedZ": -14.283942695594313
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.41044338405724,
-          36.92165586571136
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-decrease-580",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.4326127767562866,
-        "areaHa": 1.4000000000000001,
-        "pixelCount": 35,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.04827405327863389,
-        "thresholdSigned": -0.04827405327863389,
-        "modifiedZ": -19.27143957794309
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.400406237872982,
-          36.93141493983804
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-decrease-465",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.354024201631546,
-        "areaHa": 1.32,
-        "pixelCount": 33,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.04827405327863389,
-        "thresholdSigned": -0.04827405327863389,
-        "modifiedZ": -16.04653693768505
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.512572861790638,
-          36.88177329901031
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-increase-921",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.1758970022201538,
-        "areaHa": 1.32,
-        "pixelCount": 33,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.12231094950742417,
-        "thresholdSigned": 0.12231094950742417,
-        "modifiedZ": 5.698917623840287
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.508356011027274,
-          36.898745125769736
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-decrease-893",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.10868392884731293,
-        "areaHa": 1.28,
-        "pixelCount": 32,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.04827405327863389,
-        "thresholdSigned": -0.04827405327863389,
-        "modifiedZ": -5.978934971271193
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.514745116528253,
-          36.886853808134504
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-decrease-994",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.18389961123466492,
-        "areaHa": 1.28,
-        "pixelCount": 32,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.04827405327863389,
-        "thresholdSigned": -0.04827405327863389,
-        "modifiedZ": -9.06543007994024
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.50580164056064,
-          36.879525037202555
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-decrease-1056",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.1596158742904663,
-        "areaHa": 1.24,
-        "pixelCount": 31,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.04827405327863389,
-        "thresholdSigned": -0.04827405327863389,
-        "modifiedZ": -8.068940612325193
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.51245757318347,
-          36.87513172138862
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-decrease-1090",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.10419616848230362,
-        "areaHa": 1.2,
-        "pixelCount": 30,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.04827405327863389,
-        "thresholdSigned": -0.04827405327863389,
-        "modifiedZ": -5.794778556334389
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.433613906954356,
-          36.86818749425659
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-increase-1280",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.1505163609981537,
-        "areaHa": 1.2,
-        "pixelCount": 30,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.12231094950742417,
-        "thresholdSigned": 0.12231094950742417,
-        "modifiedZ": 4.657416403613901
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.40441137350247,
-          36.90282939378702
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-decrease-846",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.19718880951404572,
-        "areaHa": 1.16,
-        "pixelCount": 29,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.04827405327863389,
-        "thresholdSigned": -0.04827405327863389,
-        "modifiedZ": -9.610755791089264
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.509467471517834,
-          36.89508714862626
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-decrease-920",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.29584217071533203,
-        "areaHa": 1.16,
-        "pixelCount": 29,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.04827405327863389,
-        "thresholdSigned": -0.04827405327863389,
-        "modifiedZ": -13.65902215173234
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.401779100901937,
-          36.94780763012843
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-decrease-182",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.3266787528991699,
-        "areaHa": 1.12,
-        "pixelCount": 28,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.04827405327863389,
-        "thresholdSigned": -0.04827405327863389,
-        "modifiedZ": -14.924409329745783
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.502568038438525,
-          36.89336547851144
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-increase-710",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.3233897089958191,
-        "areaHa": 1.12,
-        "pixelCount": 28,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.12231094950742417,
-        "thresholdSigned": 0.12231094950742417,
-        "modifiedZ": 11.751319245127707
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.516906975402183,
-          36.87562729889949
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-increase-1076",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.2560187578201294,
-        "areaHa": 1.12,
-        "pixelCount": 28,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.12231094950742417,
-        "thresholdSigned": 0.12231094950742417,
-        "modifiedZ": 8.986734724052965
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.40049559581255,
-          36.9281160305604
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-decrease-509",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.24550069868564606,
-        "areaHa": 1.08,
-        "pixelCount": 27,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.04827405327863389,
-        "thresholdSigned": -0.04827405327863389,
-        "modifiedZ": -11.593246740925812
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.439168883562882,
-          36.86436000146904
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-increase-1448",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.1676512062549591,
-        "areaHa": 1.08,
-        "pixelCount": 27,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.12231094950742417,
-        "thresholdSigned": 0.12231094950742417,
-        "modifiedZ": 5.36054923967023
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.442362889047804,
-          36.86338703632167
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-increase-1488",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.15048125386238098,
-        "areaHa": 1.08,
-        "pixelCount": 27,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.12231094950742417,
-        "thresholdSigned": 0.12231094950742417,
-        "modifiedZ": 4.655975773157558
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.501800154675188,
-          36.90280633233176
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-increase-566",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.16298244893550873,
-        "areaHa": 1.04,
-        "pixelCount": 26,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.12231094950742417,
-        "thresholdSigned": 0.12231094950742417,
-        "modifiedZ": 5.168965567586581
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.510947247155737,
-          36.89859476040662
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-increase-622",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.1421757936477661,
-        "areaHa": 1.04,
-        "pixelCount": 26,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.12231094950742417,
-        "thresholdSigned": 0.12231094950742417,
-        "modifiedZ": 4.315159050979354
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.51097228111693,
-          36.88130949647863
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-increase-930",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.19196255505084991,
-        "areaHa": 1.04,
-        "pixelCount": 26,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.12231094950742417,
-        "thresholdSigned": 0.12231094950742417,
-        "modifiedZ": 6.358171766808029
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.401062849632005,
-          36.917871978934514
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-decrease-636",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.3064681589603424,
-        "areaHa": 1.0,
-        "pixelCount": 25,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.04827405327863389,
-        "thresholdSigned": -0.04827405327863389,
-        "modifiedZ": -14.095062345771906
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.40431806202254,
-          36.901720152007904
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-decrease-861",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.23771758377552032,
-        "areaHa": 1.0,
-        "pixelCount": 25,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.04827405327863389,
-        "thresholdSigned": -0.04827405327863389,
-        "modifiedZ": -11.273864594306456
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.502839288616837,
-          36.90826676391637
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-increase-508",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.1615242213010788,
-        "areaHa": 1.0,
-        "pixelCount": 25,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.12231094950742417,
-        "thresholdSigned": 0.12231094950742417,
-        "modifiedZ": 5.109126816967855
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.515545424104452,
-          36.87627963277562
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-increase-1063",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.14464139938354492,
-        "areaHa": 1.0,
-        "pixelCount": 25,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.12231094950742417,
-        "thresholdSigned": 0.12231094950742417,
-        "modifiedZ": 4.416335824251139
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.431784247849002,
-          36.86966564034869
-        ]
-      },
-      "properties": {
-        "id": "monitor-manavgat-increase-1228",
-        "regionId": "monitor-manavgat",
-        "eventId": "antalya-manavgat-2021",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.2702503502368927,
-        "areaHa": 1.0,
-        "pixelCount": 25,
-        "beforeDate": "2026-11-16T08:50:05.822000Z",
-        "afterDate": "2026-12-16T08:50:07.479000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.12231094950742417,
-        "thresholdSigned": 0.12231094950742417,
-        "modifiedZ": 9.570731823975546
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.121336500799995,
-          36.86153199514524
-        ]
-      },
-      "properties": {
-        "id": "monitor-bordubet-increase-1054",
-        "regionId": "monitor-bordubet",
-        "eventId": "mugla-bordubet-2022",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.09348619729280472,
-        "areaHa": 1.76,
-        "pixelCount": 44,
-        "beforeDate": "2026-11-29T09:00:14.994000Z",
-        "afterDate": "2026-12-04T09:00:18.296000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.05592106244049751,
-        "thresholdSigned": 0.05592106244049751,
-        "modifiedZ": 6.591335943863081
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.11848045502315,
-          36.85841624489769
-        ]
-      },
-      "properties": {
-        "id": "monitor-bordubet-increase-1094",
-        "regionId": "monitor-bordubet",
-        "eventId": "mugla-bordubet-2022",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.10518556833267212,
-        "areaHa": 1.6,
-        "pixelCount": 40,
-        "beforeDate": "2026-11-29T09:00:14.994000Z",
-        "afterDate": "2026-12-04T09:00:18.296000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.05592106244049751,
-        "thresholdSigned": 0.05592106244049751,
-        "modifiedZ": 7.554108641427657
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.14497260139116,
-          36.83258882251308
-        ]
-      },
-      "properties": {
-        "id": "monitor-bordubet-decrease-193",
-        "regionId": "monitor-bordubet",
-        "eventId": "mugla-bordubet-2022",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.2623847723007202,
-        "areaHa": 1.44,
-        "pixelCount": 36,
-        "beforeDate": "2026-11-29T09:00:14.994000Z",
-        "afterDate": "2026-12-04T09:00:18.296000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.029141172380072702,
-        "thresholdSigned": -0.029141172380072702,
-        "modifiedZ": -22.694242931525977
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.152441064147357,
-          36.83186882171786
-        ]
-      },
-      "properties": {
-        "id": "monitor-bordubet-increase-1505",
-        "regionId": "monitor-bordubet",
-        "eventId": "mugla-bordubet-2022",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.07545878738164902,
-        "areaHa": 1.32,
-        "pixelCount": 33,
-        "beforeDate": "2026-11-29T09:00:14.994000Z",
-        "afterDate": "2026-12-04T09:00:18.296000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.05592106244049751,
-        "thresholdSigned": 0.05592106244049751,
-        "modifiedZ": 5.107811914142038
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.120444960674075,
-          36.855018885301845
-        ]
-      },
-      "properties": {
-        "id": "monitor-bordubet-increase-1131",
-        "regionId": "monitor-bordubet",
-        "eventId": "mugla-bordubet-2022",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.08141925185918808,
-        "areaHa": 1.24,
-        "pixelCount": 31,
-        "beforeDate": "2026-11-29T09:00:14.994000Z",
-        "afterDate": "2026-12-04T09:00:18.296000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.05592106244049751,
-        "thresholdSigned": 0.05592106244049751,
-        "modifiedZ": 5.598314561183751
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.119009023385193,
-          36.85232816344859
-        ]
-      },
-      "properties": {
-        "id": "monitor-bordubet-increase-1175",
-        "regionId": "monitor-bordubet",
-        "eventId": "mugla-bordubet-2022",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.08623441308736801,
-        "areaHa": 1.24,
-        "pixelCount": 31,
-        "beforeDate": "2026-11-29T09:00:14.994000Z",
-        "afterDate": "2026-12-04T09:00:18.296000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.05592106244049751,
-        "thresholdSigned": 0.05592106244049751,
-        "modifiedZ": 5.994567124596398
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.10720106856471,
-          36.885924867812825
-        ]
-      },
-      "properties": {
-        "id": "monitor-bordubet-increase-608",
-        "regionId": "monitor-bordubet",
-        "eventId": "mugla-bordubet-2022",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.08021427690982819,
-        "areaHa": 1.16,
-        "pixelCount": 29,
-        "beforeDate": "2026-11-29T09:00:14.994000Z",
-        "afterDate": "2026-12-04T09:00:18.296000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.05592106244049751,
-        "thresholdSigned": 0.05592106244049751,
-        "modifiedZ": 5.49915393292949
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.1583598932675,
-          36.83322867601134
-        ]
-      },
-      "properties": {
-        "id": "monitor-bordubet-increase-1480",
-        "regionId": "monitor-bordubet",
-        "eventId": "mugla-bordubet-2022",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.07803741097450256,
-        "areaHa": 1.08,
-        "pixelCount": 27,
-        "beforeDate": "2026-11-29T09:00:14.994000Z",
-        "afterDate": "2026-12-04T09:00:18.296000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.05592106244049751,
-        "thresholdSigned": 0.05592106244049751,
-        "modifiedZ": 5.320013782433533
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.141244376009244,
-          36.8216672286284
-        ]
-      },
-      "properties": {
-        "id": "monitor-bordubet-decrease-301",
-        "regionId": "monitor-bordubet",
-        "eventId": "mugla-bordubet-2022",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.13541823625564575,
-        "areaHa": 1.0,
-        "pixelCount": 25,
-        "beforeDate": "2026-11-29T09:00:14.994000Z",
-        "afterDate": "2026-12-04T09:00:18.296000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.029141172380072702,
-        "thresholdSigned": -0.029141172380072702,
-        "modifiedZ": -12.245825320699284
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.140012938574245,
-          36.818469988680754
-        ]
-      },
-      "properties": {
-        "id": "monitor-bordubet-increase-1701",
-        "regionId": "monitor-bordubet",
-        "eventId": "mugla-bordubet-2022",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.08168840408325195,
-        "areaHa": 1.0,
-        "pixelCount": 25,
-        "beforeDate": "2026-11-29T09:00:14.994000Z",
-        "afterDate": "2026-12-04T09:00:18.296000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.05592106244049751,
-        "thresholdSigned": 0.05592106244049751,
-        "modifiedZ": 5.620463821339229
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          27.148261232046384,
-          38.593144845052315
-        ]
-      },
-      "properties": {
-        "id": "monitor-yamanlar-decrease-62",
-        "regionId": "monitor-yamanlar",
-        "eventId": "izmir-yamanlar-2024",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.25399690866470337,
-        "areaHa": 6.28,
-        "pixelCount": 157,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
-        "afterDate": "2026-12-17T09:09:43.883000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.07543936051466979,
-        "thresholdSigned": -0.07543936051466979,
-        "modifiedZ": -11.134840356312935
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          27.120108777586637,
-          38.515601125313154
-        ]
-      },
-      "properties": {
-        "id": "monitor-yamanlar-increase-1558",
-        "regionId": "monitor-yamanlar",
-        "eventId": "izmir-yamanlar-2024",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.2712019383907318,
-        "areaHa": 5.76,
-        "pixelCount": 144,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
-        "afterDate": "2026-12-17T09:09:43.883000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.08827104844191588,
-        "thresholdSigned": 0.08827104844191588,
-        "modifiedZ": 11.32183758383556
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          27.15402738841397,
-          38.561241000260026
-        ]
-      },
-      "properties": {
-        "id": "monitor-yamanlar-decrease-145",
-        "regionId": "monitor-yamanlar",
-        "eventId": "izmir-yamanlar-2024",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.2149447351694107,
-        "areaHa": 3.88,
-        "pixelCount": 97,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
-        "afterDate": "2026-12-17T09:09:43.883000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.07543936051466979,
-        "thresholdSigned": -0.07543936051466979,
-        "modifiedZ": -9.465030744270843
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          27.164175908370797,
-          38.50631000253764
-        ]
-      },
-      "properties": {
-        "id": "monitor-yamanlar-decrease-828",
-        "regionId": "monitor-yamanlar",
-        "eventId": "izmir-yamanlar-2024",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.11247652024030685,
-        "areaHa": 3.52,
-        "pixelCount": 88,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
-        "afterDate": "2026-12-17T09:09:43.883000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.07543936051466979,
-        "thresholdSigned": -0.07543936051466979,
-        "modifiedZ": -5.083650787581947
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          27.218900100786914,
-          38.52298536516944
-        ]
-      },
-      "properties": {
-        "id": "monitor-yamanlar-increase-1544",
-        "regionId": "monitor-yamanlar",
-        "eventId": "izmir-yamanlar-2024",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.2412751019001007,
-        "areaHa": 3.3200000000000003,
-        "pixelCount": 83,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
-        "afterDate": "2026-12-17T09:09:43.883000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.08827104844191588,
-        "thresholdSigned": 0.08827104844191588,
-        "modifiedZ": 10.042213051897754
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          27.202308025488016,
-          38.51008280989176
-        ]
-      },
-      "properties": {
-        "id": "monitor-yamanlar-increase-1588",
-        "regionId": "monitor-yamanlar",
-        "eventId": "izmir-yamanlar-2024",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.24822969734668732,
-        "areaHa": 2.96,
-        "pixelCount": 74,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
-        "afterDate": "2026-12-17T09:09:43.883000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.08827104844191588,
-        "thresholdSigned": 0.08827104844191588,
-        "modifiedZ": 10.339580631860347
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          27.204402588945232,
-          38.52313209148883
-        ]
-      },
-      "properties": {
-        "id": "monitor-yamanlar-increase-1545",
-        "regionId": "monitor-yamanlar",
-        "eventId": "izmir-yamanlar-2024",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.18307937681674957,
-        "areaHa": 2.16,
-        "pixelCount": 54,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
-        "afterDate": "2026-12-17T09:09:43.883000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.08827104844191588,
-        "thresholdSigned": 0.08827104844191588,
-        "modifiedZ": 7.553855236534356
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          27.13094547680524,
-          38.554152123226764
-        ]
-      },
-      "properties": {
-        "id": "monitor-yamanlar-decrease-182",
-        "regionId": "monitor-yamanlar",
-        "eventId": "izmir-yamanlar-2024",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.13541781902313232,
+        "delta": -0.06180373951792717,
         "areaHa": 2.08,
         "pixelCount": 52,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
-        "afterDate": "2026-12-17T09:09:43.883000Z",
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.07543936051466979,
-        "thresholdSigned": -0.07543936051466979,
-        "modifiedZ": -6.064584697058434
+        "threshold": 0.046068361461206755,
+        "thresholdSigned": -0.046068361461206755,
+        "modifiedZ": -4.168126971636574
       }
     },
     {
@@ -1592,51 +578,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          27.204214293613145,
-          38.50836897321089
+          31.51244431747977,
+          36.875503661994024
         ]
       },
       "properties": {
-        "id": "monitor-yamanlar-increase-1599",
-        "regionId": "monitor-yamanlar",
-        "eventId": "izmir-yamanlar-2024",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.24794277548789978,
-        "areaHa": 1.76,
-        "pixelCount": 44,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
-        "afterDate": "2026-12-17T09:09:43.883000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.08827104844191588,
-        "thresholdSigned": 0.08827104844191588,
-        "modifiedZ": 10.327312303753944
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          27.109082331563148,
-          38.54863809177514
-        ]
-      },
-      "properties": {
-        "id": "monitor-yamanlar-decrease-213",
-        "regionId": "monitor-yamanlar",
-        "eventId": "izmir-yamanlar-2024",
+        "id": "monitor-manavgat-decrease-1191",
+        "regionId": "monitor-manavgat",
+        "eventId": "antalya-manavgat-2021",
         "direction": "decrease",
         "metric": "NDVI",
-        "delta": -0.29670584201812744,
-        "areaHa": 1.72,
-        "pixelCount": 43,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
-        "afterDate": "2026-12-17T09:09:43.883000Z",
+        "delta": -0.09507615864276886,
+        "areaHa": 2.08,
+        "pixelCount": 52,
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.07543936051466979,
-        "thresholdSigned": -0.07543936051466979,
-        "modifiedZ": -12.961007277398878
+        "threshold": 0.046068361461206755,
+        "thresholdSigned": -0.046068361461206755,
+        "modifiedZ": -5.5808798491824065
       }
     },
     {
@@ -1644,25 +604,103 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          27.19363628669877,
-          38.50719447504252
+          31.404457999858458,
+          36.93708482248956
         ]
       },
       "properties": {
-        "id": "monitor-yamanlar-increase-1607",
-        "regionId": "monitor-yamanlar",
-        "eventId": "izmir-yamanlar-2024",
+        "id": "monitor-manavgat-decrease-436",
+        "regionId": "monitor-manavgat",
+        "eventId": "antalya-manavgat-2021",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.5655772686004639,
+        "areaHa": 1.92,
+        "pixelCount": 48,
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.046068361461206755,
+        "thresholdSigned": -0.046068361461206755,
+        "modifiedZ": -25.55844127888216
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.431487482340994,
+          36.86528708567239
+        ]
+      },
+      "properties": {
+        "id": "monitor-manavgat-increase-1693",
+        "regionId": "monitor-manavgat",
+        "eventId": "antalya-manavgat-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.19507935643196106,
+        "delta": 0.14659960567951202,
+        "areaHa": 1.92,
+        "pixelCount": 48,
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.11879198855166086,
+        "thresholdSigned": 0.11879198855166086,
+        "modifiedZ": 4.680716405610963
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.443756907681106,
+          36.860747218529795
+        ]
+      },
+      "properties": {
+        "id": "monitor-manavgat-increase-1900",
+        "regionId": "monitor-manavgat",
+        "eventId": "antalya-manavgat-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.16071933507919312,
+        "areaHa": 1.8800000000000001,
+        "pixelCount": 47,
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.11879198855166086,
+        "thresholdSigned": 0.11879198855166086,
+        "modifiedZ": 5.2802426457897145
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.511142464649488,
+          36.895478803719186
+        ]
+      },
+      "properties": {
+        "id": "monitor-manavgat-increase-890",
+        "regionId": "monitor-manavgat",
+        "eventId": "antalya-manavgat-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.38618189096450806,
         "areaHa": 1.6,
         "pixelCount": 40,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
-        "afterDate": "2026-12-17T09:09:43.883000Z",
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08827104844191588,
-        "thresholdSigned": 0.08827104844191588,
-        "modifiedZ": 8.066955520394476
+        "threshold": 0.11879198855166086,
+        "thresholdSigned": 0.11879198855166086,
+        "modifiedZ": 14.853423165387184
       }
     },
     {
@@ -1670,103 +708,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          27.1154069033713,
-          38.5287925848498
+          31.51224142569947,
+          36.88395949060687
         ]
       },
       "properties": {
-        "id": "monitor-yamanlar-decrease-478",
-        "regionId": "monitor-yamanlar",
-        "eventId": "izmir-yamanlar-2024",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.1314927190542221,
-        "areaHa": 1.56,
-        "pixelCount": 39,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
-        "afterDate": "2026-12-17T09:09:43.883000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.07543936051466979,
-        "thresholdSigned": -0.07543936051466979,
-        "modifiedZ": -5.896753586272694
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          27.17680565583694,
-          38.51878881729164
-        ]
-      },
-      "properties": {
-        "id": "monitor-yamanlar-decrease-631",
-        "regionId": "monitor-yamanlar",
-        "eventId": "izmir-yamanlar-2024",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.13049301505088806,
-        "areaHa": 1.56,
-        "pixelCount": 39,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
-        "afterDate": "2026-12-17T09:09:43.883000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.07543936051466979,
-        "thresholdSigned": -0.07543936051466979,
-        "modifiedZ": -5.854007813001833
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          27.163206913338175,
-          38.50400097857793
-        ]
-      },
-      "properties": {
-        "id": "monitor-yamanlar-decrease-883",
-        "regionId": "monitor-yamanlar",
-        "eventId": "izmir-yamanlar-2024",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.11226601153612137,
-        "areaHa": 1.56,
-        "pixelCount": 39,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
-        "afterDate": "2026-12-17T09:09:43.883000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.07543936051466979,
-        "thresholdSigned": -0.07543936051466979,
-        "modifiedZ": -5.0746497659689025
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          27.19198748618892,
-          38.50846813373441
-        ]
-      },
-      "properties": {
-        "id": "monitor-yamanlar-increase-1594",
-        "regionId": "monitor-yamanlar",
-        "eventId": "izmir-yamanlar-2024",
+        "id": "monitor-manavgat-increase-1147",
+        "regionId": "monitor-manavgat",
+        "eventId": "antalya-manavgat-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.16300877928733826,
-        "areaHa": 1.52,
-        "pixelCount": 38,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
-        "afterDate": "2026-12-17T09:09:43.883000Z",
+        "delta": 0.1481812745332718,
+        "areaHa": 1.6,
+        "pixelCount": 40,
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08827104844191588,
-        "thresholdSigned": 0.08827104844191588,
-        "modifiedZ": 6.69566800457199
+        "threshold": 0.11879198855166086,
+        "thresholdSigned": 0.11879198855166086,
+        "modifiedZ": 4.747874348533285
       }
     },
     {
@@ -1774,25 +734,129 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          27.164735083548177,
-          38.53586044320567
+          31.433135042648644,
+          36.8625220911204
         ]
       },
       "properties": {
-        "id": "monitor-yamanlar-decrease-344",
-        "regionId": "monitor-yamanlar",
-        "eventId": "izmir-yamanlar-2024",
+        "id": "monitor-manavgat-increase-1827",
+        "regionId": "monitor-manavgat",
+        "eventId": "antalya-manavgat-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.14893056452274323,
+        "areaHa": 1.6,
+        "pixelCount": 40,
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.11879198855166086,
+        "thresholdSigned": 0.11879198855166086,
+        "modifiedZ": 4.77968933573846
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.442545255579702,
+          36.863440273114136
+        ]
+      },
+      "properties": {
+        "id": "monitor-manavgat-increase-1821",
+        "regionId": "monitor-manavgat",
+        "eventId": "antalya-manavgat-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.14620542526245117,
+        "areaHa": 1.56,
+        "pixelCount": 39,
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.11879198855166086,
+        "thresholdSigned": 0.11879198855166086,
+        "modifiedZ": 4.6639794344762375
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.50862529352276,
+          36.898724720566676
+        ]
+      },
+      "properties": {
+        "id": "monitor-manavgat-decrease-1014",
+        "regionId": "monitor-manavgat",
+        "eventId": "antalya-manavgat-2021",
         "direction": "decrease",
         "metric": "NDVI",
-        "delta": -0.11749503016471863,
+        "delta": -0.08634653687477112,
+        "areaHa": 1.44,
+        "pixelCount": 36,
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.046068361461206755,
+        "thresholdSigned": -0.046068361461206755,
+        "modifiedZ": -5.2102185448044
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.51471572110748,
+          36.886882860515534
+        ]
+      },
+      "properties": {
+        "id": "monitor-manavgat-decrease-1107",
+        "regionId": "monitor-manavgat",
+        "eventId": "antalya-manavgat-2021",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.1812358796596527,
+        "areaHa": 1.44,
+        "pixelCount": 36,
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.046068361461206755,
+        "thresholdSigned": -0.046068361461206755,
+        "modifiedZ": -9.239237041018484
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.400642642771157,
+          36.926195882414255
+        ]
+      },
+      "properties": {
+        "id": "monitor-manavgat-decrease-621",
+        "regionId": "monitor-manavgat",
+        "eventId": "antalya-manavgat-2021",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.6071605682373047,
         "areaHa": 1.4000000000000001,
         "pixelCount": 35,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
-        "afterDate": "2026-12-17T09:09:43.883000Z",
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.07543936051466979,
-        "thresholdSigned": -0.07543936051466979,
-        "modifiedZ": -5.298234390999603
+        "threshold": 0.046068361461206755,
+        "thresholdSigned": -0.046068361461206755,
+        "modifiedZ": -27.324075632049347
       }
     },
     {
@@ -1800,25 +864,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          27.11474697440113,
-          38.50604629874201
+          31.512014806475662,
+          36.89447826387432
         ]
       },
       "properties": {
-        "id": "monitor-yamanlar-decrease-844",
-        "regionId": "monitor-yamanlar",
-        "eventId": "izmir-yamanlar-2024",
+        "id": "monitor-manavgat-decrease-1042",
+        "regionId": "monitor-manavgat",
+        "eventId": "antalya-manavgat-2021",
         "direction": "decrease",
         "metric": "NDVI",
-        "delta": -0.13131378591060638,
+        "delta": -0.3379662036895752,
         "areaHa": 1.4000000000000001,
         "pixelCount": 35,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
-        "afterDate": "2026-12-17T09:09:43.883000Z",
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.07543936051466979,
-        "thresholdSigned": -0.07543936051466979,
-        "modifiedZ": -5.889102686044095
+        "threshold": 0.046068361461206755,
+        "thresholdSigned": -0.046068361461206755,
+        "modifiedZ": -15.894034681104932
       }
     },
     {
@@ -1826,25 +890,155 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          27.144805282875264,
-          38.50266772566354
+          31.486885801214292,
+          36.95128370335303
         ]
       },
       "properties": {
-        "id": "monitor-yamanlar-decrease-907",
-        "regionId": "monitor-yamanlar",
-        "eventId": "izmir-yamanlar-2024",
+        "id": "monitor-manavgat-decrease-200",
+        "regionId": "monitor-manavgat",
+        "eventId": "antalya-manavgat-2021",
         "direction": "decrease",
         "metric": "NDVI",
-        "delta": -0.10462091118097305,
+        "delta": -0.07085396349430084,
+        "areaHa": 1.36,
+        "pixelCount": 34,
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.046068361461206755,
+        "thresholdSigned": -0.046068361461206755,
+        "modifiedZ": -4.552401103225346
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.50316252882927,
+          36.907105630823004
+        ]
+      },
+      "properties": {
+        "id": "monitor-manavgat-decrease-930",
+        "regionId": "monitor-manavgat",
+        "eventId": "antalya-manavgat-2021",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.16241927444934845,
+        "areaHa": 1.36,
+        "pixelCount": 34,
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.046068361461206755,
+        "thresholdSigned": -0.046068361461206755,
+        "modifiedZ": -8.440280612369332
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.50575230194806,
+          36.879598647579684
+        ]
+      },
+      "properties": {
+        "id": "monitor-manavgat-decrease-1167",
+        "regionId": "monitor-manavgat",
+        "eventId": "antalya-manavgat-2021",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.16442659497261047,
+        "areaHa": 1.36,
+        "pixelCount": 34,
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.046068361461206755,
+        "thresholdSigned": -0.046068361461206755,
+        "modifiedZ": -8.525511801443827
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.514538345879366,
+          36.88089651335955
+        ]
+      },
+      "properties": {
+        "id": "monitor-manavgat-increase-1220",
+        "regionId": "monitor-manavgat",
+        "eventId": "antalya-manavgat-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.15736092627048492,
+        "areaHa": 1.36,
+        "pixelCount": 34,
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.11879198855166086,
+        "thresholdSigned": 0.11879198855166086,
+        "modifiedZ": 5.137644006037206
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.410627537644054,
+          36.92154985531217
+        ]
+      },
+      "properties": {
+        "id": "monitor-manavgat-decrease-688",
+        "regionId": "monitor-manavgat",
+        "eventId": "antalya-manavgat-2021",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.7406561970710754,
+        "areaHa": 1.32,
+        "pixelCount": 33,
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.046068361461206755,
+        "thresholdSigned": -0.046068361461206755,
+        "modifiedZ": -32.992323951087
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.42820838023019,
+          36.945297841633646
+        ]
+      },
+      "properties": {
+        "id": "monitor-manavgat-increase-94",
+        "regionId": "monitor-manavgat",
+        "eventId": "antalya-manavgat-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.17968547344207764,
         "areaHa": 1.28,
         "pixelCount": 32,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
-        "afterDate": "2026-12-17T09:09:43.883000Z",
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.07543936051466979,
-        "thresholdSigned": -0.07543936051466979,
-        "modifiedZ": -4.747757280468912
+        "threshold": 0.11879198855166086,
+        "thresholdSigned": 0.11879198855166086,
+        "modifiedZ": 6.085548278889664
       }
     },
     {
@@ -1852,25 +1046,285 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          27.134986688108917,
-          38.554911544188705
+          31.516961757343253,
+          36.875591766642394
         ]
       },
       "properties": {
-        "id": "monitor-yamanlar-decrease-178",
+        "id": "monitor-manavgat-increase-1386",
+        "regionId": "monitor-manavgat",
+        "eventId": "antalya-manavgat-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.25701114535331726,
+        "areaHa": 1.28,
+        "pixelCount": 32,
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.11879198855166086,
+        "thresholdSigned": 0.11879198855166086,
+        "modifiedZ": 9.36881016288075
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.510842292344694,
+          36.89840668392274
+        ]
+      },
+      "properties": {
+        "id": "monitor-manavgat-increase-824",
+        "regionId": "monitor-manavgat",
+        "eventId": "antalya-manavgat-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.14113642275333405,
+        "areaHa": 1.24,
+        "pixelCount": 31,
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.11879198855166086,
+        "thresholdSigned": 0.11879198855166086,
+        "modifiedZ": 4.448748679712886
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.51257714151556,
+          36.88176753726455
+        ]
+      },
+      "properties": {
+        "id": "monitor-manavgat-increase-1203",
+        "regionId": "monitor-manavgat",
+        "eventId": "antalya-manavgat-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.16724693775177002,
+        "areaHa": 1.24,
+        "pixelCount": 31,
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.11879198855166086,
+        "thresholdSigned": 0.11879198855166086,
+        "modifiedZ": 5.557405824834718
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.502801104042724,
+          36.908287666849844
+        ]
+      },
+      "properties": {
+        "id": "monitor-manavgat-increase-661",
+        "regionId": "monitor-manavgat",
+        "eventId": "antalya-manavgat-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.16014248132705688,
+        "areaHa": 1.16,
+        "pixelCount": 29,
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.11879198855166086,
+        "thresholdSigned": 0.11879198855166086,
+        "modifiedZ": 5.255749332117638
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.50941177554669,
+          36.89504730972038
+        ]
+      },
+      "properties": {
+        "id": "monitor-manavgat-decrease-1039",
+        "regionId": "monitor-manavgat",
+        "eventId": "antalya-manavgat-2021",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.32675376534461975,
+        "areaHa": 1.08,
+        "pixelCount": 27,
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.046068361461206755,
+        "thresholdSigned": -0.046068361461206755,
+        "modifiedZ": -15.417952540016659
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.441343524700173,
+          36.89392000547685
+        ]
+      },
+      "properties": {
+        "id": "monitor-manavgat-increase-899",
+        "regionId": "monitor-manavgat",
+        "eventId": "antalya-manavgat-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.16981247067451477,
+        "areaHa": 1.08,
+        "pixelCount": 27,
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.11879198855166086,
+        "thresholdSigned": 0.11879198855166086,
+        "modifiedZ": 5.666338812407603
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.497123141193434,
+          36.93876036674214
+        ]
+      },
+      "properties": {
+        "id": "monitor-manavgat-decrease-456",
+        "regionId": "monitor-manavgat",
+        "eventId": "antalya-manavgat-2021",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.0775214433670044,
+        "areaHa": 1.04,
+        "pixelCount": 26,
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.046068361461206755,
+        "thresholdSigned": -0.046068361461206755,
+        "modifiedZ": -4.8355034932498855
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.502606664952356,
+          36.89334516448345
+        ]
+      },
+      "properties": {
+        "id": "monitor-manavgat-increase-916",
+        "regionId": "monitor-manavgat",
+        "eventId": "antalya-manavgat-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.3459034562110901,
+        "areaHa": 1.04,
+        "pixelCount": 26,
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.11879198855166086,
+        "thresholdSigned": 0.11879198855166086,
+        "modifiedZ": 13.143193608966133
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.50768920182881,
+          36.900381304413806
+        ]
+      },
+      "properties": {
+        "id": "monitor-manavgat-decrease-1005",
+        "regionId": "monitor-manavgat",
+        "eventId": "antalya-manavgat-2021",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.0987161248922348,
+        "areaHa": 1.0,
+        "pixelCount": 25,
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.046068361461206755,
+        "thresholdSigned": -0.046068361461206755,
+        "modifiedZ": -5.735433468316861
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.431748357794433,
+          36.86966516667303
+        ]
+      },
+      "properties": {
+        "id": "monitor-manavgat-increase-1547",
+        "regionId": "monitor-manavgat",
+        "eventId": "antalya-manavgat-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.26054078340530396,
+        "areaHa": 1.0,
+        "pixelCount": 25,
+        "beforeDate": "2026-11-16T08:50:05.822000Z",
+        "afterDate": "2026-12-18T08:50:06.668000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.11879198855166086,
+        "thresholdSigned": 0.11879198855166086,
+        "modifiedZ": 9.518679226982448
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.164058805963403,
+          38.50649709249868
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-decrease-675",
         "regionId": "monitor-yamanlar",
         "eventId": "izmir-yamanlar-2024",
         "direction": "decrease",
         "metric": "NDVI",
-        "delta": -0.13589181005954742,
-        "areaHa": 1.24,
-        "pixelCount": 31,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
+        "delta": -0.11483239382505417,
+        "areaHa": 9.120000000000001,
+        "pixelCount": 228,
+        "beforeDate": "2026-12-04T09:09:46.243000Z",
         "afterDate": "2026-12-17T09:09:43.883000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.07543936051466979,
-        "thresholdSigned": -0.07543936051466979,
-        "modifiedZ": -6.084851809431146
+        "threshold": 0.07597077785376004,
+        "thresholdSigned": -0.07597077785376004,
+        "modifiedZ": -5.325714148008917
       }
     },
     {
@@ -1878,25 +1332,51 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          27.19562604373073,
-          38.50642664116439
+          27.148243686451753,
+          38.59313538891374
         ]
       },
       "properties": {
-        "id": "monitor-yamanlar-increase-1611",
+        "id": "monitor-yamanlar-decrease-30",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.24836671352386475,
+        "areaHa": 6.4,
+        "pixelCount": 160,
+        "beforeDate": "2026-12-04T09:09:46.243000Z",
+        "afterDate": "2026-12-17T09:09:43.883000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.07597077785376004,
+        "thresholdSigned": -0.07597077785376004,
+        "modifiedZ": -11.599140783148036
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.188319539283345,
+          38.550528142182834
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-1298",
         "regionId": "monitor-yamanlar",
         "eventId": "izmir-yamanlar-2024",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.15960092842578888,
-        "areaHa": 1.2,
-        "pixelCount": 30,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
+        "delta": 0.14707502722740173,
+        "areaHa": 1.96,
+        "pixelCount": 49,
+        "beforeDate": "2026-12-04T09:09:46.243000Z",
         "afterDate": "2026-12-17T09:09:43.883000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.08827104844191588,
-        "thresholdSigned": 0.08827104844191588,
-        "modifiedZ": 6.549953653341142
+        "threshold": 0.07302916942480496,
+        "thresholdSigned": 0.07302916942480496,
+        "modifiedZ": 6.978665691398823
       }
     },
     {
@@ -1904,25 +1384,103 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          27.177262261230258,
-          38.52904038801338
+          27.163118671278042,
+          38.503991858316276
         ]
       },
       "properties": {
-        "id": "monitor-yamanlar-decrease-474",
+        "id": "monitor-yamanlar-decrease-772",
         "regionId": "monitor-yamanlar",
         "eventId": "izmir-yamanlar-2024",
         "direction": "decrease",
         "metric": "NDVI",
-        "delta": -0.09457872062921524,
+        "delta": -0.10701151192188263,
+        "areaHa": 1.56,
+        "pixelCount": 39,
+        "beforeDate": "2026-12-04T09:09:46.243000Z",
+        "afterDate": "2026-12-17T09:09:43.883000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.07597077785376004,
+        "thresholdSigned": -0.07597077785376004,
+        "modifiedZ": -4.958290035973164
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.161893983859194,
+          38.50929991986119
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-decrease-647",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.1281549334526062,
+        "areaHa": 1.44,
+        "pixelCount": 36,
+        "beforeDate": "2026-12-04T09:09:46.243000Z",
+        "afterDate": "2026-12-17T09:09:43.883000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.07597077785376004,
+        "thresholdSigned": -0.07597077785376004,
+        "modifiedZ": -5.951605492913307
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.108864723585448,
+          38.54881320051897
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-decrease-124",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "decrease",
+        "metric": "NDVI",
+        "delta": -0.2879512310028076,
+        "areaHa": 1.32,
+        "pixelCount": 33,
+        "beforeDate": "2026-12-04T09:09:46.243000Z",
+        "afterDate": "2026-12-17T09:09:43.883000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.07597077785376004,
+        "thresholdSigned": -0.07597077785376004,
+        "modifiedZ": -13.45881675896942
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.18484382148061,
+          38.548227460804526
+        ]
+      },
+      "properties": {
+        "id": "monitor-yamanlar-increase-1343",
+        "regionId": "monitor-yamanlar",
+        "eventId": "izmir-yamanlar-2024",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.199849471449852,
         "areaHa": 1.16,
         "pixelCount": 29,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
+        "beforeDate": "2026-12-04T09:09:46.243000Z",
         "afterDate": "2026-12-17T09:09:43.883000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.07543936051466979,
-        "thresholdSigned": -0.07543936051466979,
-        "modifiedZ": -4.31836898249608
+        "threshold": 0.07302916942480496,
+        "thresholdSigned": 0.07302916942480496,
+        "modifiedZ": 9.458002874428125
       }
     },
     {
@@ -1930,51 +1488,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          27.217572365004354,
-          38.5044533275828
+          27.186035468635904,
+          38.553043099900805
         ]
       },
       "properties": {
-        "id": "monitor-yamanlar-decrease-870",
+        "id": "monitor-yamanlar-increase-1253",
         "regionId": "monitor-yamanlar",
         "eventId": "izmir-yamanlar-2024",
-        "direction": "decrease",
+        "direction": "increase",
         "metric": "NDVI",
-        "delta": -0.13901814818382263,
-        "areaHa": 1.16,
-        "pixelCount": 29,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
+        "delta": 0.22352299094200134,
+        "areaHa": 1.0,
+        "pixelCount": 25,
+        "beforeDate": "2026-12-04T09:09:46.243000Z",
         "afterDate": "2026-12-17T09:09:43.883000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.07543936051466979,
-        "thresholdSigned": -0.07543936051466979,
-        "modifiedZ": -6.218529118097146
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          27.151423345355983,
-          38.51471117536841
-        ]
-      },
-      "properties": {
-        "id": "monitor-yamanlar-decrease-716",
-        "regionId": "monitor-yamanlar",
-        "eventId": "izmir-yamanlar-2024",
-        "direction": "decrease",
-        "metric": "NDVI",
-        "delta": -0.17542049288749695,
-        "areaHa": 1.08,
-        "pixelCount": 27,
-        "beforeDate": "2026-11-22T09:09:41.896000Z",
-        "afterDate": "2026-12-17T09:09:43.883000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.07543936051466979,
-        "thresholdSigned": -0.07543936051466979,
-        "modifiedZ": -7.775036212238574
+        "threshold": 0.07302916942480496,
+        "thresholdSigned": 0.07302916942480496,
+        "modifiedZ": 10.57018203604374
       }
     }
   ]
