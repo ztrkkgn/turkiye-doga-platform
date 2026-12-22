@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-21T10:32:09.412106+00:00",
+  "checkedAt": "2026-12-22T10:11:33.738259+00:00",
   "generatedAt": "2026-12-19T09:12:31.779764+00:00",
   "mode": "regional",
   "freshnessMaxAgeDays": 21,
@@ -36,7 +36,7 @@
         36.86
       ],
       "candidateCount": 14,
-      "latestSceneAt": "2026-12-19T09:00:12.523000Z",
+      "latestSceneAt": "2026-12-21T09:00:10.991000Z",
       "status": "available",
       "latestObservationAt": "2026-12-14T09:00:13.894000Z",
       "referenceObservationAt": "2026-12-04T09:00:14.991000Z",
@@ -71,7 +71,7 @@
         36.96
       ],
       "candidateCount": 36,
-      "latestSceneAt": "2026-12-18T08:50:06.668000Z",
+      "latestSceneAt": "2026-12-21T08:50:09.110000Z",
       "status": "available",
       "latestObservationAt": "2026-12-18T08:50:06.668000Z",
       "referenceObservationAt": "2026-11-16T08:50:05.822000Z",
@@ -106,7 +106,7 @@
         36.91
       ],
       "candidateCount": 0,
-      "latestSceneAt": "2026-12-19T09:00:15.835000Z",
+      "latestSceneAt": "2026-12-21T09:00:14.295000Z",
       "status": "available",
       "latestObservationAt": "2026-12-14T09:00:17.197000Z",
       "referenceObservationAt": "2026-12-04T09:00:18.296000Z",
