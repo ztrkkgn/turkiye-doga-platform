@@ -21,9 +21,10 @@ import {
   type Summary,
 } from '@/lib/data';
 import { monitoringState, type MonitoringStatus, type ChangeFeatures } from '@/lib/monitoring';
-import { loadMonitoringSnapshot, monitoringAssetUrl } from '@/lib/monitoring-source';
+import { loadMonitoringSnapshot, monitoringAssetUrl, type MonitoringSnapshot } from '@/lib/monitoring-source';
 
 type ChangeFeature = ChangeFeatures['features'][number];
+type SortMode = 'default' | 'newest' | 'candidates' | 'analyzed';
 
 const CountryMap = dynamic(() => import('./country-map').then(module => module.CountryMap), {
   ssr: false,
@@ -38,19 +39,64 @@ export function TurkeyExplorer() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<EventCategory | 'all'>('all');
   const [analyzedOnly, setAnalyzedOnly] = useState(false);
+  const [sortBy, setSortBy] = useState<SortMode>('default');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [summaries, setSummaries] = useState<Record<string, Summary>>({});
   const [monitoringSummaries, setMonitoringSummaries] = useState<Record<string, Summary>>({});
   const [dataError, setDataError] = useState(false);
   const [monitoring, setMonitoring] = useState<MonitoringStatus | null>(null);
+  const [snapshotInfo, setSnapshotInfo] = useState<MonitoringSnapshot | null>(null);
   const [changes, setChanges] = useState<ChangeFeatures>({ type: 'FeatureCollection', features: [] });
   const [selectedChange, setSelectedChange] = useState<ChangeFeature | null>(null);
   const [monitoringError, setMonitoringError] = useState(false);
+  const [shareCopied, setShareCopied] = useState(false);
+  const initialQueryEventHandled = useRef(false);
   const initialQueryCandidateHandled = useRef(false);
 
-  const shown = useMemo(() => filterEvents(EVENTS, query, category, analyzedOnly), [query, category, analyzedOnly]);
+  const filtered = useMemo(() => filterEvents(EVENTS, query, category, analyzedOnly), [query, category, analyzedOnly]);
+
+  const regionByEventId = useMemo(() => {
+    const map = new Map<string, MonitoringStatus['regions'][number]>();
+    monitoring?.regions.forEach(region => map.set(region.eventId, region));
+    return map;
+  }, [monitoring]);
+
+  const shown = useMemo(() => {
+    const copy = [...filtered];
+    if (sortBy === 'newest') {
+      copy.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title, 'tr'));
+    } else if (sortBy === 'candidates') {
+      copy.sort((a, b) => {
+        const regA = regionByEventId.get(a.id);
+        const regB = regionByEventId.get(b.id);
+        const countA =
+          regA && monitoring && monitoringState(regA, monitoring.freshnessMaxAgeDays) === 'available'
+            ? regA.candidateCount
+            : -1;
+        const countB =
+          regB && monitoring && monitoringState(regB, monitoring.freshnessMaxAgeDays) === 'available'
+            ? regB.candidateCount
+            : -1;
+        return countB - countA || b.year - a.year;
+      });
+    } else if (sortBy === 'analyzed') {
+      copy.sort((a, b) => {
+        const availA = a.analysis.status === 'available' ? 1 : 0;
+        const availB = b.analysis.status === 'available' ? 1 : 0;
+        return availB - availA || b.year - a.year;
+      });
+    }
+    return copy;
+  }, [filtered, sortBy, regionByEventId, monitoring]);
+
   const selected = shown.find(event => event.id === selectedId);
+  const selectedMonitoringRegion = selected ? regionByEventId.get(selected.id) : undefined;
+  const selectedMonitoringState =
+    selectedMonitoringRegion && monitoring
+      ? monitoringState(selectedMonitoringRegion, monitoring.freshnessMaxAgeDays)
+      : undefined;
   const analysisCount = EVENTS.filter(event => event.analysis.status === 'available').length;
+
   const visibleChanges = useMemo<ChangeFeatures>(
     () => ({
       type: 'FeatureCollection',
@@ -69,11 +115,24 @@ export function TurkeyExplorer() {
     }),
     [changes, shown, monitoring]
   );
+
   const visibleMonitoredCount = useMemo(() => {
     if (!monitoring) return 0;
     return monitoring.regions.filter(region => shown.some(event => event.id === region.eventId)).length;
   }, [monitoring, shown]);
+
   const selectedChangeEvent = selectedChange ? EVENTS.find(event => event.id === selectedChange.properties.eventId) : null;
+
+  useEffect(() => {
+    if (initialQueryEventHandled.current) return;
+    initialQueryEventHandled.current = true;
+    const params = new URLSearchParams(window.location.search);
+    const eventParam = params.get('olay');
+    if (eventParam) {
+      const target = EVENTS.find(item => item.slug === eventParam || item.id === eventParam);
+      if (target) setSelectedId(target.id);
+    }
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -106,6 +165,7 @@ export function TurkeyExplorer() {
         const snapshot = await loadMonitoringSnapshot(controller.signal);
         if (controller.signal.aborted) return;
         setMonitoring(snapshot.status);
+        setSnapshotInfo(snapshot);
         setChanges(snapshot.changes);
         setMonitoringError(false);
 
@@ -194,16 +254,45 @@ export function TurkeyExplorer() {
     setSelectedChange(null);
   }, [query, category, analyzedOnly]);
 
+  function syncUrlSelection(eventId: string | null, candidateId: string | null) {
+    if (typeof window === 'undefined') return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete('olay');
+    url.searchParams.delete('aday');
+    if (candidateId) {
+      url.searchParams.set('aday', candidateId);
+    } else if (eventId) {
+      const ev = EVENTS.find(item => item.id === eventId);
+      if (ev) url.searchParams.set('olay', ev.slug);
+    }
+    window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+  }
+
   function selectEvent(id: string | null) {
     setSelectedId(id);
     setSelectedChange(null);
+    setShareCopied(false);
+    syncUrlSelection(id, null);
   }
+
+  function handleCopyShareLink() {
+    if (typeof window === 'undefined') return;
+    const url = new URL(window.location.href);
+    url.hash = 'turkiye-haritasi';
+    navigator.clipboard?.writeText(url.toString()).then(() => {
+      setShareCopied(true);
+      window.setTimeout(() => setShareCopied(false), 2000);
+    });
+  }
+
   function reset() {
     setQuery('');
     setCategory('all');
     setAnalyzedOnly(false);
+    setSortBy('default');
     selectEvent(null);
   }
+
   function selectFromList(event: NatureEvent) {
     selectEvent(event.id);
     document.getElementById('turkiye-haritasi')?.scrollIntoView({
@@ -315,7 +404,7 @@ export function TurkeyExplorer() {
                 aria-pressed={category === value}
                 onClick={() => {
                   setCategory(value);
-                  setSelectedId(null);
+                  selectEvent(null);
                 }}
               >
                 {label}
@@ -330,7 +419,7 @@ export function TurkeyExplorer() {
               value={query}
               onChange={event => {
                 setQuery(event.target.value);
-                setSelectedId(null);
+                selectEvent(null);
               }}
               placeholder="İl, olay, kuraklık veya yıl ara"
             />
@@ -345,7 +434,14 @@ export function TurkeyExplorer() {
                   <button type="button" className="back-to-country" onClick={() => selectEvent(null)}>
                     ← Ülke görünümü
                   </button>
-                  <button type="button" className="back-to-country" onClick={() => setSelectedChange(null)}>
+                  <button
+                    type="button"
+                    className="back-to-country"
+                    onClick={() => {
+                      setSelectedChange(null);
+                      syncUrlSelection(selectedChangeEvent.id, null);
+                    }}
+                  >
                     Olay özeti
                   </button>
                 </div>
@@ -381,26 +477,36 @@ export function TurkeyExplorer() {
                 >
                   Güncel görüntüleri karşılaştır <span>→</span>
                 </Link>
-                <a
-                  className="subtle-link"
-                  href={copernicusBrowserUrl(
-                    selectedChange.geometry.coordinates[1],
-                    selectedChange.geometry.coordinates[0],
-                    selectedChange.properties.afterDate,
-                    15
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Copernicus Browser’da doğrula ↗
-                </a>
+                <div className="panel-aux-actions">
+                  <button type="button" className="share-copy-btn" onClick={handleCopyShareLink}>
+                    {shareCopied ? 'Bağlantı kopyalandı ✓' : 'Konum bağlantısını kopyala'}
+                  </button>
+                  <a
+                    className="subtle-link"
+                    href={copernicusBrowserUrl(
+                      selectedChange.geometry.coordinates[1],
+                      selectedChange.geometry.coordinates[0],
+                      selectedChange.properties.afterDate,
+                      15
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Copernicus’ta doğrula ↗
+                  </a>
+                </div>
                 <p className="location-disclaimer">Bulut kalıntıları, gölge ve mevsimsel değişimler yanlış aday oluşturabilir.</p>
               </>
             ) : selected ? (
               <>
-                <button type="button" className="back-to-country" onClick={() => selectEvent(null)}>
-                  ← Ülke görünümü
-                </button>
+                <div className="panel-back-row">
+                  <button type="button" className="back-to-country" onClick={() => selectEvent(null)}>
+                    ← Ülke görünümü
+                  </button>
+                  <button type="button" className="back-to-country" onClick={handleCopyShareLink}>
+                    {shareCopied ? 'Kopyalandı ✓' : 'Paylaş ↗'}
+                  </button>
+                </div>
                 <span className={`category-label ${selected.category}`}>
                   {categoryLabel(selected.category)} · {selected.year}
                 </span>
@@ -410,15 +516,47 @@ export function TurkeyExplorer() {
                 </p>
                 <p className="event-summary">{selected.summary}</p>
                 <span className={`analysis-status ${selected.analysis.status}`}>{analysisLabel(selected)}</span>
-                <p className="selected-date">{eventDateLabel(selected)}</p>
+                <p className="selected-date">Tarihsel kayıt: {eventDateLabel(selected)}</p>
+
+                {selectedMonitoringRegion && (
+                  <div className="panel-live-box">
+                    <span className="eyebrow">GÜNCEL BÖLGESEL İZLEME</span>
+                    {selectedMonitoringState === 'available' &&
+                    selectedMonitoringRegion.latestObservationAt &&
+                    selectedMonitoringRegion.referenceObservationAt ? (
+                      <>
+                        <p>
+                          <strong>
+                            {shortDate(selectedMonitoringRegion.referenceObservationAt)} →{' '}
+                            {shortDate(selectedMonitoringRegion.latestObservationAt)}
+                          </strong>{' '}
+                          ({freshnessLabel(selectedMonitoringRegion.latestObservationAt)})
+                        </p>
+                        <span>
+                          {selectedMonitoringRegion.candidateCount > 0
+                            ? `${selectedMonitoringRegion.candidateCount} incelenmemiş NDVI değişim adayı`
+                            : '0 aday · bu çiftte eşiği aşan aykırı küme bulunmadı'}
+                        </span>
+                      </>
+                    ) : (
+                      <span>Yeni bulutsuz çekim çifti bekleniyor</span>
+                    )}
+                  </div>
+                )}
+
                 <p className="selected-evidence">
                   {selected.analysis.status === 'available'
-                    ? 'Gerçek önce/sonra Sentinel-2 görüntüleri (RGB, SWIR, NDVI, NBR) ve indeks sonuçları ayrıntı sayfasında.'
-                    : 'Olayın yaşandığı dönem için henüz uydu analizi yayımlanmadı. Belgelenmiş olayı, kaynaklarını ve varsa güncel gözlemlerini inceleyebilirsiniz.'}
+                    ? 'Gerçek önce/sonra Sentinel-2 görüntüleri (RGB, SWIR, NDVI, NBR) ve dönemler arası gözlem köprüsü ayrıntı sayfasında.'
+                    : 'Olayın yaşandığı dönem için henüz uydu analizi yayımlanmadı. Belgelenmiş kaynakları ve güncel uydu gözlemlerini inceleyebilirsiniz.'}
                 </p>
                 <Link className="primary-link" href={`/bolge/${selected.slug}/`}>
                   Bu olayı incele <span>→</span>
                 </Link>
+                {selectedMonitoringRegion && (
+                  <Link className="secondary-link" href={`/bolge/${selected.slug}/#guncel-gozlemler`}>
+                    Son uydu gözlemlerine git <span>↓</span>
+                  </Link>
+                )}
                 <p className="location-disclaimer">Haritadaki işaret yaklaşık konumdur; olayın etki sınırı değildir.</p>
               </>
             ) : (
@@ -463,9 +601,14 @@ export function TurkeyExplorer() {
             onChangeSelect={feature => {
               setSelectedChange(feature);
               setSelectedId(feature.properties.eventId);
+              setShareCopied(false);
+              syncUrlSelection(feature.properties.eventId, feature.properties.id);
             }}
             onToggleChanges={visible => {
-              if (!visible) setSelectedChange(null);
+              if (!visible) {
+                setSelectedChange(null);
+                syncUrlSelection(selectedId, null);
+              }
             }}
           />
         </div>
@@ -489,47 +632,74 @@ export function TurkeyExplorer() {
             <span className="eyebrow">OLAYLAR / YAKINDAN BAKIŞ</span>
             <h2 id="events-heading">Her yerin bir hikâyesi var.</h2>
           </div>
-          <label className="analyzed-filter">
-            <input
-              type="checkbox"
-              checked={analyzedOnly}
-              onChange={event => {
-                setAnalyzedOnly(event.target.checked);
-                setSelectedId(null);
-              }}
-            />
-            Yalnız olay dönemi analizi olanlar
-          </label>
+          <div className="events-toolbar">
+            <label className="events-sort">
+              <span>Sırala:</span>
+              <select value={sortBy} onChange={e => setSortBy(e.target.value as SortMode)} aria-label="Olay listesini sırala">
+                <option value="default">Önerilen sıra</option>
+                <option value="newest">En yeni olay</option>
+                <option value="candidates">Güncel aday sayısı</option>
+                <option value="analyzed">Analizi hazır olanlar</option>
+              </select>
+            </label>
+            <label className="analyzed-filter">
+              <input
+                type="checkbox"
+                checked={analyzedOnly}
+                onChange={event => {
+                  setAnalyzedOnly(event.target.checked);
+                  selectEvent(null);
+                }}
+              />
+              Yalnız olay dönemi analizi olanlar
+            </label>
+          </div>
         </div>
         <p className="event-result-count" role="status">
           {EVENTS.length} olaydan {shown.length} tanesi gösteriliyor.
         </p>
         <div className="event-rows">
-          {shown.map((event, index) => (
-            <article key={event.id} className={`event-row ${event.category}`}>
-              <span className="event-row-number">{String(index + 1).padStart(2, '0')}</span>
-              <div className="event-row-story">
-                <span className={`category-label ${event.category}`}>
-                  {categoryLabel(event.category)} · {event.year}
-                </span>
-                <h3>
-                  <Link href={`/bolge/${event.slug}/`}>{event.title}</Link>
-                </h3>
-                <p>
-                  {event.province} · {event.summary}
-                </p>
-              </div>
-              <span className={`analysis-status ${event.analysis.status}`}>{analysisLabel(event)}</span>
-              <div className="event-row-actions">
-                <button type="button" onClick={() => selectFromList(event)}>
-                  Haritada göster ↗
-                </button>
-                <Link href={`/bolge/${event.slug}/`} aria-label={`${event.title} ayrıntılarını aç`}>
-                  Ayrıntılar →
-                </Link>
-              </div>
-            </article>
-          ))}
+          {shown.map((event, index) => {
+            const monRegion = regionByEventId.get(event.id);
+            const monState =
+              monRegion && monitoring ? monitoringState(monRegion, monitoring.freshnessMaxAgeDays) : undefined;
+            return (
+              <article key={event.id} className={`event-row ${event.category}`}>
+                <span className="event-row-number">{String(index + 1).padStart(2, '0')}</span>
+                <div className="event-row-story">
+                  <span className={`category-label ${event.category}`}>
+                    {categoryLabel(event.category)} · {event.year}
+                  </span>
+                  <h3>
+                    <Link href={`/bolge/${event.slug}/`}>{event.title}</Link>
+                  </h3>
+                  <p>
+                    {event.province} · {event.summary}
+                  </p>
+                </div>
+                <div className="event-row-statuses">
+                  <span className={`analysis-status ${event.analysis.status}`}>{analysisLabel(event)}</span>
+                  {monRegion ? (
+                    <Link href={`/bolge/${event.slug}/#guncel-gozlemler`} className="event-live-tag">
+                      {monState === 'available'
+                        ? `Güncel tarama: ${monRegion.candidateCount} aday`
+                        : 'Güncel tarama: bekleniyor'}
+                    </Link>
+                  ) : (
+                    <span className="event-live-tag is-muted">Tarama kapsamı dışında</span>
+                  )}
+                </div>
+                <div className="event-row-actions">
+                  <button type="button" onClick={() => selectFromList(event)}>
+                    Haritada göster ↗
+                  </button>
+                  <Link href={`/bolge/${event.slug}/`} aria-label={`${event.title} ayrıntılarını aç`}>
+                    Ayrıntılar →
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
         </div>
         {shown.length === 0 && (
           <div className="event-empty">
@@ -546,7 +716,22 @@ export function TurkeyExplorer() {
             Olay arşivi ve güncel tarama ayrı katmanlardır. Düzenli tarama seçili alanlarla sınırlıdır; Türkiye’nin
             tamamını veya canlı yangınları izleyen bir sistem değildir. Otomatik adaylar insan incelemesi gerektirir.
           </p>
-          <Link href="/metodoloji/">Yöntem ve sınırlar ↗</Link>
+          <div className="catalog-note-links">
+            {monitoring && (
+              <>
+                <a
+                  href={monitoringAssetUrl('/data/monitoring/changes.geojson', snapshotInfo?.baseUrl ?? '')}
+                  download
+                >
+                  Adaylar GeoJSON ↓
+                </a>
+                <a href={monitoringAssetUrl('/data/monitoring/status.json', snapshotInfo?.baseUrl ?? '')} download>
+                  İzleme durumu JSON ↓
+                </a>
+              </>
+            )}
+            <Link href="/metodoloji/">Yöntem ve sınırlar ↗</Link>
+          </div>
         </div>
       </section>
     </>

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
-import {validSummary} from '../lib/data.ts';
+import {date, validSummary} from '../lib/data.ts';
 import {EVENTS, eventBySlug, eventDateLabel, filterEvents} from '../lib/events.ts';
 
 const catalog=JSON.parse(readFileSync(new URL('../lib/events-catalog.json',import.meta.url),'utf8'));
@@ -24,7 +24,7 @@ test('published event records have unique shareable routes and documented locati
   }
 });
 
-test('an analyzed historical event must resolve to its own real dataset',()=>{
+test('an analyzed historical event must resolve to its own real dataset and consistent story dates',()=>{
   for(const event of catalog.events){
     if(event.analysis.status!=='available'){
       assert.equal(event.analysis.status,'pending');
@@ -38,6 +38,15 @@ test('an analyzed historical event must resolve to its own real dataset',()=>{
     assert.equal(summary.id,event.id);
     assert.equal(validSummary(summary,event.analysis.summaryUrl.replace('summary.json','')),true);
     assert.ok(summary.periods.every(period=>period.observation?.itemId?.startsWith('S2')));
+    const beforeObs=summary.periods.find(p=>p.id==='before')?.observation;
+    const afterObs=summary.periods.find(p=>p.id==='after')?.observation;
+    if(beforeObs&&afterObs){
+      const beforeDayMonth=date(beforeObs.datetime).replace(/\s+\d{4}$/,'');
+      const afterDayMonth=date(afterObs.datetime).replace(/\s+\d{4}$/,'');
+      const fullStory=event.story.join(' ');
+      assert.ok(fullStory.includes(beforeDayMonth),`${event.id} story missing actual before date ${beforeDayMonth}`);
+      assert.ok(fullStory.includes(afterDayMonth),`${event.id} story missing actual after date ${afterDayMonth}`);
+    }
   }
 });
 
@@ -59,6 +68,7 @@ test('Turkish search handles categories, summaries, diacritics and consonant sof
   assert.equal(filterEvents(EVENTS,'su','all',false).length,2);
   assert.equal(filterEvents(EVENTS,'göl','all',false).length,2);
   assert.equal(filterEvents(EVENTS,'2021','all',true).length,2);
+  assert.equal(filterEvents(EVENTS,'2024','all',true).length,1);
 });
 
 test('year-only event dates never fabricate January 1 timestamps',()=>{

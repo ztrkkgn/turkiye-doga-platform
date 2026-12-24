@@ -32,7 +32,7 @@ interface Props {
 function boundsPadding(container: HTMLElement | null) {
   const narrow = (container?.clientWidth ?? 900) < 540;
   return narrow
-    ? { top: 56, bottom: 92, left: 20, right: 20 }
+    ? { top: 56, bottom: 72, left: 20, right: 20 }
     : { top: 52, bottom: 72, left: 36, right: 42 };
 }
 
@@ -66,17 +66,30 @@ export function CountryMap({
   const [showLayers, setShowLayers] = useState(false);
   const [showMonitoringRgb, setShowMonitoringRgb] = useState(true);
   const [showChanges, setShowChanges] = useState(true);
+  const [layersPanelOpen, setLayersPanelOpen] = useState(true);
   const [error, setError] = useState('');
   const overlays = useRef<string[]>([]);
   const liveOverlays = useRef<string[]>([]);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.innerWidth < 700) {
+      setLayersPanelOpen(false);
+    }
+  }, []);
+
+  function raiseHistoricalOverlays() {
+    const current = map.current;
+    if (!current) return;
+    overlays.current.forEach(id => {
+      if (current.getLayer(id)) current.moveLayer(id);
+    });
+  }
 
   function fitCountry(duration = 400) {
     const current = map.current;
     if (!current) return;
     isCountryViewRef.current = true;
     setIsZoomed(false);
-    // Reset persistent MapLibre camera padding before computing bounds so repeated
-    // "Türkiye'yi göster" clicks never compound padding and over-zoom out.
     const zeroPad = { top: 0, bottom: 0, left: 0, right: 0 };
     current.setPadding(zeroPad);
     const cam = current.cameraForBounds(TURKEY_BOUNDS, { padding: boundsPadding(element.current) });
@@ -122,7 +135,6 @@ export function CountryMap({
       }
     });
 
-    // Screen-space clustering prevents overlapping cluster pills at every zoom level.
     const radiusPx = zoom < 4.8 ? (narrow ? 120 : 140) : zoom < 7.5 ? (narrow ? 72 : 84) : 74;
     const groups: ChangeFeature[][] = [];
 
@@ -138,6 +150,8 @@ export function CountryMap({
     });
 
     singles.forEach(feature => groups.push([feature]));
+
+    const eventPoints = latest.current.events.map(ev => current.project(ev.coordinates));
 
     groups.forEach(group => {
       const button = document.createElement('button');
@@ -183,9 +197,18 @@ export function CountryMap({
         button.onclick = () => latest.current.onChangeSelect(feature);
       }
 
-      // Offset clusters above event pills at low zoom so they never collide on mobile or desktop.
-      const offset: [number, number] =
-        group.length > 1 ? (zoom < 7.5 ? [0, narrow ? -44 : -40] : [0, -14]) : [0, 0];
+      let offset: [number, number] = [0, 0];
+      if (group.length > 1) {
+        if (zoom < 7.5) {
+          offset = [0, narrow ? -44 : -40];
+        } else {
+          const projected = current.project(center);
+          const nearEventLabel = eventPoints.some(
+            ep => Math.abs(projected.x - ep.x) < 95 && Math.abs(projected.y - ep.y) < 34
+          );
+          offset = nearEventLabel ? [0, -40] : [0, -14];
+        }
+      }
 
       changeMarkers.current.push(
         new maplibregl.Marker({
@@ -391,10 +414,11 @@ export function CountryMap({
         type: 'raster',
         source: id,
         layout: { visibility: showLayers ? 'visible' : 'none' },
-        paint: { 'raster-opacity': 0.84, 'raster-fade-duration': 0 },
+        paint: { 'raster-opacity': 0.86, 'raster-fade-duration': 0 },
       });
       overlays.current.push(id);
     });
+    raiseHistoricalOverlays();
   }, [ready, summaries, events]);
 
   useEffect(() => {
@@ -430,12 +454,15 @@ export function CountryMap({
       });
       liveOverlays.current.push(id);
     });
+    // Ensure historical dNBR overlays always stay above live RGB rasters so checking dNBR is never hidden.
+    raiseHistoricalOverlays();
   }, [ready, monitoringSummaries, events]);
 
   useEffect(() => {
     overlays.current.forEach(id => {
       if (map.current?.getLayer(id)) map.current.setLayoutProperty(id, 'visibility', showLayers ? 'visible' : 'none');
     });
+    if (showLayers) raiseHistoricalOverlays();
   }, [showLayers]);
 
   useEffect(() => {
@@ -443,6 +470,7 @@ export function CountryMap({
       if (map.current?.getLayer(id))
         map.current.setLayoutProperty(id, 'visibility', showMonitoringRgb ? 'visible' : 'none');
     });
+    raiseHistoricalOverlays();
   }, [showMonitoringRgb]);
 
   const statusLabel = selectedChange
@@ -452,6 +480,8 @@ export function CountryMap({
     : isZoomed
     ? 'Bölgesel görünüm'
     : 'Türkiye · ülke görünümü';
+
+  const activeLayerCount = Number(showChanges) + Number(showMonitoringRgb) + Number(showLayers);
 
   return (
     <div className="country-map-shell">
@@ -501,39 +531,52 @@ export function CountryMap({
           </button>
         </div>
       </div>
-      <div className="country-layer-control">
-        <label>
-          <input
-            type="checkbox"
-            checked={showChanges}
-            onChange={event => {
-              const next = event.target.checked;
-              setShowChanges(next);
-              onToggleChanges?.(next);
-            }}
-            disabled={!ready}
-          />
-          <span>Güncel değişim adayları · NDVI</span>
-        </label>
-        <label>
-          <input
-            type="checkbox"
-            checked={showMonitoringRgb}
-            onChange={event => setShowMonitoringRgb(event.target.checked)}
-            disabled={!ready || Object.keys(monitoringSummaries).length === 0}
-          />
-          <span>Güncel Sentinel-2 görüntüleri · RGB</span>
-        </label>
-        <label>
-          <input
-            type="checkbox"
-            checked={showLayers}
-            onChange={event => setShowLayers(event.target.checked)}
-            disabled={!ready || Object.keys(summaries).length === 0}
-          />
-          <span>Olay arşivi analizleri · dNBR</span>
-        </label>
-        <p>Otomatik işaretler inceleme adayıdır. Yakınlaştırmak için +/− veya Ctrl/⌘ + kaydırma kullanın.</p>
+      <div className={`country-layer-control${layersPanelOpen ? '' : ' is-collapsed'}`}>
+        <button
+          type="button"
+          className="map-legend-toggle"
+          aria-expanded={layersPanelOpen}
+          onClick={() => setLayersPanelOpen(prev => !prev)}
+        >
+          <span className="eyebrow">HARİTA KATMANLARI ({activeLayerCount}/3)</span>
+          <span aria-hidden="true">{layersPanelOpen ? '▾' : '▴'}</span>
+        </button>
+        {layersPanelOpen && (
+          <div className="country-layer-body">
+            <label>
+              <input
+                type="checkbox"
+                checked={showChanges}
+                onChange={event => {
+                  const next = event.target.checked;
+                  setShowChanges(next);
+                  onToggleChanges?.(next);
+                }}
+                disabled={!ready}
+              />
+              <span>Güncel değişim adayları · NDVI</span>
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                checked={showMonitoringRgb}
+                onChange={event => setShowMonitoringRgb(event.target.checked)}
+                disabled={!ready || Object.keys(monitoringSummaries).length === 0}
+              />
+              <span>Güncel Sentinel-2 görüntüleri · RGB</span>
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                checked={showLayers}
+                onChange={event => setShowLayers(event.target.checked)}
+                disabled={!ready || Object.keys(summaries).length === 0}
+              />
+              <span>Olay arşivi analizleri · dNBR</span>
+            </label>
+            <p>Otomatik işaretler inceleme adayıdır. Yakınlaştırmak için +/− veya Ctrl/⌘ + kaydırma kullanın.</p>
+          </div>
+        )}
       </div>
     </div>
   );

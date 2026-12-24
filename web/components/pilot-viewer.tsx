@@ -147,13 +147,15 @@ export function PilotViewer({
           ) : (
             <p className="empty-state">Karşılaştırmalı metrik henüz yayımlanmadı.</p>
           )}
-          <div className="recovery-note">
-            <div>
-              <span className="eyebrow">YANGIN SONRASI / İYİLEŞME TAKİBİ</span>
-              <h3>Zaman serisi hazırlanacak.</h3>
+          {showHeader && (
+            <div className="recovery-note">
+              <div>
+                <span className="eyebrow">YANGIN SONRASI / İYİLEŞME TAKİBİ</span>
+                <h3>Zaman serisi hazırlanacak.</h3>
+              </div>
+              <p>Bu ilk sürümde yıllık iyileşme analizi işlenmedi. Eksik yıllar için değer veya toparlanma oranı gösterilmiyor.</p>
             </div>
-            <p>Bu ilk sürümde yıllık iyileşme analizi işlenmedi. Eksik yıllar için değer veya toparlanma oranı gösterilmiyor.</p>
-          </div>
+          )}
         </section>
         {data && (
           <section className="provenance-section" aria-labelledby="provenance-title">

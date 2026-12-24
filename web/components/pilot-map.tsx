@@ -25,6 +25,13 @@ const LAYER_MAP: Record<PilotOverlayMode, string> = {
   swir: 'change-swir',
 };
 
+const OVERLAY_LABELS: Record<PilotOverlayMode, string> = {
+  dnbr: 'dNBR',
+  ndviDelta: 'ΔNDVI',
+  rgb: 'RGB',
+  swir: 'SWIR',
+};
+
 export function PilotMap({
   data,
   detail = false,
@@ -45,6 +52,9 @@ export function PilotMap({
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<MapLibreMap | null>(null);
   const candidateMarkers = useRef<maplibregl.Marker[]>([]);
+  const centerMarker = useRef<maplibregl.Marker | null>(null);
+  const latestCandidatesRef = useRef({ candidates, selectedCandidateId, name: data.name });
+  latestCandidatesRef.current = { candidates, selectedCandidateId, name: data.name };
   const onSelectCandidateRef = useRef(onSelectCandidate);
   onSelectCandidateRef.current = onSelectCandidate;
 
@@ -65,11 +75,103 @@ export function PilotMap({
   const [showChange, setShowChange] = useState(true);
   const [overlayMode, setOverlayMode] = useState<PilotOverlayMode>(initialOverlay);
   const [basemap, setBasemap] = useState<BasemapId>(defaultBasemap);
-  const [opacity, setOpacity] = useState(86);
+  const [opacity, setOpacity] = useState(85);
+  const [legendOpen, setLegendOpen] = useState(true);
   const [error, setError] = useState('');
   const [focus, setFocus] = useState(detail);
 
   const deltaRange = data.comparisons.fire?.ndviDeltaDisplayRange ?? [-0.5, 0.5];
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.innerWidth < 700) {
+      setLegendOpen(false);
+    }
+  }, []);
+
+  function paintCandidates() {
+    const current = map.current;
+    if (!current) return;
+    candidateMarkers.current.forEach(marker => marker.remove());
+    candidateMarkers.current = [];
+    const list = latestCandidatesRef.current.candidates;
+    const activeId = latestCandidatesRef.current.selectedCandidateId;
+    const regionName = latestCandidatesRef.current.name;
+    if (!list?.length) return;
+
+    const zoom = current.getZoom();
+    const singles: ChangeFeature[] = [];
+    const clusterable: ChangeFeature[] = [];
+
+    list.forEach(feature => {
+      if (feature.properties.id === activeId || zoom >= 12.6) {
+        singles.push(feature);
+      } else {
+        clusterable.push(feature);
+      }
+    });
+
+    const groups: ChangeFeature[][] = [];
+    clusterable.forEach(feature => {
+      const pt = current.project(feature.geometry.coordinates as [number, number]);
+      const target = groups.find(group => {
+        const cx =
+          group.reduce((s, item) => s + current.project(item.geometry.coordinates as [number, number]).x, 0) /
+          group.length;
+        const cy =
+          group.reduce((s, item) => s + current.project(item.geometry.coordinates as [number, number]).y, 0) /
+          group.length;
+        return Math.hypot(pt.x - cx, pt.y - cy) < 34;
+      });
+      if (target) target.push(feature);
+      else groups.push([feature]);
+    });
+    singles.forEach(feature => groups.push([feature]));
+
+    groups.forEach(group => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      if (group.length > 1) {
+        const center: [number, number] = [
+          group.reduce((sum, item) => sum + item.geometry.coordinates[0], 0) / group.length,
+          group.reduce((sum, item) => sum + item.geometry.coordinates[1], 0) / group.length,
+        ];
+        button.className = 'change-cluster';
+        button.textContent = `${group.length} aday`;
+        button.setAttribute('aria-label', `${group.length} değişim adayına yakınlaş`);
+        button.onclick = () => {
+          current.easeTo({ center, zoom: Math.min(Math.max(current.getZoom() + 1.6, 12.8), 14.5), duration: 420 });
+          setFocus(true);
+        };
+        candidateMarkers.current.push(
+          new maplibregl.Marker({ element: button, anchor: 'center' }).setLngLat(center).addTo(current)
+        );
+      } else {
+        const feature = group[0];
+        const p = feature.properties;
+        const isSelected = p.id === activeId;
+        button.className = `change-marker ${p.direction}${isSelected ? ' is-selected' : ''}`;
+        button.textContent = p.direction === 'decrease' ? '↓' : '↑';
+        button.setAttribute(
+          'aria-label',
+          `${regionName} · NDVI ${p.direction === 'decrease' ? 'azalış' : 'artış'} adayı (${p.delta > 0 ? '+' : ''}${number(
+            p.delta,
+            3
+          )}, ${number(p.areaHa, 2)} ha)`
+        );
+        button.setAttribute('aria-pressed', String(isSelected));
+        button.title = `${p.direction === 'decrease' ? 'Azalış' : 'Artış'}: ${p.delta > 0 ? '+' : ''}${number(
+          p.delta,
+          3
+        )} · ${number(p.areaHa, 2)} ha`;
+        button.onclick = () => onSelectCandidateRef.current?.(p.id);
+        candidateMarkers.current.push(
+          new maplibregl.Marker({ element: button, anchor: 'center' })
+            .setLngLat(feature.geometry.coordinates as [number, number])
+            .addTo(current)
+        );
+      }
+    });
+  }
 
   useEffect(() => {
     if (!container.current) return;
@@ -112,7 +214,7 @@ export function PilotMap({
             type: 'raster',
             source: 'dnbr',
             layout: { visibility: initialOverlay === 'dnbr' ? 'visible' : 'none' },
-            paint: { 'raster-opacity': 0.86, 'raster-fade-duration': 0 },
+            paint: { 'raster-opacity': 0.85, 'raster-fade-duration': 0 },
           });
           current.addSource('ndvi-delta', { type: 'image', url: data.comparisons.fire.ndviDeltaUrl, coordinates: coords });
           current.addLayer({
@@ -120,7 +222,7 @@ export function PilotMap({
             type: 'raster',
             source: 'ndvi-delta',
             layout: { visibility: initialOverlay === 'ndviDelta' ? 'visible' : 'none' },
-            paint: { 'raster-opacity': 0.86, 'raster-fade-duration': 0 },
+            paint: { 'raster-opacity': 0.85, 'raster-fade-duration': 0 },
           });
         }
         if (afterObs?.rgbUrl) {
@@ -130,7 +232,7 @@ export function PilotMap({
             type: 'raster',
             source: 'after-rgb',
             layout: { visibility: initialOverlay === 'rgb' ? 'visible' : 'none' },
-            paint: { 'raster-opacity': 0.86, 'raster-fade-duration': 0 },
+            paint: { 'raster-opacity': 0.85, 'raster-fade-duration': 0 },
           });
         }
         if (afterObs?.swirUrl) {
@@ -140,7 +242,7 @@ export function PilotMap({
             type: 'raster',
             source: 'after-swir',
             layout: { visibility: initialOverlay === 'swir' ? 'visible' : 'none' },
-            paint: { 'raster-opacity': 0.86, 'raster-fade-duration': 0 },
+            paint: { 'raster-opacity': 0.85, 'raster-fade-duration': 0 },
           });
         }
         current.addLayer({
@@ -149,27 +251,9 @@ export function PilotMap({
           source: 'pilot',
           paint: { 'line-color': '#a44d2b', 'line-width': 2, 'line-dasharray': [3, 2] },
         });
-        if (!candidates?.length) {
-          const dot = document.createElement('button');
-          dot.className = 'pilot-marker';
-          dot.type = 'button';
-          dot.setAttribute('aria-label', `${data.name} çalışma alanına yakınlaş`);
-          dot.textContent = data.name;
-          dot.onclick = () => {
-            current.fitBounds([[data.bbox[0], data.bbox[1]], [data.bbox[2], data.bbox[3]]], {
-              padding: 70,
-              maxZoom: 12.2,
-              duration: 500,
-            });
-            setFocus(true);
-          };
-          new maplibregl.Marker({ element: dot, anchor: 'bottom' })
-            .setLngLat([(data.bbox[0] + data.bbox[2]) / 2, (data.bbox[1] + data.bbox[3]) / 2])
-            .addTo(current);
-        }
         if (detail) {
           current.fitBounds([[data.bbox[0], data.bbox[1]], [data.bbox[2], data.bbox[3]]], {
-            padding: { top: 64, bottom: 72, left: 64, right: 64 },
+            padding: { top: 68, bottom: 76, left: 56, right: 56 },
             maxZoom: 12.4,
             duration: 0,
           });
@@ -184,10 +268,37 @@ export function PilotMap({
     return () => {
       candidateMarkers.current.forEach(marker => marker.remove());
       candidateMarkers.current = [];
+      centerMarker.current?.remove();
+      centerMarker.current = null;
       current?.remove();
       map.current = null;
     };
   }, [data, detail]);
+
+  // Only show the overview center pin when zoomed out to all of Turkey (!focus), never occluding the detail raster.
+  useEffect(() => {
+    const current = map.current;
+    if (!ready || !current) return;
+    centerMarker.current?.remove();
+    centerMarker.current = null;
+    if (focus) return;
+    const dot = document.createElement('button');
+    dot.className = 'pilot-marker';
+    dot.type = 'button';
+    dot.setAttribute('aria-label', `${data.name} çalışma alanına yakınlaş`);
+    dot.textContent = data.name;
+    dot.onclick = () => {
+      current.fitBounds([[data.bbox[0], data.bbox[1]], [data.bbox[2], data.bbox[3]]], {
+        padding: 70,
+        maxZoom: 12.2,
+        duration: 500,
+      });
+      setFocus(true);
+    };
+    centerMarker.current = new maplibregl.Marker({ element: dot, anchor: 'bottom' })
+      .setLngLat([(data.bbox[0] + data.bbox[2]) / 2, (data.bbox[1] + data.bbox[3]) / 2])
+      .addTo(current);
+  }, [ready, focus, data]);
 
   useEffect(() => {
     if (!ready || !map.current) return;
@@ -208,29 +319,11 @@ export function PilotMap({
   useEffect(() => {
     if (!ready || !map.current) return;
     const current = map.current;
-    candidateMarkers.current.forEach(marker => marker.remove());
-    candidateMarkers.current = [];
-    if (!candidates?.length) return;
-
-    candidates.forEach(feature => {
-      const p = feature.properties;
-      const isSelected = p.id === selectedCandidateId;
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = `change-marker ${p.direction}${isSelected ? ' is-selected' : ''}`;
-      button.textContent = p.direction === 'decrease' ? '↓' : '↑';
-      button.setAttribute(
-        'aria-label',
-        `${data.name} · NDVI ${p.direction === 'decrease' ? 'azalış' : 'artış'} adayı (${p.delta > 0 ? '+' : ''}${number(p.delta, 3)}, ${number(p.areaHa, 2)} ha)`
-      );
-      button.setAttribute('aria-pressed', String(isSelected));
-      button.title = `${p.direction === 'decrease' ? 'Azalış' : 'Artış'}: ${p.delta > 0 ? '+' : ''}${number(p.delta, 3)} · ${number(p.areaHa, 2)} ha`;
-      button.onclick = () => onSelectCandidateRef.current?.(p.id);
-      const marker = new maplibregl.Marker({ element: button, anchor: 'center' })
-        .setLngLat(feature.geometry.coordinates as [number, number])
-        .addTo(current);
-      candidateMarkers.current.push(marker);
-    });
+    paintCandidates();
+    current.on('zoomend', paintCandidates);
+    return () => {
+      current.off('zoomend', paintCandidates);
+    };
   }, [ready, candidates, selectedCandidateId, data.name]);
 
   useEffect(() => {
@@ -247,7 +340,7 @@ export function PilotMap({
 
   function fitPilot() {
     map.current?.fitBounds([[data.bbox[0], data.bbox[1]], [data.bbox[2], data.bbox[3]]], {
-      padding: { top: 64, bottom: 72, left: 64, right: 64 },
+      padding: { top: 68, bottom: 76, left: 56, right: 56 },
       maxZoom: 12.4,
       duration: 500,
     });
@@ -257,6 +350,8 @@ export function PilotMap({
     map.current?.fitBounds(TURKEY_BOUNDS, { padding: 28, duration: 500 });
     setFocus(false);
   }
+
+  const legendSummaryLabel = showChange ? OVERLAY_LABELS[overlayMode] : 'Katman kapalı';
 
   return (
     <div className="map-shell">
@@ -295,108 +390,122 @@ export function PilotMap({
           </button>
         </div>
       </div>
-      <div className="map-legend">
-        <span className="eyebrow">GÖSTERİLEN VERİ</span>
-        {hasFire || hasRgb ? (
-          <>
-            <label className="layer-toggle">
-              <input type="checkbox" checked={showChange} onChange={e => setShowChange(e.target.checked)} disabled={!ready} />
-              <span>Uydu / değişim katmanını göster</span>
-            </label>
-            <div className="pilot-overlay-modes" role="group" aria-label="Harita katmanı türü">
-              {hasFire && (
-                <>
-                  <button
-                    type="button"
-                    aria-pressed={overlayMode === 'dnbr'}
-                    onClick={() => setOverlayMode('dnbr')}
+      <div className={`map-legend${legendOpen ? '' : ' is-collapsed'}`}>
+        <button
+          type="button"
+          className="map-legend-toggle"
+          aria-expanded={legendOpen}
+          onClick={() => setLegendOpen(prev => !prev)}
+        >
+          <span className="eyebrow">GÖSTERİLEN VERİ · {legendSummaryLabel}</span>
+          <span aria-hidden="true">{legendOpen ? '▾' : '▴'}</span>
+        </button>
+        {legendOpen && (
+          <div className="map-legend-body">
+            {hasFire || hasRgb ? (
+              <>
+                <label className="layer-toggle">
+                  <input type="checkbox" checked={showChange} onChange={e => setShowChange(e.target.checked)} disabled={!ready} />
+                  <span>Uydu / değişim katmanını göster</span>
+                </label>
+                <div className="pilot-overlay-modes" role="group" aria-label="Harita katmanı türü">
+                  {hasFire && (
+                    <>
+                      <button
+                        type="button"
+                        aria-pressed={overlayMode === 'dnbr'}
+                        onClick={() => setOverlayMode('dnbr')}
+                        disabled={!ready || !showChange}
+                      >
+                        dNBR
+                      </button>
+                      <button
+                        type="button"
+                        aria-pressed={overlayMode === 'ndviDelta'}
+                        onClick={() => setOverlayMode('ndviDelta')}
+                        disabled={!ready || !showChange}
+                      >
+                        ΔNDVI
+                      </button>
+                    </>
+                  )}
+                  {hasRgb && (
+                    <button
+                      type="button"
+                      aria-pressed={overlayMode === 'rgb'}
+                      onClick={() => setOverlayMode('rgb')}
+                      disabled={!ready || !showChange}
+                    >
+                      RGB
+                    </button>
+                  )}
+                  {hasSwir && (
+                    <button
+                      type="button"
+                      aria-pressed={overlayMode === 'swir'}
+                      onClick={() => setOverlayMode('swir')}
+                      disabled={!ready || !showChange}
+                    >
+                      SWIR
+                    </button>
+                  )}
+                </div>
+                <label className="opacity-slider-row">
+                  <span>Opaklık: %{opacity}</span>
+                  <input
+                    type="range"
+                    min="15"
+                    max="100"
+                    step="5"
+                    value={opacity}
+                    onChange={e => setOpacity(Number(e.target.value))}
                     disabled={!ready || !showChange}
+                    aria-label="Uydu katmanı opaklığı"
+                  />
+                </label>
+                {overlayMode === 'dnbr' && (
+                  <div className="dnbr-ramp" aria-label="dNBR renk ölçeği: mavi eksi 0,5, açık nötr sıfır, turuncu artı 1,0">
+                    <i />
+                    <span>
+                      −0,5<span>0</span>+1,0
+                    </span>
+                  </div>
+                )}
+                {overlayMode === 'ndviDelta' && (
+                  <div
+                    className="delta-ramp"
+                    aria-label={`ΔNDVI renk ölçeği: turuncu ${number(deltaRange[0], 1)} azalış, açık nötr sıfır, yeşil artı ${number(deltaRange[1], 1)} artış`}
                   >
-                    dNBR
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={overlayMode === 'ndviDelta'}
-                    onClick={() => setOverlayMode('ndviDelta')}
-                    disabled={!ready || !showChange}
-                  >
-                    ΔNDVI
-                  </button>
-                </>
-              )}
-              {hasRgb && (
-                <button
-                  type="button"
-                  aria-pressed={overlayMode === 'rgb'}
-                  onClick={() => setOverlayMode('rgb')}
-                  disabled={!ready || !showChange}
-                >
-                  RGB
-                </button>
-              )}
-              {hasSwir && (
-                <button
-                  type="button"
-                  aria-pressed={overlayMode === 'swir'}
-                  onClick={() => setOverlayMode('swir')}
-                  disabled={!ready || !showChange}
-                >
-                  SWIR
-                </button>
-              )}
-            </div>
-            <label className="opacity-slider-row">
-              <span>Opaklık: %{opacity}</span>
-              <input
-                type="range"
-                min="15"
-                max="100"
-                step="5"
-                value={opacity}
-                onChange={e => setOpacity(Number(e.target.value))}
-                disabled={!ready || !showChange}
-                aria-label="Uydu katmanı opaklığı"
-              />
-            </label>
-            {overlayMode === 'dnbr' && (
-              <div className="dnbr-ramp" aria-label="dNBR renk ölçeği: mavi eksi 0,5, açık nötr sıfır, turuncu artı 1,0">
-                <i />
-                <span>
-                  −0,5<span>0</span>+1,0
+                    <i />
+                    <span>
+                      {number(deltaRange[0], 1)}
+                      <span>0</span>+{number(deltaRange[1], 1)}
+                    </span>
+                  </div>
+                )}
+                <p>
+                  {overlayMode === 'rgb'
+                    ? 'Son geçerli Sentinel-2 doğal renk gözlemi.'
+                    : overlayMode === 'swir'
+                    ? 'Yanlış renk SWIR (B12-B8A-B04): yanık ve nem görünümü.'
+                    : 'Gösterim aralığı. Saha kalibrasyonlu hasar sınıfı değildir.'}
+                </p>
+                <span className="legend-line">
+                  <i /> Kesikli sınır: çalışma alanı
                 </span>
-              </div>
+              </>
+            ) : (
+              <p>Analiz katmanı henüz yayımlanmadı.</p>
             )}
-            {overlayMode === 'ndviDelta' && (
-              <div
-                className="delta-ramp"
-                aria-label={`ΔNDVI renk ölçeği: turuncu ${number(deltaRange[0], 1)} azalış, açık nötr sıfır, yeşil artı ${number(deltaRange[1], 1)} artış`}
-              >
-                <i />
-                <span>
-                  {number(deltaRange[0], 1)}
-                  <span>0</span>+{number(deltaRange[1], 1)}
-                </span>
-              </div>
-            )}
-            <p>
-              {overlayMode === 'rgb'
-                ? 'Son geçerli Sentinel-2 doğal renk gözlemi.'
-                : overlayMode === 'swir'
-                ? 'Yanlış renk SWIR (B12-B8A-B04): yanık ve nem görünümü.'
-                : 'Gösterim aralığı. Saha kalibrasyonlu hasar sınıfı değildir.'}
-            </p>
-            <span className="legend-line">
-              <i /> Kesikli sınır: çalışma alanı
+            <span className="map-legend-note">
+              {candidates !== undefined
+                ? candidates.length > 0
+                  ? `${candidates.length} incelenmemiş aday noktası (↓ azalış · ↑ artış)`
+                  : 'Bu dönemde eşiği aşan otomatik değişim adayı bulunmadı (0 aday).'
+                : 'Yalnızca işlenmiş çalışma alanı gösterilir.'}
             </span>
-          </>
-        ) : (
-          <p>Analiz katmanı henüz yayımlanmadı.</p>
+          </div>
         )}
-        <span className="map-legend-note">
-          {candidates?.length
-            ? `${candidates.length} incelenmemiş aday noktası (↓ azalış · ↑ artış)`
-            : 'Yalnızca işlenmiş çalışma alanı gösterilir.'}
-        </span>
       </div>
     </div>
   );

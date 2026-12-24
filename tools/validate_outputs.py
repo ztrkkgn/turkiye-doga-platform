@@ -144,6 +144,7 @@ def validate_monitoring(root=ROOT):
     assert collection['type'] == 'FeatureCollection'
     regions = {r['id']:r for r in status['regions']}
     counts = {identifier:0 for identifier in regions}
+    ids_by_region = {identifier: [] for identifier in regions}
     for feature in collection['features']:
         props = feature['properties']
         region = regions[props['regionId']]
@@ -162,12 +163,20 @@ def validate_monitoring(root=ROOT):
         w, s, e, n = region['bbox']
         assert w-1e-5 <= lon <= e+1e-5 and s-1e-5 <= lat <= n+1e-5
         counts[region['id']] += 1
+        ids_by_region[region['id']].append(props['id'])
     for identifier, region in regions.items():
         assert counts[identifier] == region['candidateCount']
         if region['status'] == 'available':
             age = (datetime.fromisoformat(status['checkedAt']) -
                    datetime.fromisoformat(region['latestObservationAt'].replace('Z','+00:00'))).total_seconds()/86400
             assert 0 <= age <= status['freshnessMaxAgeDays']
+            regional_candidates_path = root / 'web/public/data' / identifier / 'candidates.geojson'
+            if regional_candidates_path.exists():
+                regional_collection = json.loads(regional_candidates_path.read_text())
+                assert regional_collection['type'] == 'FeatureCollection'
+                regional_ids = [item['properties']['id'] for item in regional_collection['features']]
+                assert len(regional_ids) == region['candidateCount'], f'{identifier} candidates.geojson count mismatch'
+                assert regional_ids == ids_by_region[identifier], f'{identifier} candidates.geojson IDs mismatch'
     print(f'Verified monitoring manifest: {len(regions)} regions, {len(collection["features"])} unreviewed candidates')
 
 

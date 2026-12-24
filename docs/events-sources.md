@@ -1,6 +1,6 @@
 # Türkiye olay kataloğu: kaynak ve konum kayıtları
 
-Son kontrol: **13 Kasım 2026**. Katalog dosyası:
+Son kontrol: **24 Aralık 2026**. Katalog dosyası:
 `web/lib/events-catalog.json`.
 
 Bu seçki, Türkiye'deki bütün doğa olaylarını veya bütün zarar görmüş
@@ -68,10 +68,12 @@ belirtir. Arayüz bu değeri **1 Ocak 2021** olarak göstermemelidir.
   bölümünün ilk paragrafında inceleme bölgesini 36.86–37.07°N ve
   31.26–31.73°E olarak tanımlar. Nokta bu aralıkların aritmetik orta
   noktasıdır; ölçülmüş yangın merkezi veya tutuşma noktası değildir.
-- Kaynak kutusu **[31.26, 36.86, 31.73, 37.07]**, gelecekteki analiz
-  penceresi seçimi için dış coğrafi dayanak sağlar. Daha küçük bir pencere
-  kullanılırsa ayrıca belgelenmeli; kutunun bütünü yangın poligonu
-  sayılmamalıdır. Katalog oluşturulduğunda analiz **pending** durumundadır.
+- Kaynak kutusu **[31.26, 36.86, 31.73, 37.07]**, analiz penceresi seçimi
+  için dış coğrafi dayanak sağlar. Platformun sınırlı çalışma kesiti
+  `[31.40, 36.86, 31.55, 36.98]` ayrıca [Manavgat analiz kaydında](manavgat-analysis.md)
+  belgelenir; kutunun bütünü yangın poligonu sayılmaz.
+- Analiz: **available**, `/data/manavgat/summary.json` (20 Temmuz ve
+  14 Ağustos 2021 gerçek Sentinel-2 C1 L2A çifti).
 
 ## İzmir / Yamanlar — 2024
 
@@ -86,7 +88,9 @@ belirtir. Arayüz bu değeri **1 Ocak 2021** olarak göstermemelidir.
   PDF sayfa 84, Tablo 1.41: Yamanlar Kule için **38°33′08″N,
   27°09′28″E**. Ondalık karşılık yaklaşık 38.552222°N, 27.157778°E;
   katalog iki ondalığa yuvarlar. Bu, bölgenin coğrafi referansıdır.
-- Analiz: **pending**; yangın ve iyileşme katmanı üretilmedi.
+- Analiz: **available**, `/data/yamanlar/summary.json` (14 Ağustos ve
+  24 Ağustos 2024 gerçek Sentinel-2 C1 L2A çifti, `[27.10, 38.50, 27.22, 38.60]`
+  sınırlı araştırma penceresi); çok yıllı iyileşme zaman serisi üretilmedi.
 
 ## Tuz Gölü — 2021
 

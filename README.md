@@ -17,14 +17,14 @@ Ana harita Türkiye'nin tamamını gösterir. **Ülke genelinde sürekli piksel 
 
 Her olayın ayrı `/bolge/<slug>/` sayfası vardır. Kaynaklı bir olay kaydı, platform tarafından uydu analizi yapılmış olması anlamına gelmez. Çalışma pencereleri resmî yangın veya göl kıyısı sınırı değildir. Bördübet'in tarihsel veri eksikliği ile aynı alandaki güncel gözlemler ayrı gösterilir. Karşılaştırma bileşeninde doğal renk (**RGB**), yanlış renk yanık/nem (**SWIR · B12-B8A-B04**), bitki örtüsü (**NDVI**) ve yanık/nem (**NBR**) katmanları ile **Sürgülü / Yan yana / Geçiş** görünümleri; haritalarda ise **Harita (OSM) / Uydu (Esri) / Arazi (OpenTopoMap)** altlıkları, **dNBR / ΔNDVI / RGB / SWIR** katmanları ve opaklık kaydırıcısı kullanılabilir.
 
-**9 Aralık 2026 itibarıyla depodaki izleme kaydı** ([status.json](web/public/data/monitoring/status.json) günlük iş akışıyla güncellenir): dört alan tam yörünge kapsama ve bulut/gölge kalite seçimiyle kontrol edildi; dört alandaki uygun gerçek gözlem çiftlerinden toplam **108 incelenmemiş spektral değişim adayı** üretildi. Bu sayı doğrulanmış tahribat veya iyileşme sayısı değildir ve sonraki çalıştırmalarda değişebilir.
+**24 Aralık 2026 itibarıyla depodaki izleme kaydı** ([status.json](web/public/data/monitoring/status.json) günlük iş akışıyla güncellenir): dört alan tam yörünge kapsama ve bulut/gölge kalite seçimiyle kontrol edildi; dört alandaki uygun gerçek gözlem çiftlerinden toplam **25 incelenmemiş spektral değişim adayı** üretildi. Bu sayı doğrulanmış tahribat veya iyileşme sayısı değildir ve sonraki çalıştırmalarda değişebilir.
 
 | Çalışma alanı | Referans çekimi | Son kullanılan çekim | Ortak geçerli alan | İncelenmemiş aday |
 | --- | --- | --- | ---: | ---: |
-| Marmaris / İçmeler | 30 Ekim 2026 | 4 Aralık 2026 | %63,6 | 23 |
-| Manavgat | 16 Kasım 2026 | 8 Aralık 2026 | %93,8 | 17 |
-| Bördübet | 30 Ekim 2026 | 4 Aralık 2026 (tam yörünge R107) | %79,2 | 50 |
-| Yamanlar | 22 Kasım 2026 | 4 Aralık 2026 | %86,2 | 18 |
+| Marmaris / İçmeler | 4 Aralık 2026 | 14 Aralık 2026 | %62,4 | 14 |
+| Manavgat | 8 Aralık 2026 | 18 Aralık 2026 | %92,5 | 3 |
+| Bördübet | 4 Aralık 2026 | 14 Aralık 2026 (tam yörünge R107) | %55,5 | 0 |
+| Yamanlar | 4 Aralık 2026 | 17 Aralık 2026 | %88,3 | 8 |
 
 Bölgesel izlemede çalışma penceresinin tamamını kapsayan yörüngeler kısmi şerit kenarlarına (ör. Bördübet R007) tercih edilir ve temiz bulutsuz gözlemler seçilir. Her gözlem ve aday nokta için tek tıkla **ESA Copernicus Browser** doğrulama bağlantısı ile **GeoJSON / CSV** dışa aktarımı sunulur.
 
@@ -75,12 +75,13 @@ Proje kökünde, etkin Python ortamıyla:
 doga probe --config data/regions/mugla-marmaris-2021.json
 doga run --config data/regions/mugla-marmaris-2021.json
 doga run --config data/regions/antalya-manavgat-2021.json
+doga run --config data/regions/izmir-yamanlar-2024.json
 python tools/validate_outputs.py
 ```
 
 `doga run`, kaydedilmiş tam STAC ürün seçimiyle aynı ürünleri yeniden okur. Yapılandırma ile kayıt uyuşmazsa sessizce devam etmez. Bilinçli yeni ürün seçimi için `--refresh` kullanılabilir; bu seçenek tek başına periyodik izleme başlatmaz. Tam çift ve ortak geçerli kapsama kalite kontrollerini geçmeden yeni sonuç önceki geçerli çıktının yerine konmaz.
 
-Marmaris penceresi `[28.15,36.74,28.32,36.86]`, Manavgat penceresi `[31.40,36.86,31.55,36.98]` şeklindedir; sıra **batı, güney, doğu, kuzey** boylam/enlem değerleridir. İki bölge de kendi UTM diliminde 20 m ortak grid kullanır. Pencere gerekçeleri ve gerçek gözlem kimlikleri [bilimsel kaynaklar](docs/scientific-sources.md) ve [Manavgat analiz kaydında](docs/manavgat-analysis.md) açıklanır.
+Marmaris penceresi `[28.15,36.74,28.32,36.86]`, Manavgat penceresi `[31.40,36.86,31.55,36.98]`, Yamanlar penceresi `[27.10,38.50,27.22,38.60]` şeklindedir; sıra **batı, güney, doğu, kuzey** boylam/enlem değerleridir. Üç bölge de kendi UTM diliminde 20 m ortak grid kullanır. Pencere gerekçeleri ve gerçek gözlem kimlikleri [bilimsel kaynaklar](docs/scientific-sources.md), [olay kaynakları](docs/events-sources.md) ve [Manavgat analiz kaydında](docs/manavgat-analysis.md) açıklanır.
 
 ## Güncel uydu izlemesini çalıştırma
 
@@ -153,11 +154,11 @@ npm run build -- --webpack
 | --- | --- |
 | `analysis/src/doga/` | Katalog erişimi, grid/maskeler, indisler, tarihsel analiz ve güncel izleme |
 | `analysis/tests/` | Sayısal, raster, kalite ve yayın kapısı testleri; sentetik veriler yalnız testlerde |
-| `data/regions/` | İki tarihsel pilotun yapılandırmaları |
+| `data/regions/` | Üç tarihsel olay pilotunun yapılandırmaları (Marmaris, Manavgat, Yamanlar) |
 | `data/monitoring/` | Seçili güncel alanlar, çalışma ayarları ve üretilen dönem yapılandırmaları |
 | `data/processed/` | Sürüm, kaynak kayıtları ve sabit ürün seçimleri |
 | `data/cache/` | Yerel GeoTIFF ve okuma önbelleği; Git dışında |
-| `web/public/data/marmaris/`, `web/public/data/manavgat/` | Gerçek tarihsel RGB/indis/fark PNG'leri, GeoJSON, özet ve provenance |
+| `web/public/data/marmaris/`, `manavgat/`, `yamanlar/` | Gerçek tarihsel RGB/SWIR/indis/fark PNG'leri, GeoJSON, özet ve provenance |
 | `web/public/data/monitor-*/` | Güncel gerçek görüntü çiftleri ve bölgesel adaylar |
 | `web/public/data/monitoring/` | Toplu durum ve aday GeoJSON kaydı |
 | `web/lib/events-catalog.json` | Altı kaynaklı olayın başlık, konum ve analiz durumları |
@@ -183,6 +184,7 @@ Yöntem ve kaynak kayıtları:
 - [Güncel izleme yöntemi, sınırlamalar ve zamanlama](docs/monitoring-method-review.md)
 - [QA ve son kullanıcı (end-user) inceleme raporu (28 Kasım 2026)](docs/qa-enduser-feedback.md)
 - [QA, uydu görüntüsü ve global örnekler inceleme raporu (9 Aralık 2026)](docs/qa-satellite-global-review-2026-12.md)
+- [Kapsamlı depo incelemesi ve iyileştirme önerileri raporu (24 Aralık 2026)](docs/review-and-recommendations-2026-12-24.md)
 
 OSM altlığının görünür atfı ve [karo kullanım politikası](https://operations.osmfoundation.org/policies/tiles/) korunur. Earth Search hizmet garantili özel altyapı değildir. [Katkı rehberi](CONTRIBUTING.md) bilimsel değişiklik, test ve veri güvenliği kurallarını açıklar.
 

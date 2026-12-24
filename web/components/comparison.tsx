@@ -1,5 +1,5 @@
 'use client';
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { copernicusBrowserUrl, date, daysBetween, number, percent, type Observation } from '@/lib/data';
 import './comparison.css';
 
@@ -65,6 +65,7 @@ export function Comparison({
   const [mode, setMode] = useState<LayerMode>('rgb');
   const [viewMode, setViewMode] = useState<ViewMode>('split');
   const [blinkTarget, setBlinkTarget] = useState<'before' | 'after'>('after');
+  const [autoBlink, setAutoBlink] = useState(false);
   const [aspectRatio, setAspectRatio] = useState(4 / 3);
   const id = useId();
   const [failedUrls, setFailedUrls] = useState<string[]>([]);
@@ -80,6 +81,19 @@ export function Comparison({
   const loaded = (url: string) => setFailedUrls(previous => previous.filter(value => value !== url));
   const spanDays = daysBetween(before.datetime, after.datetime);
   const copernicusHref = center ? copernicusBrowserUrl(center[1], center[0], after.datetime, 13) : null;
+  const hasCloudVeil = Math.max(before.cloudCover, after.cloudCover) >= 35 || Math.min(before.validFraction, after.validFraction) < 0.65;
+
+  useEffect(() => {
+    if (viewMode !== 'blink' || !autoBlink) return;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setAutoBlink(false);
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setBlinkTarget(prev => (prev === 'before' ? 'after' : 'before'));
+    }, 1600);
+    return () => window.clearInterval(timer);
+  }, [viewMode, autoBlink]);
 
   function onImageLoad(e: React.SyntheticEvent<HTMLImageElement>, url: string) {
     loaded(url);
@@ -88,6 +102,18 @@ export function Comparison({
       setAspectRatio(image.naturalWidth / image.naturalHeight);
     }
   }
+
+  const errorBanner = imageFailed ? (
+    <div className="comparison-feedback" id={`${id}-error`} role="alert">
+      <p>
+        <strong>Uydu görüntüsü yüklenemedi.</strong>
+        <span>
+          Görüntülerden en az birine erişilemediği için karşılaştırma şu anda kullanılamıyor. Başka bir katman seçebilir
+          veya sayfayı yeniden yükleyebilirsiniz.
+        </span>
+      </p>
+    </div>
+  ) : null;
 
   return (
     <section className="comparison-section" aria-labelledby={`${id}-title`}>
@@ -101,7 +127,7 @@ export function Comparison({
             ? 'Çizgiyi sürükleyerek gerçek Sentinel-2 görüntülerinin farkını inceleyin.'
             : viewMode === 'side'
             ? 'İki tarihli Sentinel-2 gözlemini tam çerçeve yan yana karşılaştırın.'
-            : 'Tek tıkla iki tarih arasında geçiş yaparak ince yüzey farklarını görün.'}
+            : 'Tek tıkla veya otomatik döngüyle iki tarih arasında geçiş yaparak yüzey farklarını görün.'}
         </p>
       </div>
 
@@ -120,10 +146,24 @@ export function Comparison({
         </div>
         <div className="comparison-view-controls">
           <div className="comparison-views" role="group" aria-label="Karşılaştırma görünüm modu">
-            <button type="button" aria-pressed={viewMode === 'split'} onClick={() => setViewMode('split')}>
+            <button
+              type="button"
+              aria-pressed={viewMode === 'split'}
+              onClick={() => {
+                setViewMode('split');
+                setAutoBlink(false);
+              }}
+            >
               Sürgülü
             </button>
-            <button type="button" aria-pressed={viewMode === 'side'} onClick={() => setViewMode('side')}>
+            <button
+              type="button"
+              aria-pressed={viewMode === 'side'}
+              onClick={() => {
+                setViewMode('side');
+                setAutoBlink(false);
+              }}
+            >
               Yan yana
             </button>
             <button type="button" aria-pressed={viewMode === 'blink'} onClick={() => setViewMode('blink')}>
@@ -160,6 +200,21 @@ export function Comparison({
           </a>
         )}
       </div>
+
+      {hasCloudVeil && (
+        <div className="comparison-cloud-notice" role="note">
+          <p>
+            <strong>Kısmi bulut / gölge örtüsü:</strong> Bu çiftteki görüntülerden en az birinde bulut veya gölge etkisi
+            bulunuyor ({number(before.cloudCover, 1)}% / {number(after.cloudCover, 1)}% karo bulutu). Bulutlar doğal renk
+            (RGB) ve SWIR görünümünde görsel bağlam için korunur; <strong>NDVI ve NBR hesaplamalarından otomatik maskelenerek çıkarılır.</strong>
+          </p>
+          {effectiveMode !== 'ndvi' && (
+            <button type="button" onClick={() => setMode('ndvi')}>
+              Analitik maskeyi (NDVI) göster →
+            </button>
+          )}
+        </div>
+      )}
 
       {viewMode === 'split' && (
         <div className="comparison-image" style={{ '--split': `${position}%`, aspectRatio } as React.CSSProperties}>
@@ -207,58 +262,51 @@ export function Comparison({
             onPointerDown={e => e.stopPropagation()}
             onChange={e => setPosition(Number(e.target.value))}
           />
-          {imageFailed && (
-            <div className="comparison-feedback" id={`${id}-error`} role="alert">
-              <p>
-                <strong>Uydu görüntüsü yüklenemedi.</strong>
-                <span>
-                  Görüntülerden en az birine erişilemediği için karşılaştırma şu anda kullanılamıyor. Başka bir katman
-                  seçebilir veya sayfayı yeniden yükleyebilirsiniz.
-                </span>
-              </p>
-            </div>
-          )}
+          {errorBanner}
         </div>
       )}
 
       {viewMode === 'side' && (
-        <div className="comparison-side-grid">
-          <figure className="comparison-side-card">
-            <div className="comparison-side-frame" style={{ aspectRatio }}>
-              <img
-                src={beforeSrc}
-                onError={() => failed(beforeSrc)}
-                onLoad={e => onImageLoad(e, beforeSrc)}
-                alt={`${beforeLabel}, ${activeMode.shortLabel} uydu görüntüsü, ${date(before.datetime)}`}
-                draggable={false}
-              />
-              <div className="compare-label before-label">
-                {beforeLabel}
-                <span>{date(before.datetime)}</span>
+        <div className="comparison-side-wrapper">
+          <div className="comparison-side-grid">
+            <figure className="comparison-side-card">
+              <div className="comparison-side-frame" style={{ aspectRatio }}>
+                <img
+                  src={beforeSrc}
+                  onError={() => failed(beforeSrc)}
+                  onLoad={e => onImageLoad(e, beforeSrc)}
+                  alt={`${beforeLabel}, ${activeMode.shortLabel} uydu görüntüsü, ${date(before.datetime)}`}
+                  draggable={false}
+                />
+                <div className="compare-label before-label">
+                  {beforeLabel}
+                  <span>{date(before.datetime)}</span>
+                </div>
               </div>
-            </div>
-            <figcaption>
-              Geçerli kara: {percent(before.validFraction)} · Karo bulutu: {number(before.cloudCover, 1)}%
-            </figcaption>
-          </figure>
-          <figure className="comparison-side-card">
-            <div className="comparison-side-frame" style={{ aspectRatio }}>
-              <img
-                src={afterSrc}
-                onError={() => failed(afterSrc)}
-                onLoad={e => onImageLoad(e, afterSrc)}
-                alt={`${afterLabel}, ${activeMode.shortLabel} uydu görüntüsü, ${date(after.datetime)}`}
-                draggable={false}
-              />
-              <div className="compare-label after-label">
-                {afterLabel}
-                <span>{date(after.datetime)}</span>
+              <figcaption>
+                Geçerli kara: {percent(before.validFraction)} · Karo bulutu: {number(before.cloudCover, 1)}%
+              </figcaption>
+            </figure>
+            <figure className="comparison-side-card">
+              <div className="comparison-side-frame" style={{ aspectRatio }}>
+                <img
+                  src={afterSrc}
+                  onError={() => failed(afterSrc)}
+                  onLoad={e => onImageLoad(e, afterSrc)}
+                  alt={`${afterLabel}, ${activeMode.shortLabel} uydu görüntüsü, ${date(after.datetime)}`}
+                  draggable={false}
+                />
+                <div className="compare-label after-label">
+                  {afterLabel}
+                  <span>{date(after.datetime)}</span>
+                </div>
               </div>
-            </div>
-            <figcaption>
-              Geçerli kara: {percent(after.validFraction)} · Karo bulutu: {number(after.cloudCover, 1)}%
-            </figcaption>
-          </figure>
+              <figcaption>
+                Geçerli kara: {percent(after.validFraction)} · Karo bulutu: {number(after.cloudCover, 1)}%
+              </figcaption>
+            </figure>
+          </div>
+          {errorBanner}
         </div>
       )}
 
@@ -269,30 +317,62 @@ export function Comparison({
               <button
                 type="button"
                 aria-pressed={blinkTarget === 'before'}
-                onClick={() => setBlinkTarget('before')}
+                onClick={() => {
+                  setAutoBlink(false);
+                  setBlinkTarget('before');
+                }}
               >
                 {beforeLabel} · {date(before.datetime)}
               </button>
               <button
                 type="button"
                 aria-pressed={blinkTarget === 'after'}
-                onClick={() => setBlinkTarget('after')}
+                onClick={() => {
+                  setAutoBlink(false);
+                  setBlinkTarget('after');
+                }}
               >
                 {afterLabel} · {date(after.datetime)}
               </button>
             </div>
-            <button
-              type="button"
-              className="comparison-blink-toggle"
-              onClick={() => setBlinkTarget(prev => (prev === 'before' ? 'after' : 'before'))}
-            >
-              Tarihleri değiştir ⇄
-            </button>
+            <div className="comparison-blink-actions">
+              <button
+                type="button"
+                className="comparison-blink-autoplay"
+                aria-pressed={autoBlink}
+                onClick={() => setAutoBlink(prev => !prev)}
+              >
+                {autoBlink ? '⏸ Otomatik geçişi durdur' : '▶ Otomatik geçiş'}
+              </button>
+              <button
+                type="button"
+                className="comparison-blink-toggle"
+                onClick={() => {
+                  setAutoBlink(false);
+                  setBlinkTarget(prev => (prev === 'before' ? 'after' : 'before'));
+                }}
+              >
+                Tarihleri değiştir ⇄
+              </button>
+            </div>
           </div>
           <div
             className="comparison-image comparison-blink-frame"
             style={{ aspectRatio }}
-            onClick={() => setBlinkTarget(prev => (prev === 'before' ? 'after' : 'before'))}
+            role="button"
+            tabIndex={0}
+            aria-label="Gösterilen uydu görüntüsü tarihini değiştirmek için tıklayın veya Boşluk tuşuna basın"
+            onClick={() => {
+              setAutoBlink(false);
+              setBlinkTarget(prev => (prev === 'before' ? 'after' : 'before'));
+            }}
+            onKeyDown={e => {
+              if (e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault();
+                setAutoBlink(false);
+                setBlinkTarget(prev => (prev === 'before' ? 'after' : 'before'));
+              }
+            }}
           >
             <img
               className="comparison-blink-img"
@@ -308,6 +388,7 @@ export function Comparison({
               {blinkTarget === 'before' ? beforeLabel : afterLabel}
               <span>{date(blinkTarget === 'before' ? before.datetime : after.datetime)}</span>
             </div>
+            {errorBanner}
           </div>
         </div>
       )}

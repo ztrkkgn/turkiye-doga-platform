@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-13",
+  "updatedAt": "2026-12-24",
   "events": [
     {
       "id": "mugla-marmaris-2021",
@@ -96,7 +96,7 @@
       "story": [
         "AFAD'ın olay sırasında yayımladığı bülten, 28 Temmuz 2021'de Manavgat'ta birden fazla noktada orman yangını çıktığını bildiriyor. Bu sayfa, olayın tarihini ve bölgesini resmî kaynaklarıyla birlikte izlenebilir kılıyor.",
         "2021 yangınlarını inceleyen özgün çalışma, Manavgat için yangın öncesi ve sonrası Sentinel-2 görüntülerinden NDVI ve NBR değişimlerini araştırıyor. Farklı araştırmaların kullandığı sınırlar, tarihler ve yöntemler değişebileceği için sonuçlar tek bir alan toplamında birleştirilmiyor.",
-        "Platformun Manavgat analizi, kaynakta belirtilen araştırma bölgesinin içindeki sınırlı bir pencerede 25 Temmuz ve 14 Ağustos 2021 Sentinel-2 gözlemlerini karşılaştırıyor. İstatistikler ortak geçerli kara piksellerine aittir; pencere resmî yangın çevresi değildir ve bütün yangının hasarını temsil etmez."
+        "Platformun Manavgat analizi, kaynakta belirtilen araştırma bölgesinin içindeki sınırlı bir pencerede 20 Temmuz ve 14 Ağustos 2021 Sentinel-2 gözlemlerini karşılaştırıyor. İstatistikler ortak geçerli kara piksellerine aittir; pencere resmî yangın çevresi değildir ve bütün yangının hasarını temsil etmez."
       ],
       "analysis": {
         "status": "available",
