@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-26T09:56:24.605281+00:00",
+  "checkedAt": "2026-12-27T10:15:10.198943+00:00",
   "generatedAt": "2026-12-23T09:57:35.623628+00:00",
   "mode": "regional",
   "freshnessMaxAgeDays": 21,
@@ -71,7 +71,7 @@
         36.96
       ],
       "candidateCount": 3,
-      "latestSceneAt": "2026-12-21T08:50:09.110000Z",
+      "latestSceneAt": "2026-12-26T08:50:08.786000Z",
       "status": "available",
       "latestObservationAt": "2026-12-18T08:50:06.668000Z",
       "referenceObservationAt": "2026-12-08T08:50:09.963000Z",
