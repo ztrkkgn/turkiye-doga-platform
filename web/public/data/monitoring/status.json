@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-28T11:27:44.714734+00:00",
-  "generatedAt": "2026-12-23T09:57:35.623628+00:00",
+  "checkedAt": "2026-12-29T10:56:41.332145+00:00",
+  "generatedAt": "2026-12-29T10:56:53.009734+00:00",
   "mode": "regional",
   "freshnessMaxAgeDays": 21,
   "featuresUrl": "/data/monitoring/changes.geojson",
@@ -35,9 +35,9 @@
         28.28,
         36.86
       ],
-      "candidateCount": 14,
+      "candidateCount": 0,
       "latestSceneAt": "2026-12-24T09:00:14.006000Z",
-      "status": "available",
+      "status": "insufficient-data",
       "latestObservationAt": "2026-12-14T09:00:13.894000Z",
       "referenceObservationAt": "2026-12-04T09:00:14.991000Z",
       "summaryUrl": "/data/monitor-marmaris/summary.json",
@@ -54,7 +54,8 @@
         "totalCandidates": 14,
         "publishedCandidates": 14,
         "maximumPublishedCandidates": 50
-      }
+      },
+      "reason": "Tarih penceresinde yerel bulut/gölge ve kara kapsamı kontrolünü geçen gözlem bulunamadı."
     },
     {
       "id": "monitor-manavgat",
@@ -71,7 +72,7 @@
         36.96
       ],
       "candidateCount": 3,
-      "latestSceneAt": "2026-12-26T08:50:08.786000Z",
+      "latestSceneAt": "2026-12-28T08:50:05.501000Z",
       "status": "available",
       "latestObservationAt": "2026-12-18T08:50:06.668000Z",
       "referenceObservationAt": "2026-12-08T08:50:09.963000Z",
@@ -105,24 +106,24 @@
         28.16,
         36.91
       ],
-      "candidateCount": 0,
+      "candidateCount": 7,
       "latestSceneAt": "2026-12-27T09:10:13.290000Z",
       "status": "available",
-      "latestObservationAt": "2026-12-14T09:00:17.197000Z",
+      "latestObservationAt": "2026-12-17T09:10:12.329000Z",
       "referenceObservationAt": "2026-12-04T09:00:18.296000Z",
       "summaryUrl": "/data/monitor-bordubet/summary.json",
-      "generatedAt": "2026-12-19T09:12:31.779764+00:00",
-      "fingerprint": "16a5e785eb69c7b64c76cbfc07614d8d4d0b0276c05d7529c76870386e72e0c9",
+      "generatedAt": "2026-12-29T10:56:53.009734+00:00",
+      "fingerprint": "751ca4aa81a2140b7131bfabd30fe716f4f6119d3b95312528cce644386ccfc7",
       "detector": {
-        "medianDelta": -0.03977289795875549,
-        "mad": 0.029784411191940308,
+        "medianDelta": 0.03411984443664551,
+        "mad": 0.011112093925476074,
         "modifiedZThreshold": 3.5,
         "madTolerance": 1e-06,
         "minimumAreaHa": 1.0,
         "formula": "0.6745 * (deltaNDVI - median(deltaNDVI)) / MAD",
         "status": "available",
-        "totalCandidates": 0,
-        "publishedCandidates": 0,
+        "totalCandidates": 7,
+        "publishedCandidates": 7,
         "maximumPublishedCandidates": 50
       }
     },
