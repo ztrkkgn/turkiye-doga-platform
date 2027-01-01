@@ -2,7 +2,7 @@
   "catalog": "https://earth-search.aws.element84.com/v1",
   "collection": "sentinel-2-c1-l2a",
   "selection": {
-    "configSha256": "68642401bccc9044a0dfc95cd349ff9b144fb7db5fa9a22d4b422cc2f1459573",
+    "configSha256": "91ec470a763256274a6015eaab3a9f407a177553f00be5558db16d67f9bf36ba",
     "items": {
       "before": {
         "type": "Feature",
@@ -1025,18 +1025,18 @@
           "https://stac-extensions.github.io/storage/v2.0.0/schema.json",
           "https://stac-extensions.github.io/view/v1.0.0/schema.json"
         ],
-        "id": "S2C_T35SNA_20261229T085639_L2A",
+        "id": "S2A_T35SNA_20261231T085550_L2A",
         "geometry": {
           "type": "Polygon",
           "coordinates": [
             [
               [
-                27.303784185842886,
-                37.046185122463186
+                27.30794517668511,
+                37.04617439542119
               ],
               [
-                27.024025585911232,
-                36.05673057330433
+                27.028910807548073,
+                36.05672949473121
               ],
               [
                 28.218789059116688,
@@ -1047,65 +1047,65 @@
                 37.04015200857309
               ],
               [
-                27.303784185842886,
-                37.046185122463186
+                27.30794517668511,
+                37.04617439542119
               ]
             ]
           ]
         },
         "bbox": [
-          27.024026,
+          27.028911,
           36.050537,
           28.234427,
-          37.046185
+          37.046174
         ],
         "properties": {
-          "created": "2026-12-29T14:19:08.942Z",
-          "platform": "sentinel-2c",
+          "created": "2026-12-31T15:54:06.911Z",
+          "platform": "sentinel-2a",
           "constellation": "sentinel-2",
           "instruments": [
             "msi"
           ],
-          "eo:cloud_cover": 11.284884,
+          "eo:cloud_cover": 1.586413,
           "proj:centroid": {
-            "lat": 36.52792,
-            "lon": 27.69208
+            "lat": 36.52789,
+            "lon": 27.69434
           },
           "mgrs:utm_zone": 35,
           "mgrs:latitude_band": "S",
           "mgrs:grid_square": "NA",
           "grid:code": "MGRS-35SNA",
-          "view:azimuth": 102.86358864467354,
-          "view:incidence_angle": 8.134035223414005,
-          "view:sun_azimuth": 161.459375734511,
-          "view:sun_elevation": 27.9138439921296,
-          "s2:tile_id": "S2C_OPER_MSI_L2A_TL_2CPS_20261229T124838_A012089_T35SNA_N05.13",
-          "s2:degraded_msi_data_percentage": 0.0132,
-          "s2:nodata_pixel_percentage": 13.230315,
+          "view:azimuth": 102.95806488703116,
+          "view:incidence_angle": 8.121805663838584,
+          "view:sun_azimuth": 161.159957541894,
+          "view:sun_elevation": 27.975083887562803,
+          "s2:tile_id": "S2A_OPER_MSI_L2A_TL_2APS_20261231T141843_A060193_T35SNA_N05.13",
+          "s2:degraded_msi_data_percentage": 0.0128,
+          "s2:nodata_pixel_percentage": 13.575874,
           "s2:saturated_defective_pixel_percentage": 0,
-          "s2:cloud_shadow_percentage": 0.94149,
-          "s2:vegetation_percentage": 16.134755,
-          "s2:not_vegetated_percentage": 4.667502,
-          "s2:water_percentage": 64.414352,
-          "s2:unclassified_percentage": 0.383119,
-          "s2:medium_proba_clouds_percentage": 3.831344,
-          "s2:high_proba_clouds_percentage": 6.395231,
-          "s2:thin_cirrus_percentage": 1.058309,
-          "s2:snow_ice_percentage": 0.000191,
+          "s2:cloud_shadow_percentage": 0.003382,
+          "s2:vegetation_percentage": 18.286598,
+          "s2:not_vegetated_percentage": 4.875781,
+          "s2:water_percentage": 72.813731,
+          "s2:unclassified_percentage": 0.014197,
+          "s2:medium_proba_clouds_percentage": 0.835259,
+          "s2:high_proba_clouds_percentage": 0.690517,
+          "s2:thin_cirrus_percentage": 0.060637,
+          "s2:snow_ice_percentage": 0.00023,
           "s2:product_type": "S2MSI2A",
           "s2:processing_baseline": "05.13",
-          "s2:product_uri": "S2C_MSIL2A_20261229T085401_N0513_R107_T35SNA_20261229T124838.SAFE",
-          "s2:generation_time": "2026-12-29T12:48:38.000000Z",
-          "s2:datatake_id": "GS2C_20261229T085401_012089_N05.13",
+          "s2:product_uri": "S2A_MSIL2A_20261231T084711_N0513_R107_T35SNA_20261231T141843.SAFE",
+          "s2:generation_time": "2026-12-31T14:18:43.000000Z",
+          "s2:datatake_id": "GS2A_20261231T084711_060193_N05.13",
           "s2:datatake_type": "INS-NOBS",
-          "s2:datastrip_id": "S2C_OPER_MSI_L2A_DS_2CPS_20261229T124838_S20261229T085639_N05.13",
-          "s2:reflectance_conversion_factor": 1.03386551647406,
-          "datetime": "2026-12-29T09:00:16.834000Z",
-          "earthsearch:payload_id": "roda-sentinel-2-c1-l2a/workflow-sentinel-2-c1-l2a-to-stac/18d3a1178f6ded464e92fc568a294537",
+          "s2:datastrip_id": "S2A_OPER_MSI_L2A_DS_2APS_20261231T141843_S20261231T085550_N05.13",
+          "s2:reflectance_conversion_factor": 1.03403819374268,
+          "datetime": "2026-12-31T09:00:12.776000Z",
+          "earthsearch:payload_id": "roda-sentinel-2-c1-l2a/workflow-sentinel-2-c1-l2a-to-stac/ea2ccb643ad4efa5b748d032cca8168a",
           "processing:software": {
             "sentinel-2-c1-l2a-to-stac": "v2025.06.17"
           },
-          "updated": "2026-12-29T14:19:08.942Z",
+          "updated": "2026-12-31T15:54:06.911Z",
           "storage:schemes": {
             "aws-us-west-2": {
               "type": "aws-s3",
@@ -1120,17 +1120,17 @@
         "links": [
           {
             "rel": "self",
-            "href": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2C_T35SNA_20261229T085639_L2A",
+            "href": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T35SNA_20261231T085550_L2A",
             "type": "application/geo+json"
           },
           {
             "rel": "canonical",
-            "href": "s3://e84-earth-search-sentinel-data/sentinel-2-c1-l2a/35/S/NA/2026/12/S2C_T35SNA_20261229T085639_L2A/S2C_T35SNA_20261229T085639_L2A.json",
+            "href": "s3://e84-earth-search-sentinel-data/sentinel-2-c1-l2a/35/S/NA/2026/12/S2A_T35SNA_20261231T085550_L2A/S2A_T35SNA_20261231T085550_L2A.json",
             "type": "application/json"
           },
           {
             "rel": "via",
-            "href": "s3://sentinel-s2-l2a/tiles/35/S/NA/2026/12/29/0/metadata.xml",
+            "href": "s3://sentinel-s2-l2a/tiles/35/S/NA/2026/12/31/0/metadata.xml",
             "type": "application/xml",
             "title": "Granule Metadata in Sinergize RODA Archive"
           },
@@ -1152,12 +1152,12 @@
           },
           {
             "rel": "thumbnail",
-            "href": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2C_T35SNA_20261229T085639_L2A/thumbnail"
+            "href": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T35SNA_20261231T085550_L2A/thumbnail"
           }
         ],
         "assets": {
           "red": {
-            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2C_T35SNA_20261229T085639_L2A/B04.tif",
+            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2A_T35SNA_20261231T085550_L2A/B04.tif",
             "type": "image/tiff; application=geotiff; profile=cloud-optimized",
             "title": "Red - 10m",
             "eo:bands": [
@@ -1190,8 +1190,8 @@
                 "offset": -0.1
               }
             ],
-            "file:checksum": "1220dd0dfd14a254925d17003ec7fb0f70143e74896daf06bfe18836d6abae91e48d",
-            "file:size": 160659622,
+            "file:checksum": "12200252d38a859c139386d2c22c77fac6bd8267d04a97436cd6410e415357b8813f",
+            "file:size": 151091715,
             "storage:refs": [
               "aws-us-west-2"
             ],
@@ -1201,7 +1201,7 @@
             ]
           },
           "green": {
-            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2C_T35SNA_20261229T085639_L2A/B03.tif",
+            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2A_T35SNA_20261231T085550_L2A/B03.tif",
             "type": "image/tiff; application=geotiff; profile=cloud-optimized",
             "title": "Green - 10m",
             "eo:bands": [
@@ -1234,8 +1234,8 @@
                 "offset": -0.1
               }
             ],
-            "file:checksum": "122023c61869345aae90ae8a32d14b19fed5cd6018bb422dfa124a05fe46401df108",
-            "file:size": 167266000,
+            "file:checksum": "12204e08415edd916126fcb131d5a435a45ebe52bc0442ac13f72fb0deb26137a28a",
+            "file:size": 156908889,
             "storage:refs": [
               "aws-us-west-2"
             ],
@@ -1245,7 +1245,7 @@
             ]
           },
           "blue": {
-            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2C_T35SNA_20261229T085639_L2A/B02.tif",
+            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2A_T35SNA_20261231T085550_L2A/B02.tif",
             "type": "image/tiff; application=geotiff; profile=cloud-optimized",
             "title": "Blue - 10m",
             "eo:bands": [
@@ -1278,8 +1278,8 @@
                 "offset": -0.1
               }
             ],
-            "file:checksum": "12201455c18894981ff0b1a3c1e3d0ccc4d571c508510dc9deb550268647376d44bc",
-            "file:size": 171849244,
+            "file:checksum": "1220e14eceaa06fdad28aeb7994f0575a2af572813aff87cbbefc4a0596a8b5720eb",
+            "file:size": 163449978,
             "storage:refs": [
               "aws-us-west-2"
             ],
@@ -1289,7 +1289,7 @@
             ]
           },
           "visual": {
-            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2C_T35SNA_20261229T085639_L2A/TCI.tif",
+            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2A_T35SNA_20261231T085550_L2A/TCI.tif",
             "type": "image/tiff; application=geotiff; profile=cloud-optimized",
             "title": "True color image",
             "eo:bands": [
@@ -1342,8 +1342,8 @@
               -10,
               4100040
             ],
-            "file:checksum": "12201294c226ecac1cf580207a0a56253c23a7fce454db6dfbdf784a3695157497e3",
-            "file:size": 198725833,
+            "file:checksum": "12209bce6c377b726b2b9318a64d0effd5ec4999e43296cd150730a74dd368c664ec",
+            "file:size": 189885574,
             "storage:refs": [
               "aws-us-west-2"
             ],
@@ -1352,7 +1352,7 @@
             ]
           },
           "nir": {
-            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2C_T35SNA_20261229T085639_L2A/B08.tif",
+            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2A_T35SNA_20261231T085550_L2A/B08.tif",
             "type": "image/tiff; application=geotiff; profile=cloud-optimized",
             "title": "NIR 1 - 10m",
             "eo:bands": [
@@ -1385,8 +1385,8 @@
                 "offset": -0.1
               }
             ],
-            "file:checksum": "1220b940cdc9e9ddf070409cb08b066ec3ab6aeda7173d3791d872d7ce6f4eb44c14",
-            "file:size": 163682202,
+            "file:checksum": "1220d2d43f7ac27e795df001dd566738cd944bc03ae15af57830553ffd9b31604c7b",
+            "file:size": 155301510,
             "storage:refs": [
               "aws-us-west-2"
             ],
@@ -1396,7 +1396,7 @@
             ]
           },
           "swir22": {
-            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2C_T35SNA_20261229T085639_L2A/B12.tif",
+            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2A_T35SNA_20261231T085550_L2A/B12.tif",
             "type": "image/tiff; application=geotiff; profile=cloud-optimized",
             "title": "SWIR 2.2μm - 20m",
             "eo:bands": [
@@ -1429,8 +1429,8 @@
                 "offset": -0.1
               }
             ],
-            "file:checksum": "12209580307606a5fa637a9d981ef7ab747bf4b3689844fb54c134d3fdaf0abcfa6c",
-            "file:size": 40132174,
+            "file:checksum": "1220fecec24020da4d3cefa0d65d777b1e61744c80918fecca3214b694a7bf5c49d6",
+            "file:size": 36445256,
             "storage:refs": [
               "aws-us-west-2"
             ],
@@ -1440,7 +1440,7 @@
             ]
           },
           "rededge2": {
-            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2C_T35SNA_20261229T085639_L2A/B06.tif",
+            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2A_T35SNA_20261231T085550_L2A/B06.tif",
             "type": "image/tiff; application=geotiff; profile=cloud-optimized",
             "title": "Red Edge 2 - 20m",
             "eo:bands": [
@@ -1473,8 +1473,8 @@
                 "offset": -0.1
               }
             ],
-            "file:checksum": "12207f39c583911c542876e497231ec3f0c11aec2f49f6b5d576e8bf6e3ecbc6910d",
-            "file:size": 40973218,
+            "file:checksum": "1220ac7ce1ad2409b1f3bbba7230f74ac58ba20b1aef514e8d0d3b55fa942c6a52db",
+            "file:size": 38840703,
             "storage:refs": [
               "aws-us-west-2"
             ],
@@ -1484,7 +1484,7 @@
             ]
           },
           "rededge3": {
-            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2C_T35SNA_20261229T085639_L2A/B07.tif",
+            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2A_T35SNA_20261231T085550_L2A/B07.tif",
             "type": "image/tiff; application=geotiff; profile=cloud-optimized",
             "title": "Red Edge 3 - 20m",
             "eo:bands": [
@@ -1517,8 +1517,8 @@
                 "offset": -0.1
               }
             ],
-            "file:checksum": "12205822440c924412d2c39ea9445e74330de657f542b9b7d27b99bd9c9a5b40fa0b",
-            "file:size": 41147746,
+            "file:checksum": "12203f97e9ddbaf0099393f802d3d1ec009d48509f83f1a8b8ea576927093a7f055b",
+            "file:size": 39076957,
             "storage:refs": [
               "aws-us-west-2"
             ],
@@ -1528,7 +1528,7 @@
             ]
           },
           "rededge1": {
-            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2C_T35SNA_20261229T085639_L2A/B05.tif",
+            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2A_T35SNA_20261231T085550_L2A/B05.tif",
             "type": "image/tiff; application=geotiff; profile=cloud-optimized",
             "title": "Red Edge 1 - 20m",
             "eo:bands": [
@@ -1561,8 +1561,8 @@
                 "offset": -0.1
               }
             ],
-            "file:checksum": "1220ccff9b6ecc6a05a28fa579a50c86baa8329b1345a1e5388fc64608b964ad6d57",
-            "file:size": 40847335,
+            "file:checksum": "122038d306740071568423e03e1603fc8670857c5fc61b62bb963ee1ad11bbd9958a",
+            "file:size": 37699541,
             "storage:refs": [
               "aws-us-west-2"
             ],
@@ -1572,7 +1572,7 @@
             ]
           },
           "swir16": {
-            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2C_T35SNA_20261229T085639_L2A/B11.tif",
+            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2A_T35SNA_20261231T085550_L2A/B11.tif",
             "type": "image/tiff; application=geotiff; profile=cloud-optimized",
             "title": "SWIR 1.6μm - 20m",
             "eo:bands": [
@@ -1605,8 +1605,8 @@
                 "offset": -0.1
               }
             ],
-            "file:checksum": "12206e51e27561314543f7f5e2acf389105d589c01d390ac1c89039e9829f97ba0f9",
-            "file:size": 39321727,
+            "file:checksum": "122095d8c5362e84649f20aeb852efd4ed73a49ee7083f9b61188330754e4940cf32",
+            "file:size": 36021089,
             "storage:refs": [
               "aws-us-west-2"
             ],
@@ -1616,7 +1616,7 @@
             ]
           },
           "wvp": {
-            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2C_T35SNA_20261229T085639_L2A/WVP.tif",
+            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2A_T35SNA_20261231T085550_L2A/WVP.tif",
             "type": "image/tiff; application=geotiff; profile=cloud-optimized",
             "title": "Water Vapour (WVP)",
             "gsd": 20,
@@ -1642,8 +1642,8 @@
                 "offset": 0
               }
             ],
-            "file:checksum": "1220221235810127cf91bf6b7c74fe356240a90a5765b2ac0d4046f3dbe9ea7ffe50",
-            "file:size": 10460369,
+            "file:checksum": "1220a7b62185402f8f54ec22447d246e5c0e66a0eebe8ed51974402bb735b36b8632",
+            "file:size": 11076527,
             "storage:refs": [
               "aws-us-west-2"
             ],
@@ -1652,7 +1652,7 @@
             ]
           },
           "nir08": {
-            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2C_T35SNA_20261229T085639_L2A/B8A.tif",
+            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2A_T35SNA_20261231T085550_L2A/B8A.tif",
             "type": "image/tiff; application=geotiff; profile=cloud-optimized",
             "title": "NIR 2 - 20m",
             "eo:bands": [
@@ -1685,8 +1685,8 @@
                 "offset": -0.1
               }
             ],
-            "file:checksum": "12200d77d8b45deb63577ce5e0749eada007f2c8e4d0238148aafc6beee25309e35e",
-            "file:size": 41585979,
+            "file:checksum": "1220dcde93fa9b06a9cf440fea446a93ce093bd17e46deae9c2305ddb78cf8f18d3a",
+            "file:size": 39554660,
             "storage:refs": [
               "aws-us-west-2"
             ],
@@ -1696,7 +1696,7 @@
             ]
           },
           "scl": {
-            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2C_T35SNA_20261229T085639_L2A/SCL.tif",
+            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2A_T35SNA_20261231T085550_L2A/SCL.tif",
             "type": "image/tiff; application=geotiff; profile=cloud-optimized",
             "title": "Scene classification map (SCL)",
             "gsd": 20,
@@ -1719,8 +1719,8 @@
                 "spatial_resolution": 20
               }
             ],
-            "file:checksum": "1220e7e3999752ed72ffec0345c1120b9e65bc0ceda4ce771c3ac5c88645a086e347",
-            "file:size": 1625545,
+            "file:checksum": "122024e85060cac8f2c7cbbd9794943537b9f55d5a8adbe6380bf4cba5a893f417a9",
+            "file:size": 1256209,
             "storage:refs": [
               "aws-us-west-2"
             ],
@@ -1729,7 +1729,7 @@
             ]
           },
           "aot": {
-            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2C_T35SNA_20261229T085639_L2A/AOT.tif",
+            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2A_T35SNA_20261231T085550_L2A/AOT.tif",
             "type": "image/tiff; application=geotiff; profile=cloud-optimized",
             "title": "Aerosol optical thickness (AOT)",
             "gsd": 20,
@@ -1754,8 +1754,8 @@
                 "offset": 0
               }
             ],
-            "file:checksum": "12201497b548b01845e7c3b247c086585ba9b926b95616111d3e500da5363ffad7e3",
-            "file:size": 897296,
+            "file:checksum": "1220eb5505874f08345b0c11885164dff5ac10ad0a7b63c4da66627f1005a5ac7bf8",
+            "file:size": 809953,
             "storage:refs": [
               "aws-us-west-2"
             ],
@@ -1764,7 +1764,7 @@
             ]
           },
           "coastal": {
-            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2C_T35SNA_20261229T085639_L2A/B01.tif",
+            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2A_T35SNA_20261231T085550_L2A/B01.tif",
             "type": "image/tiff; application=geotiff; profile=cloud-optimized",
             "title": "Coastal - 60m",
             "eo:bands": [
@@ -1797,8 +1797,8 @@
                 "offset": -0.1
               }
             ],
-            "file:checksum": "122039ba698ee98c82ad11b714567473af35e27a89664361b580689db312243d00f0",
-            "file:size": 4598612,
+            "file:checksum": "1220769a2a5b0e8767c4b9a81fc9fda8fb4a5d6d600817b0d80f98e31da9a5c1f106",
+            "file:size": 3980789,
             "storage:refs": [
               "aws-us-west-2"
             ],
@@ -1808,7 +1808,7 @@
             ]
           },
           "nir09": {
-            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2C_T35SNA_20261229T085639_L2A/B09.tif",
+            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2A_T35SNA_20261231T085550_L2A/B09.tif",
             "type": "image/tiff; application=geotiff; profile=cloud-optimized",
             "title": "NIR 3 - 60m",
             "eo:bands": [
@@ -1841,8 +1841,8 @@
                 "offset": -0.1
               }
             ],
-            "file:checksum": "1220110b9150558d2941893bbfbb965c250de75fad04da6dab0126093386d7372bc1",
-            "file:size": 4778335,
+            "file:checksum": "122037f6666ad7f323385826eb60b69c560696de53cbeefd9b88c31fc85de3208bbe",
+            "file:size": 4069769,
             "storage:refs": [
               "aws-us-west-2"
             ],
@@ -1852,7 +1852,7 @@
             ]
           },
           "cloud": {
-            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2C_T35SNA_20261229T085639_L2A/CLD_20m.tif",
+            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2A_T35SNA_20261231T085550_L2A/CLD_20m.tif",
             "type": "image/tiff; application=geotiff; profile=cloud-optimized",
             "title": "Cloud Probabilities",
             "gsd": 20,
@@ -1875,8 +1875,8 @@
                 "spatial_resolution": 20
               }
             ],
-            "file:checksum": "122095aba185eff2ad616514e7953a4f7fac6f824919756725a04b2446727c2e8195",
-            "file:size": 2354625,
+            "file:checksum": "1220253839fbc8462146eea16d1ebddd3b2e778b2cf97eb7ccd549ac747505ef54b9",
+            "file:size": 930818,
             "storage:refs": [
               "aws-us-west-2"
             ],
@@ -1886,7 +1886,7 @@
             ]
           },
           "snow": {
-            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2C_T35SNA_20261229T085639_L2A/SNW_20m.tif",
+            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2A_T35SNA_20261231T085550_L2A/SNW_20m.tif",
             "type": "image/tiff; application=geotiff; profile=cloud-optimized",
             "title": "Snow Probabilities",
             "proj:shape": [
@@ -1908,8 +1908,8 @@
                 "spatial_resolution": 20
               }
             ],
-            "file:checksum": "122083b9432ad0c5188e6b2296413086e6b5a2f15fe29036ff2262f53c5c0fa6ef25",
-            "file:size": 72256,
+            "file:checksum": "1220f15d72995890e99c917fcaf017aa6aab760e9abd463f591417e03aeab8d4d9a8",
+            "file:size": 54689,
             "storage:refs": [
               "aws-us-west-2"
             ],
@@ -1919,7 +1919,7 @@
             ]
           },
           "preview": {
-            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2C_T35SNA_20261229T085639_L2A/L2A_PVI.tif",
+            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2A_T35SNA_20261231T085550_L2A/L2A_PVI.tif",
             "type": "image/tiff; application=geotiff; profile=cloud-optimized",
             "title": "True color preview",
             "gsd": 320,
@@ -1955,8 +1955,8 @@
                 "full_width_half_max": 0.098
               }
             ],
-            "file:checksum": "1220288ef65c8a4c03608a6e35efcdc369167b45fdf1c90134d41769c6f6a593ba90",
-            "file:size": 198645,
+            "file:checksum": "122082417c38018f695546a0dc94c323e109f45b269ac75e6162f83d367df1507509",
+            "file:size": 172920,
             "storage:refs": [
               "aws-us-west-2"
             ],
@@ -1965,10 +1965,10 @@
             ]
           },
           "granule_metadata": {
-            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2C_T35SNA_20261229T085639_L2A/metadata.xml",
+            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2A_T35SNA_20261231T085550_L2A/metadata.xml",
             "type": "application/xml",
-            "file:checksum": "12204f699894b3db29dbbf6890a32b4cfd76b9cf7015760c85fbb89b4cc7253480cb",
-            "file:size": 461043,
+            "file:checksum": "12207c9d2d5eed2da98aa6ba0772f23d213b1eb9e95211a74f9c646612e1fab9d835",
+            "file:size": 460842,
             "storage:refs": [
               "aws-us-west-2"
             ],
@@ -1977,10 +1977,10 @@
             ]
           },
           "tileinfo_metadata": {
-            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2C_T35SNA_20261229T085639_L2A/tileInfo.json",
+            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2A_T35SNA_20261231T085550_L2A/tileInfo.json",
             "type": "application/json",
-            "file:checksum": "1220f85d3cdca965695dfd0ec3246589689ca4a6cfd407fcbde45565d31fb2f86036",
-            "file:size": 1560,
+            "file:checksum": "122049ce427898b42ff3f7312f52da684b439198d873235861ede3128d5996c455b3",
+            "file:size": 1566,
             "storage:refs": [
               "aws-us-west-2"
             ],
@@ -1989,10 +1989,10 @@
             ]
           },
           "product_metadata": {
-            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2C_T35SNA_20261229T085639_L2A/product_metadata.xml",
+            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2A_T35SNA_20261231T085550_L2A/product_metadata.xml",
             "type": "application/xml",
-            "file:checksum": "122077e71b04e5deaef3ac6b831f9e52ba64d2d8b42c80a678685c7e44b9e39bffa9",
-            "file:size": 54715,
+            "file:checksum": "1220ca9cc62cd3a78da289c7c60bde242930b767a6b1c296cf691207d7a6538f9453",
+            "file:size": 54547,
             "storage:refs": [
               "aws-us-west-2"
             ],
@@ -2001,11 +2001,11 @@
             ]
           },
           "thumbnail": {
-            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2C_T35SNA_20261229T085639_L2A/L2A_PVI.jpg",
+            "href": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/S/NA/2026/12/S2A_T35SNA_20261231T085550_L2A/L2A_PVI.jpg",
             "type": "image/jpeg",
             "title": "Thumbnail of preview image",
-            "file:checksum": "1220bc0f1edd944face737652e144eeb157e3b81aed35e93ae3ac6d705bf889f9687",
-            "file:size": 28016,
+            "file:checksum": "122017231077eb259f068ed86278a3a8d63a2cea87432770f50a53360d8869479b4a",
+            "file:size": 19569,
             "storage:refs": [
               "aws-us-west-2"
             ],
@@ -2080,5 +2080,5 @@
     4,
     5
   ],
-  "generatedAt": "2026-12-30T10:44:07.110962+00:00"
+  "generatedAt": "2027-01-01T11:02:33.503210+00:00"
 }

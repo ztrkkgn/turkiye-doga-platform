@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-31T10:52:31.495927+00:00",
-  "generatedAt": "2026-12-31T10:52:46.478345+00:00",
+  "checkedAt": "2027-01-01T11:01:57.682607+00:00",
+  "generatedAt": "2027-01-01T11:02:33.503210+00:00",
   "mode": "regional",
   "freshnessMaxAgeDays": 21,
   "featuresUrl": "/data/monitoring/changes.geojson",
@@ -35,24 +35,24 @@
         28.28,
         36.86
       ],
-      "candidateCount": 13,
-      "latestSceneAt": "2026-12-29T09:00:13.520000Z",
+      "candidateCount": 19,
+      "latestSceneAt": "2026-12-31T09:00:09.472000Z",
       "status": "available",
-      "latestObservationAt": "2026-12-29T09:00:13.520000Z",
+      "latestObservationAt": "2026-12-31T09:00:09.472000Z",
       "referenceObservationAt": "2026-12-14T09:00:13.894000Z",
       "summaryUrl": "/data/monitor-marmaris/summary.json",
-      "generatedAt": "2026-12-30T10:44:05.268088+00:00",
-      "fingerprint": "1b2b6b5750f723263f955e0fb6c503330924cc71ba363083f00d457ee4b89f0e",
+      "generatedAt": "2027-01-01T11:02:16.948160+00:00",
+      "fingerprint": "5ae9ffab1f2e13fff314fad3bbf5ef915ed73d6c45098c5adee42f26d8bb2514",
       "detector": {
-        "medianDelta": 0.032852768898010254,
-        "mad": 0.02284333109855652,
+        "medianDelta": 0.030519545078277588,
+        "mad": 0.02024039626121521,
         "modifiedZThreshold": 3.5,
         "madTolerance": 1e-06,
         "minimumAreaHa": 1.0,
         "formula": "0.6745 * (deltaNDVI - median(deltaNDVI)) / MAD",
         "status": "available",
-        "totalCandidates": 13,
-        "publishedCandidates": 13,
+        "totalCandidates": 19,
+        "publishedCandidates": 19,
         "maximumPublishedCandidates": 50
       }
     },
@@ -70,24 +70,24 @@
         31.52,
         36.96
       ],
-      "candidateCount": 9,
-      "latestSceneAt": "2026-12-28T08:50:05.501000Z",
+      "candidateCount": 14,
+      "latestSceneAt": "2026-12-31T08:50:09.749000Z",
       "status": "available",
-      "latestObservationAt": "2026-12-18T08:50:06.668000Z",
+      "latestObservationAt": "2026-12-31T08:50:09.749000Z",
       "referenceObservationAt": "2026-12-16T08:50:07.479000Z",
       "summaryUrl": "/data/monitor-manavgat/summary.json",
-      "generatedAt": "2026-12-31T10:52:46.478345+00:00",
-      "fingerprint": "8aa36d7aacc821bfdb10cfaa7a87026dad839aaadd4e1d8c48dacd864e02a0ad",
+      "generatedAt": "2027-01-01T11:02:14.027029+00:00",
+      "fingerprint": "59e612dff9f788ce6f98dbf9b1ecb00990b562e9435d08942c0e7910ffb3e1ed",
       "detector": {
-        "medianDelta": -0.0008771121501922607,
-        "mad": 0.009116679430007935,
+        "medianDelta": -0.004425227642059326,
+        "mad": 0.010010242462158203,
         "modifiedZThreshold": 3.5,
         "madTolerance": 1e-06,
         "minimumAreaHa": 1.0,
         "formula": "0.6745 * (deltaNDVI - median(deltaNDVI)) / MAD",
         "status": "available",
-        "totalCandidates": 9,
-        "publishedCandidates": 9,
+        "totalCandidates": 14,
+        "publishedCandidates": 14,
         "maximumPublishedCandidates": 50
       }
     },
@@ -105,24 +105,24 @@
         28.16,
         36.91
       ],
-      "candidateCount": 40,
-      "latestSceneAt": "2026-12-29T09:00:16.834000Z",
+      "candidateCount": 43,
+      "latestSceneAt": "2026-12-31T09:00:12.776000Z",
       "status": "available",
-      "latestObservationAt": "2026-12-29T09:00:16.834000Z",
+      "latestObservationAt": "2026-12-31T09:00:12.776000Z",
       "referenceObservationAt": "2026-12-04T09:00:18.296000Z",
       "summaryUrl": "/data/monitor-bordubet/summary.json",
-      "generatedAt": "2026-12-30T10:44:07.110962+00:00",
-      "fingerprint": "8334a813bd73c01065638d08b741f06e192a83a3703bd506d17e505def00b3c9",
+      "generatedAt": "2027-01-01T11:02:33.503210+00:00",
+      "fingerprint": "a161a476e6f4dcf87cbe5df38b2f33d8ae8006e65621f39b65d5f56857541354",
       "detector": {
-        "medianDelta": 0.03329092264175415,
-        "mad": 0.01417340338230133,
+        "medianDelta": 0.020616769790649414,
+        "mad": 0.01366037130355835,
         "modifiedZThreshold": 3.5,
         "madTolerance": 1e-06,
         "minimumAreaHa": 1.0,
         "formula": "0.6745 * (deltaNDVI - median(deltaNDVI)) / MAD",
         "status": "available",
-        "totalCandidates": 40,
-        "publishedCandidates": 40,
+        "totalCandidates": 43,
+        "publishedCandidates": 43,
         "maximumPublishedCandidates": 50
       }
     },
@@ -140,9 +140,9 @@
         27.22,
         38.6
       ],
-      "candidateCount": 8,
+      "candidateCount": 0,
       "latestSceneAt": "2026-12-27T09:09:44.842000Z",
-      "status": "available",
+      "status": "insufficient-data",
       "latestObservationAt": "2026-12-17T09:09:43.883000Z",
       "referenceObservationAt": "2026-12-04T09:09:46.243000Z",
       "summaryUrl": "/data/monitor-yamanlar/summary.json",
@@ -159,7 +159,8 @@
         "totalCandidates": 8,
         "publishedCandidates": 8,
         "maximumPublishedCandidates": 50
-      }
+      },
+      "reason": "Tarih penceresinde yerel bulut/gölge ve kara kapsamı kontrolünü geçen gözlem bulunamadı."
     }
   ]
 }

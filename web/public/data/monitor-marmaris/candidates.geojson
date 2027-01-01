@@ -6,25 +6,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.170631111217688,
-          36.84289225490648
+          28.170960074205702,
+          36.84281939900048
         ]
       },
       "properties": {
-        "id": "monitor-marmaris-increase-368",
+        "id": "monitor-marmaris-increase-455",
         "regionId": "monitor-marmaris",
         "eventId": "mugla-marmaris-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.20697803795337677,
-        "areaHa": 2.72,
-        "pixelCount": 68,
+        "delta": 0.1905098855495453,
+        "areaHa": 2.48,
+        "pixelCount": 62,
         "beforeDate": "2026-12-14T09:00:13.894000Z",
-        "afterDate": "2026-12-29T09:00:13.520000Z",
+        "afterDate": "2026-12-31T09:00:09.472000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.15138747437606484,
-        "thresholdSigned": 0.15138747437606484,
-        "modifiedZ": 5.141434647649365
+        "threshold": 0.13554754643373085,
+        "thresholdSigned": 0.13554754643373085,
+        "modifiedZ": 5.331589523010211
       }
     },
     {
@@ -32,25 +32,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.171218465944,
-          36.81690618428484
+          28.199062160586468,
+          36.829966941204624
         ]
       },
       "properties": {
-        "id": "monitor-marmaris-increase-801",
+        "id": "monitor-marmaris-increase-669",
         "regionId": "monitor-marmaris",
         "eventId": "mugla-marmaris-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.2161756157875061,
-        "areaHa": 1.76,
-        "pixelCount": 44,
+        "delta": 0.2533828318119049,
+        "areaHa": 2.24,
+        "pixelCount": 56,
         "beforeDate": "2026-12-14T09:00:13.894000Z",
-        "afterDate": "2026-12-29T09:00:13.520000Z",
+        "afterDate": "2026-12-31T09:00:09.472000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.15138747437606484,
-        "thresholdSigned": 0.15138747437606484,
-        "modifiedZ": 5.413013526507022
+        "threshold": 0.13554754643373085,
+        "thresholdSigned": 0.13554754643373085,
+        "modifiedZ": 7.426795649741223
       }
     },
     {
@@ -58,25 +58,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.187942367027254,
-          36.80628202894919
+          28.171210914642042,
+          36.816776612292344
         ]
       },
       "properties": {
-        "id": "monitor-marmaris-increase-987",
+        "id": "monitor-marmaris-increase-916",
         "regionId": "monitor-marmaris",
         "eventId": "mugla-marmaris-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.23182110488414764,
-        "areaHa": 1.72,
-        "pixelCount": 43,
+        "delta": 0.19851292669773102,
+        "areaHa": 2.12,
+        "pixelCount": 53,
         "beforeDate": "2026-12-14T09:00:13.894000Z",
-        "afterDate": "2026-12-29T09:00:13.520000Z",
+        "afterDate": "2026-12-31T09:00:09.472000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.15138747437606484,
-        "thresholdSigned": 0.15138747437606484,
-        "modifiedZ": 5.874981282004449
+        "threshold": 0.13554754643373085,
+        "thresholdSigned": 0.13554754643373085,
+        "modifiedZ": 5.5982864386627496
       }
     },
     {
@@ -84,51 +84,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.174997479667326,
-          36.83982981850164
+          28.17092035508401,
+          36.848026426206744
         ]
       },
       "properties": {
-        "id": "monitor-marmaris-increase-400",
+        "id": "monitor-marmaris-increase-305",
         "regionId": "monitor-marmaris",
         "eventId": "mugla-marmaris-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.1845342367887497,
-        "areaHa": 1.68,
-        "pixelCount": 42,
-        "beforeDate": "2026-12-14T09:00:13.894000Z",
-        "afterDate": "2026-12-29T09:00:13.520000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.15138747437606484,
-        "thresholdSigned": 0.15138747437606484,
-        "modifiedZ": 4.478731654805315
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.207598541348172,
-          36.8295301011602
-        ]
-      },
-      "properties": {
-        "id": "monitor-marmaris-increase-560",
-        "regionId": "monitor-marmaris",
-        "eventId": "mugla-marmaris-2021",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.22471746802330017,
+        "delta": 0.197576642036438,
         "areaHa": 1.6400000000000001,
         "pixelCount": 41,
         "beforeDate": "2026-12-14T09:00:13.894000Z",
-        "afterDate": "2026-12-29T09:00:13.520000Z",
+        "afterDate": "2026-12-31T09:00:09.472000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.15138747437606484,
-        "thresholdSigned": 0.15138747437606484,
-        "modifiedZ": 5.665230653167992
+        "threshold": 0.13554754643373085,
+        "thresholdSigned": 0.13554754643373085,
+        "modifiedZ": 5.567085270667226
       }
     },
     {
@@ -136,25 +110,233 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.170939855044676,
-          36.848025501255115
+          28.207650104999477,
+          36.829553705229124
         ]
       },
       "properties": {
-        "id": "monitor-marmaris-increase-249",
+        "id": "monitor-marmaris-increase-673",
         "regionId": "monitor-marmaris",
         "eventId": "mugla-marmaris-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.22440554201602936,
+        "delta": 0.2040673792362213,
+        "areaHa": 1.56,
+        "pixelCount": 39,
+        "beforeDate": "2026-12-14T09:00:13.894000Z",
+        "afterDate": "2026-12-31T09:00:09.472000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.13554754643373085,
+        "thresholdSigned": 0.13554754643373085,
+        "modifiedZ": 5.783385494474752
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.203769312009843,
+          36.84885357678707
+        ]
+      },
+      "properties": {
+        "id": "monitor-marmaris-increase-277",
+        "regionId": "monitor-marmaris",
+        "eventId": "mugla-marmaris-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.18608763813972473,
+        "areaHa": 1.52,
+        "pixelCount": 38,
+        "beforeDate": "2026-12-14T09:00:13.894000Z",
+        "afterDate": "2026-12-31T09:00:09.472000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.13554754643373085,
+        "thresholdSigned": 0.13554754643373085,
+        "modifiedZ": 5.184220576304378
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.17545136892449,
+          36.840106057089024
+        ]
+      },
+      "properties": {
+        "id": "monitor-marmaris-increase-489",
+        "regionId": "monitor-marmaris",
+        "eventId": "mugla-marmaris-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.1690184473991394,
+        "areaHa": 1.4000000000000001,
+        "pixelCount": 35,
+        "beforeDate": "2026-12-14T09:00:13.894000Z",
+        "afterDate": "2026-12-31T09:00:09.472000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.13554754643373085,
+        "thresholdSigned": 0.13554754643373085,
+        "modifiedZ": 4.615399244649601
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.217064387505797,
+          36.80063294812596
+        ]
+      },
+      "properties": {
+        "id": "monitor-marmaris-increase-1183",
+        "regionId": "monitor-marmaris",
+        "eventId": "mugla-marmaris-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.18707144260406494,
+        "areaHa": 1.4000000000000001,
+        "pixelCount": 35,
+        "beforeDate": "2026-12-14T09:00:13.894000Z",
+        "afterDate": "2026-12-31T09:00:09.472000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.13554754643373085,
+        "thresholdSigned": 0.13554754643373085,
+        "modifiedZ": 5.2170053154287315
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.19436833932629,
+          36.782997021335255
+        ]
+      },
+      "properties": {
+        "id": "monitor-marmaris-increase-1378",
+        "regionId": "monitor-marmaris",
+        "eventId": "mugla-marmaris-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.21503140032291412,
+        "areaHa": 1.32,
+        "pixelCount": 33,
+        "beforeDate": "2026-12-14T09:00:13.894000Z",
+        "afterDate": "2026-12-31T09:00:09.472000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.13554754643373085,
+        "thresholdSigned": 0.13554754643373085,
+        "modifiedZ": 6.148755427332494
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.197312439747467,
+          36.82716363576405
+        ]
+      },
+      "properties": {
+        "id": "monitor-marmaris-increase-698",
+        "regionId": "monitor-marmaris",
+        "eventId": "mugla-marmaris-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.2097499519586563,
+        "areaHa": 1.28,
+        "pixelCount": 32,
+        "beforeDate": "2026-12-14T09:00:13.894000Z",
+        "afterDate": "2026-12-31T09:00:09.472000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.13554754643373085,
+        "thresholdSigned": 0.13554754643373085,
+        "modifiedZ": 5.972754084487341
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.173699911055618,
+          36.80728622592575
+        ]
+      },
+      "properties": {
+        "id": "monitor-marmaris-increase-1108",
+        "regionId": "monitor-marmaris",
+        "eventId": "mugla-marmaris-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.19775301218032837,
+        "areaHa": 1.28,
+        "pixelCount": 32,
+        "beforeDate": "2026-12-14T09:00:13.894000Z",
+        "afterDate": "2026-12-31T09:00:09.472000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.13554754643373085,
+        "thresholdSigned": 0.13554754643373085,
+        "modifiedZ": 5.572962708071059
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.216271711219232,
+          36.81096038661103
+        ]
+      },
+      "properties": {
+        "id": "monitor-marmaris-increase-1031",
+        "regionId": "monitor-marmaris",
+        "eventId": "mugla-marmaris-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.20317693054676056,
+        "areaHa": 1.24,
+        "pixelCount": 31,
+        "beforeDate": "2026-12-14T09:00:13.894000Z",
+        "afterDate": "2026-12-31T09:00:09.472000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.13554754643373085,
+        "thresholdSigned": 0.13554754643373085,
+        "modifiedZ": 5.753711784865016
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.17498146990821,
+          36.8086839135178
+        ]
+      },
+      "properties": {
+        "id": "monitor-marmaris-increase-1072",
+        "regionId": "monitor-marmaris",
+        "eventId": "mugla-marmaris-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.19317542016506195,
         "areaHa": 1.2,
         "pixelCount": 30,
         "beforeDate": "2026-12-14T09:00:13.894000Z",
-        "afterDate": "2026-12-29T09:00:13.520000Z",
+        "afterDate": "2026-12-31T09:00:09.472000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.15138747437606484,
-        "thresholdSigned": 0.15138747437606484,
-        "modifiedZ": 5.656020346186211
+        "threshold": 0.13554754643373085,
+        "thresholdSigned": 0.13554754643373085,
+        "modifiedZ": 5.420416988389984
       }
     },
     {
@@ -162,25 +344,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.2170189824229,
-          36.80059700096054
+          28.2021223135652,
+          36.83024653600264
         ]
       },
       "properties": {
-        "id": "monitor-marmaris-increase-1054",
+        "id": "monitor-marmaris-increase-671",
         "regionId": "monitor-marmaris",
         "eventId": "mugla-marmaris-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.2119719684123993,
+        "delta": 0.22510693967342377,
         "areaHa": 1.16,
         "pixelCount": 29,
         "beforeDate": "2026-12-14T09:00:13.894000Z",
-        "afterDate": "2026-12-29T09:00:13.520000Z",
+        "afterDate": "2026-12-31T09:00:09.472000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.15138747437606484,
-        "thresholdSigned": 0.15138747437606484,
-        "modifiedZ": 5.288891517231032
+        "threshold": 0.13554754643373085,
+        "thresholdSigned": 0.13554754643373085,
+        "modifiedZ": 6.484517198209541
       }
     },
     {
@@ -188,25 +370,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.197312502448032,
-          36.827167659299306
+          28.230292024048598,
+          36.83901285212535
         ]
       },
       "properties": {
-        "id": "monitor-marmaris-increase-582",
+        "id": "monitor-marmaris-increase-507",
         "regionId": "monitor-marmaris",
         "eventId": "mugla-marmaris-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.23980845510959625,
+        "delta": 0.2364441305398941,
         "areaHa": 1.12,
         "pixelCount": 28,
         "beforeDate": "2026-12-14T09:00:13.894000Z",
-        "afterDate": "2026-12-29T09:00:13.520000Z",
+        "afterDate": "2026-12-31T09:00:09.472000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.15138747437606484,
-        "thresholdSigned": 0.15138747437606484,
-        "modifiedZ": 6.110825507341862
+        "threshold": 0.13554754643373085,
+        "thresholdSigned": 0.13554754643373085,
+        "modifiedZ": 6.862322807385648
       }
     },
     {
@@ -214,77 +396,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.230279536131317,
-          36.839029674121015
+          28.160915412690702,
+          36.846415767400984
         ]
       },
       "properties": {
-        "id": "monitor-marmaris-increase-408",
+        "id": "monitor-marmaris-increase-370",
         "regionId": "monitor-marmaris",
         "eventId": "mugla-marmaris-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.2561684846878052,
-        "areaHa": 1.08,
-        "pixelCount": 27,
-        "beforeDate": "2026-12-14T09:00:13.894000Z",
-        "afterDate": "2026-12-29T09:00:13.520000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.15138747437606484,
-        "thresholdSigned": 0.15138747437606484,
-        "modifiedZ": 6.593891654870547
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.173696861511893,
-          36.80732444111143
-        ]
-      },
-      "properties": {
-        "id": "monitor-marmaris-increase-979",
-        "regionId": "monitor-marmaris",
-        "eventId": "mugla-marmaris-2021",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.20880486071109772,
-        "areaHa": 1.08,
-        "pixelCount": 27,
-        "beforeDate": "2026-12-14T09:00:13.894000Z",
-        "afterDate": "2026-12-29T09:00:13.520000Z",
-        "reviewStatus": "unreviewed",
-        "threshold": 0.15138747437606484,
-        "thresholdSigned": 0.15138747437606484,
-        "modifiedZ": 5.195375640088977
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.194689842747596,
-          36.7830097616711
-        ]
-      },
-      "properties": {
-        "id": "monitor-marmaris-increase-1227",
-        "regionId": "monitor-marmaris",
-        "eventId": "mugla-marmaris-2021",
-        "direction": "increase",
-        "metric": "NDVI",
-        "delta": 0.24978619813919067,
+        "delta": 0.2047891616821289,
         "areaHa": 1.04,
         "pixelCount": 26,
         "beforeDate": "2026-12-14T09:00:13.894000Z",
-        "afterDate": "2026-12-29T09:00:13.520000Z",
+        "afterDate": "2026-12-31T09:00:09.472000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.15138747437606484,
-        "thresholdSigned": 0.15138747437606484,
-        "modifiedZ": 6.4054404934148295
+        "threshold": 0.13554754643373085,
+        "thresholdSigned": 0.13554754643373085,
+        "modifiedZ": 5.807438494894391
       }
     },
     {
@@ -292,25 +422,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.202274636074662,
-          36.83027458685011
+          28.18809602500689,
+          36.80650576748039
         ]
       },
       "properties": {
-        "id": "monitor-marmaris-increase-558",
+        "id": "monitor-marmaris-increase-1117",
         "regionId": "monitor-marmaris",
         "eventId": "mugla-marmaris-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.2685001492500305,
-        "areaHa": 1.0,
-        "pixelCount": 25,
+        "delta": 0.2053498476743698,
+        "areaHa": 1.04,
+        "pixelCount": 26,
         "beforeDate": "2026-12-14T09:00:13.894000Z",
-        "afterDate": "2026-12-29T09:00:13.520000Z",
+        "afterDate": "2026-12-31T09:00:09.472000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.15138747437606484,
-        "thresholdSigned": 0.15138747437606484,
-        "modifiedZ": 6.9580113934207
+        "threshold": 0.13554754643373085,
+        "thresholdSigned": 0.13554754643373085,
+        "modifiedZ": 5.826123045181144
       }
     },
     {
@@ -318,25 +448,51 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          28.174942264545507,
-          36.808661464983636
+          28.19276943758536,
+          36.84438188583121
         ]
       },
       "properties": {
-        "id": "monitor-marmaris-increase-951",
+        "id": "monitor-marmaris-increase-416",
         "regionId": "monitor-marmaris",
         "eventId": "mugla-marmaris-2021",
         "direction": "increase",
         "metric": "NDVI",
-        "delta": 0.2117297500371933,
+        "delta": 0.21193429827690125,
         "areaHa": 1.0,
         "pixelCount": 25,
         "beforeDate": "2026-12-14T09:00:13.894000Z",
-        "afterDate": "2026-12-29T09:00:13.520000Z",
+        "afterDate": "2026-12-31T09:00:09.472000Z",
         "reviewStatus": "unreviewed",
-        "threshold": 0.15138747437606484,
-        "thresholdSigned": 0.15138747437606484,
-        "modifiedZ": 5.281739482645027
+        "threshold": 0.13554754643373085,
+        "thresholdSigned": 0.13554754643373085,
+        "modifiedZ": 6.045546216254022
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.209651370831786,
+          36.82475522735273
+        ]
+      },
+      "properties": {
+        "id": "monitor-marmaris-increase-757",
+        "regionId": "monitor-marmaris",
+        "eventId": "mugla-marmaris-2021",
+        "direction": "increase",
+        "metric": "NDVI",
+        "delta": 0.18036119639873505,
+        "areaHa": 1.0,
+        "pixelCount": 25,
+        "beforeDate": "2026-12-14T09:00:13.894000Z",
+        "afterDate": "2026-12-31T09:00:09.472000Z",
+        "reviewStatus": "unreviewed",
+        "threshold": 0.13554754643373085,
+        "thresholdSigned": 0.13554754643373085,
+        "modifiedZ": 4.993390075535039
       }
     }
   ]
